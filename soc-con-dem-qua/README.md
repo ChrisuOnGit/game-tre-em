@@ -1,0 +1,24 @@
+# Sóc Con Đếm Quả
+
+Game đếm số cho bé 3 đến 5 tuổi (chưa cần biết đọc). Chơi bằng cách chạm trên điện thoại, máy tính bảng, hoặc bấm chuột trên máy tính.
+
+## Cách chơi
+
+1. Tải file `index.html` trong thư mục này về máy.
+2. Mở file bằng Safari, Chrome hoặc Edge.
+3. Bấm nút xanh để vào bản đồ, chọn chặng và chơi. Mọi hướng dẫn được đọc thành tiếng.
+
+## Có gì trong game
+
+- 20 chặng, mỗi chặng 4 lượt ngắn: chạm để đếm từ 1 đến 10, chọn số đúng, hái đủ quả cho Sóc, so bên nhiều hơn và ít hơn, tìm đĩa có đúng số quả, thêm một và bớt một.
+- Không có đồng hồ đếm giờ và không bị thua. Sai thì Sóc đếm cùng bé rồi cho thử lại.
+- Hết mỗi chặng bé được một hình dán trong sổ hình dán.
+- Góc phụ huynh (giữ nút bánh răng 2 giây): nhiều hồ sơ cho nhiều bé, ghép ảnh mặt bé vào Sóc Con, chỉnh âm lượng nhạc, hiệu ứng và giọng đọc, chọn tiếng Việt hoặc tiếng Anh, mở sẵn mọi chặng.
+
+## Giọng đọc
+
+Phụ huynh có thể tự thu giọng mình cho từng câu hướng dẫn và các số từ 1 đến 10 trong Góc phụ huynh. Giọng thu luôn được dùng trước. Câu nào chưa thu sẽ dùng giọng đọc có sẵn của máy (nếu máy có giọng tiếng Việt), hoặc chỉ hiện chữ.
+
+## Dữ liệu
+
+Tiến độ, ảnh và giọng thu chỉ lưu trong trình duyệt trên máy đó (localStorage). File game không gửi gì lên mạng. Xoá dữ liệu trình duyệt sẽ mất hết.
