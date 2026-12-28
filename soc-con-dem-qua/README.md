@@ -17,7 +17,7 @@ Game đếm số cho bé 3 đến 5 tuổi (chưa cần biết đọc). Chơi b�
 
 ## Giọng đọc
 
-Phụ huynh có thể tự thu giọng mình cho từng câu hướng dẫn và các số từ 1 đến 10 trong Góc phụ huynh. Giọng thu luôn được dùng trước. Câu nào chưa thu sẽ dùng giọng đọc có sẵn của máy (nếu máy có giọng tiếng Việt), hoặc chỉ hiện chữ.
+Nên thu giọng của bố mẹ trước khi cho bé chơi: vào Góc phụ huynh, mục Giọng nói, bấm Thu và đọc lần lượt 29 câu ngắn (khoảng 3 đến 5 phút), game tự chuyển sang câu tiếp theo. Giọng thu luôn được dùng trước. Câu nào chưa thu sẽ dùng giọng đọc có sẵn của máy nếu máy có giọng tiếng Việt (giọng máy thường đọc chưa chuẩn), nếu không thì chỉ hiện chữ.
 
 ## Dữ liệu
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Sóc Con Đếm Quả</title>
-<meta name="claude:search" content="Trò chơi đếm số cho bé 3 đến 5 tuổi bằng tiếng Việt: chạm để đếm hạt dẻ và trái cây từ 1 đến 10, chọn số đúng, hái đủ quả cho chú sóc, so bên nhiều hơn và ít hơn, thêm một bớt một. Có giọng đọc hướng dẫn, phụ huynh tự thu giọng, hình dán phần thưởng. Thế giới hoạt hình đồi cỏ với chú sóc. Counting game for preschool kids.">
+<meta name="claude:search" content="Trò chơi đếm số cho bé 3 đến 5 tuổi bằng tiếng Việt: chạm để đếm hạt dẻ và trái cây từ 1 đến 10, chọn số đúng, hái đủ quả cho chú sóc, so bên nhiều hơn và ít hơn, thêm một bớt một. Hướng dẫn bằng giọng nói do phụ huynh tự thu, hình dán phần thưởng. Thế giới hoạt hình đồi cỏ với chú sóc. Counting game for preschool kids.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -45,6 +45,7 @@ svg{display:block}
 #btnPlay svg{width:56%;height:56%}
 #btnBook{width:84px;height:84px}
 #btnBook svg{width:44px;height:44px}
+#homeNote{position:absolute;left:12px;right:12px;bottom:10px;margin:auto;max-width:560px;background:rgba(255,255,255,.92);border-radius:14px;padding:8px 14px;font-size:14px;color:var(--muted);text-align:center;box-shadow:var(--shadow)}
 /* top bars */
 .bar{display:flex;align-items:center;gap:12px;padding:10px 12px;flex:none}
 .bar .mid{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
@@ -157,7 +158,14 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
 .info{background:#f3f7fb;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px}
 #faceCv{width:min(280px,80vw);height:min(280px,80vw);border-radius:16px;background:#e9eef3;touch-action:none;display:block;margin:8px 0}
 .ask{background:#fff7e0;border-radius:12px;padding:8px 12px;margin:6px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+.guide{background:#fff7e0;border-radius:16px;padding:12px 14px;margin:8px 0}
+.guide .gtext{font-size:24px;font-weight:800;line-height:1.2;color:var(--ink)}
+.guide small{display:block;color:var(--muted);font-size:13px;min-height:1em}
+.guide .gbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.guide .btn.big{min-height:56px;padding:8px 22px;font-size:18px}
+.guide .btn.rec{background:var(--red);color:#fff}
+.guide .btn.recing{background:var(--red);color:#fff;animation:pulse 1s infinite}
 </style>
 </head>
 <body>
@@ -174,6 +182,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
       <button id="btnBook" class="rbtn" aria-label="Sổ hình dán"></button>
       <button id="btnPlay" class="rbtn go" aria-label="Chơi"></button>
     </div>
+    <div id="homeNote" hidden></div>
   </section>
 
   <section id="scrMap" class="screen">
@@ -217,12 +226,19 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
       <div class="pb" id="pb-voice">
         <h3>Ngôn ngữ</h3>
         <div class="row"><select id="selLang"><option value="vi">Tiếng Việt</option><option value="en">English (đếm bằng tiếng Anh)</option></select></div>
-        <h3>Khi chưa thu giọng, dùng</h3>
-        <div class="row"><select id="selVoice"><option value="auto">Giọng đọc của máy, nếu không có thì giọng Claude</option><option value="claude">Giọng Claude, nếu không có thì giọng của máy</option><option value="off">Không đọc, chỉ hiện chữ</option></select></div>
-        <div class="info" id="voiceInfo"></div>
-        <h3>Thu giọng của bạn</h3>
-        <p>Chạm nút đỏ, đọc câu, rồi chạm lại để dừng (tự dừng sau 6 giây). Giọng chỉ lưu trên trình duyệt này, dùng chung cho mọi bé, và luôn được ưu tiên hơn giọng máy.</p>
+        <h3>Thu giọng của bạn (nên làm)</h3>
+        <p>Giọng bố mẹ là giọng bé thích nghe nhất và đọc đúng nhất. Có 29 câu ngắn, thu hết chừng 3 đến 5 phút. Chạm nút đỏ, đọc câu, chạm lại để dừng (tự dừng sau 6 giây); game tự chuyển sang câu tiếp theo. Giọng chỉ lưu trên trình duyệt này, dùng chung cho mọi bé.</p>
         <div class="info" id="micInfo" hidden></div>
+        <div class="guide" id="guide">
+          <small id="gPos"></small>
+          <div class="gtext" id="gText"></div>
+          <small id="gNote"></small>
+          <div class="gbtns"><button id="gRec" class="btn big rec"></button><button id="gPlay" class="btn">Nghe lại</button><button id="gPrev" class="btn">Câu trước</button><button id="gNext" class="btn">Câu sau</button></div>
+        </div>
+        <h3>Câu chưa thu thì dùng</h3>
+        <div class="row"><select id="selVoice"><option value="auto">Giọng đọc có sẵn của máy</option><option value="off">Không đọc, chỉ hiện chữ</option></select><select id="selDevVoice" aria-label="Chọn giọng của máy"></select></div>
+        <div class="info" id="voiceInfo"></div>
+        <h3>Tất cả các câu</h3>
         <div id="voiceList"></div>
         <div style="margin-top:10px"><button id="voiceClear" class="btn red">Xoá hết giọng đã thu (ngôn ngữ này)</button></div>
         <div id="voiceAsk"></div>
@@ -376,14 +392,15 @@ const persistProfiles = () => store.set(PKEY, JSON.stringify(profiles));
 const curKid = () => profiles.list.find(p => p.id === profiles.active);
 const saveKey = id => 'socdem-save-' + (id || profiles.active);
 const faceKey = id => 'socdem-face-' + (id || profiles.active);
-function defaultSave() { return { done: {}, stickers: {}, lang: 'vi', voice: 'auto', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
+function defaultSave() { return { done: {}, stickers: {}, lang: 'vi', voice: 'auto', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
 function cleanSave(s) {
   const d = defaultSave();
   if (!s || typeof s !== 'object') return d;
   if (s.done && typeof s.done === 'object') for (const k of Object.keys(s.done)) if (/^\d{1,2}$/.test(k) && +k < STAGES.length) { const v = Math.round(+s.done[k]); if (v > 0 && v < 1e5) d.done[k] = v; }
   if (s.stickers && typeof s.stickers === 'object') for (const k of Object.keys(s.stickers)) if (STICKERS.includes(k)) { const v = Math.round(+s.stickers[k]); if (v > 0 && v < 1e5) d.stickers[k] = v; }
   d.lang = s.lang === 'en' ? 'en' : 'vi';
-  d.voice = ['auto', 'claude', 'off'].includes(s.voice) ? s.voice : 'auto';
+  d.voice = s.voice === 'off' ? 'off' : 'auto';
+  d.voiceName = typeof s.voiceName === 'string' ? s.voiceName.slice(0, 120) : '';
   d.unlockAll = !!s.unlockAll;
   if (s.audio && typeof s.audio === 'object') for (const k of Object.keys(d.audio)) { const v = +s.audio[k]; if (isFinite(v)) d.audio[k] = clamp(v, 0, 1); }
   return d;
@@ -495,20 +512,17 @@ document.addEventListener('visibilitychange', () => {
 
 /* ================= voice ================= */
 let voices = [];
-const loadVoices = () => { try { voices = window.speechSynthesis ? speechSynthesis.getVoices() || [] : []; } catch (e) { voices = []; } renderVoiceInfo(); };
+const loadVoices = () => { try { voices = window.speechSynthesis ? speechSynthesis.getVoices() || [] : []; } catch (e) { voices = []; } renderVoiceInfo(); if (typeof renderHomeNote === 'function') try { renderHomeNote(); } catch (e) {} };
 function devVoice(lang) {
   const vs = voices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(lang));
   if (!vs.length) return null;
+  const chosen = save.voiceName && vs.find(v => v.name === save.voiceName);
+  if (chosen) return chosen;
   const pref = lang === 'en' ? vs.filter(v => /en-(us|gb|au)/i.test(v.lang)) : vs;
   const pool = pref.length ? pref : vs;
-  return pool.find(v => v.localService) || pool[0];
+  return pool.find(v => /natural|neural|online|premium|enhanced/i.test(v.name)) || pool.find(v => v.localService) || pool[0];
 }
-let ctts = null;
-try {
-  if (window.claude && typeof window.claude.use === 'function') {
-    window.claude.use('tts').then(t => { ctts = t || null; renderVoiceInfo(); }).catch(() => {});
-  }
-} catch (e) {}
+const langVoices = lang => voices.filter(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(lang));
 
 const recKey = (lang, id) => 'socdem-voice-' + lang + '-' + id;
 const recIndex = new Set(store.keys().filter(k => k && k.startsWith('socdem-voice-')));
@@ -542,7 +556,6 @@ let curSrc = null, sayTok = 0;
 function hush() {
   if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
-  try { if (ctts && ctts.stop) ctts.stop(); } catch (e) {}
 }
 function playClip(c, tok) {
   return new Promise(res => {
@@ -568,15 +581,8 @@ function speakDevice(text, v) {
 async function speakText(text, tok) {
   if (!text.trim()) return;
   if (save.voice === 'off' || save.audio.master * save.audio.voice < 0.01) { await sleep(250 + text.length * 25); return; }
-  const order = save.voice === 'claude' ? ['claude', 'device'] : ['device', 'claude'];
-  for (const w of order) {
-    if (tok !== sayTok) return;
-    if (w === 'device') { const v = window.speechSynthesis && devVoice(save.lang); if (v) { await speakDevice(text, v); return; } }
-    if (w === 'claude' && ctts) {
-      try { await ctts.speak(text, { language: save.lang === 'vi' ? 'vi' : 'en', rate: 0.9 }); return; }
-      catch (e) { if (e && e.code === 'not_granted') { ctts = null; renderVoiceInfo(); } }
-    }
-  }
+  const v = window.speechSynthesis && devVoice(save.lang);
+  if (v && tok === sayTok) { await speakDevice(text, v); return; }
   await sleep(300 + text.length * 30);
 }
 const phr = id => (PH[save.lang] || PH.vi)[id] || '';
@@ -852,7 +858,18 @@ function avatarStyle(p, isActive) {
   if (f && /^data:image\/(png|jpeg|webp);base64,/.test(f)) return `background-image:url("${f}")`;
   return `background:${KID_COLORS[p.color]}`;
 }
+function renderHomeNote() {
+  const n = $('homeNote'); if (!n) return;
+  const ids = CLIP_IDS.filter(id => PH[save.lang][id]), got = ids.filter(hasRec).length;
+  const v = window.speechSynthesis && devVoice(save.lang);
+  const show = got < ids.length && (!v || got === 0) && save.voice !== 'off';
+  n.hidden = !show;
+  if (show) n.textContent = v
+    ? 'Dành cho phụ huynh: game đang dùng giọng đọc của máy, có thể đọc chưa chuẩn. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn.'
+    : 'Dành cho phụ huynh: máy này chưa có giọng đọc phù hợp. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn cho bé nghe.';
+}
 function renderKids() {
+  renderHomeNote();
   const box = $('kids'); box.innerHTML = '';
   if (profiles.list.length < 2) return;
   profiles.list.forEach(p => {
@@ -1302,7 +1319,7 @@ document.querySelectorAll('#pTabs button').forEach(b => b.onclick = () => {
 });
 function renderParent() {
   renderKidList(); renderVoiceInfo(); renderVoiceList();
-  $('selLang').value = save.lang; $('selVoice').value = save.voice;
+  $('selLang').value = save.lang; $('selVoice').value = save.voice; guide.i = -1; renderGuide();
   document.querySelectorAll('#pb-sound input').forEach(i => { i.value = save.audio[i.dataset.a]; });
   $('chkUnlock').checked = save.unlockAll;
   renderProg(); faceEd.img = null; $('faceSave').disabled = true; $('faceMsg').textContent = ''; drawFaceEditor();
@@ -1351,8 +1368,9 @@ $('kidAdd').onclick = () => {
   renderKidList();
   const inp = $('kidname-' + p.id); if (inp) { inp.focus(); inp.select(); }
 };
-$('selLang').onchange = e => { save.lang = e.target.value === 'en' ? 'en' : 'vi'; persist(); renderVoiceInfo(); renderVoiceList(); };
-$('selVoice').onchange = e => { save.voice = ['auto', 'claude', 'off'].includes(e.target.value) ? e.target.value : 'auto'; persist(); renderVoiceInfo(); };
+$('selLang').onchange = e => { stopRec(true); save.lang = e.target.value === 'en' ? 'en' : 'vi'; save.voiceName = ''; persist(); renderVoiceInfo(); renderVoiceList(); guide.i = -1; renderGuide(); };
+$('selVoice').onchange = e => { save.voice = e.target.value === 'off' ? 'off' : 'auto'; persist(); renderVoiceInfo(); };
+$('selDevVoice').onchange = e => { save.voiceName = String(e.target.value || '').slice(0, 120); persist(); renderVoiceInfo(); audio(); say(['hello']); };
 document.querySelectorAll('#pb-sound input').forEach(i => i.oninput = () => { save.audio[i.dataset.a] = clamp(+i.value, 0, 1); applyVolumes(); persist(); });
 document.querySelectorAll('#pb-sound input').forEach(i => i.onchange = () => { audio(); if (i.dataset.a === 'voice') say(['good1']); else sfx.good(); });
 $('chkUnlock').onchange = e => { save.unlockAll = e.target.checked; persist(); };
@@ -1363,17 +1381,22 @@ function renderVoiceInfo() {
   const lang = save.lang, v = window.speechSynthesis ? devVoice(lang) : null;
   const ln = lang === 'vi' ? 'tiếng Việt' : 'tiếng Anh';
   const lines = [];
-  lines.push(v ? `Giọng đọc ${ln} của máy: có (${esc(v.name)}).` : `Máy này chưa có giọng đọc ${ln}.`);
-  lines.push(ctts ? 'Giọng Claude: dùng được trong trang này (cần mạng).' : 'Giọng Claude: không dùng được ở đây.');
   const n = CLIP_IDS.filter(id => PH[lang][id] && recIndex.has(recKey(lang, id))).length, tot = CLIP_IDS.filter(id => PH[lang][id]).length;
-  lines.push(`Giọng bạn thu: ${n}/${tot} câu.`);
-  if (!v && !ctts && n < tot) lines.push('<b>Hãy thu giọng của bạn ở dưới để bé nghe được hướng dẫn.</b>');
+  lines.push(`Giọng bạn đã thu: ${n}/${tot} câu.`);
+  lines.push(v ? `Giọng ${ln} của máy đang dùng: ${esc(v.name)}.` : `Máy hoặc trình duyệt này chưa có giọng đọc ${ln}.`);
+  if (lang === 'vi') lines.push('Giọng máy đọc tiếng Việt thường chưa chuẩn. Nếu muốn dùng giọng máy: trên Windows, mở trang game bằng Microsoft Edge, thường có giọng tiếng Việt tự nhiên (HoaiMy, NamMinh); trên iPhone, iPad, tải giọng tiếng Việt trong Cài đặt, Trợ năng, Nội dung được đọc.');
   box.innerHTML = lines.join('<br>');
+  const sel = $('selDevVoice');
+  if (sel) {
+    const vs = langVoices(lang);
+    sel.innerHTML = vs.length ? vs.map(x => `<option value="${esc(x.name)}">${esc(x.name)}</option>`).join('') : '<option value="">(không có giọng)</option>';
+    sel.disabled = !vs.length; if (v) sel.value = v.name;
+  }
 }
 /* recording */
 let rec = null;
 function micMsg(t) { const m = $('micInfo'); m.hidden = !t; m.textContent = t || ''; }
-async function startRec(id) {
+async function startRec(id, onSaved) {
   if (rec) { await stopRec(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) { micMsg('Trình duyệt hoặc ứng dụng này không cho thu âm. Hãy mở trò chơi bằng Safari hoặc Chrome (trang web claude.ai hoặc file .html tải về).'); return; }
   let stream;
@@ -1386,13 +1409,13 @@ async function startRec(id) {
   try { mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 48000 } : undefined); }
   catch (e) { try { mr = new MediaRecorder(stream); } catch (e2) { stream.getTracks().forEach(t => t.stop()); micMsg('Không thu được âm trên trình duyệt này.'); return; } }
   hush();
-  const r = { mr, stream, chunks: [], id, lang: save.lang, cancel: false };
+  const r = { mr, stream, chunks: [], id, lang: save.lang, cancel: false, onSaved };
   rec = r;
   mr.ondataavailable = e => { if (e.data && e.data.size) r.chunks.push(e.data); };
   mr.onstop = () => finishRec(r);
   try { mr.start(); } catch (e) { stream.getTracks().forEach(t => t.stop()); rec = null; micMsg('Không bắt đầu thu được.'); return; }
   r.timer = setTimeout(() => stopRec(), 6000);
-  renderVoiceList();
+  renderVoiceList(); renderGuide();
 }
 function stopRec(cancel) {
   if (!rec) return;
@@ -1403,7 +1426,7 @@ function finishRec(r) {
   if (r.finished) return; r.finished = true;
   try { r.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
   if (rec === r) rec = null;
-  if (r.cancel || !r.chunks.length) { renderVoiceList(); return; }
+  if (r.cancel || !r.chunks.length) { renderVoiceList(); renderGuide(); return; }
   const blob = new Blob(r.chunks, { type: r.mr.mimeType || r.chunks[0].type || 'audio/webm' });
   if (blob.size > 500000) { micMsg('Đoạn thu quá dài, hãy thu lại ngắn hơn.'); renderVoiceList(); return; }
   const fr = new FileReader();
@@ -1412,12 +1435,44 @@ function finishRec(r) {
     if (!store.set(k, fr.result)) { micMsg('Bộ nhớ của trình duyệt đã đầy, không lưu được đoạn này.'); renderVoiceList(); return; }
     recIndex.add(k); clipCache.delete(k);
     renderVoiceList(); renderVoiceInfo();
-    if (r.lang === save.lang) say([r.id]);
+    if (r.onSaved) r.onSaved();
+    else if (r.lang === save.lang) say([r.id]);
   };
   fr.readAsDataURL(blob);
 }
+/* guided recording: one phrase at a time */
+const guide = { i: -1 };
+const guideIds = () => CLIP_IDS.filter(id => PH[save.lang][id]);
+function renderGuide() {
+  const ids = guideIds(); if (!$('gText')) return;
+  if (guide.i < 0) { const k = ids.findIndex(id => !hasRec(id)); guide.i = k < 0 ? 0 : k; }
+  guide.i = clamp(guide.i, 0, ids.length - 1);
+  const id = ids[guide.i], n = ids.filter(hasRec).length;
+  const recing = rec && rec.id === id;
+  $('gPos').textContent = `Câu ${guide.i + 1}/${ids.length} · đã thu ${n}/${ids.length}` + (hasRec(id) ? ' · câu này đã có giọng' : '');
+  $('gText').textContent = PH[save.lang][id];
+  $('gNote').textContent = (save.lang === 'vi' && CLIP_NOTE[id]) || '';
+  const b = $('gRec'); b.className = 'btn big ' + (recing ? 'recing' : 'rec');
+  b.innerHTML = (recing ? ICON.stop + ' Dừng' : ICON.mic + (hasRec(id) ? ' Thu lại' : ' Thu'));
+  $('gPrev').disabled = guide.i === 0; $('gNext').disabled = guide.i >= ids.length - 1;
+}
+$('gRec').onclick = () => {
+  audio();
+  const ids = guideIds(), id = ids[guide.i];
+  if (rec) { stopRec(); return; }
+  startRec(id, async () => {
+    await say([id]);
+    const rest = ids.findIndex((x, j) => j > guide.i && !hasRec(x));
+    if (rest >= 0) guide.i = rest;
+    renderGuide();
+  });
+};
+$('gPlay').onclick = () => { audio(); say([guideIds()[guide.i]]); };
+$('gPrev').onclick = () => { stopRec(true); guide.i--; renderGuide(); };
+$('gNext').onclick = () => { stopRec(true); guide.i++; renderGuide(); };
 function renderVoiceList() {
   const box = $('voiceList'); if (!box) return; box.innerHTML = '';
+  renderGuide();
   const lang = save.lang;
   CLIP_IDS.forEach(id => {
     const text = PH[lang][id]; if (!text) return;
@@ -1428,12 +1483,13 @@ function renderVoiceList() {
     const pb = el('button', 'btn', r); pb.innerHTML = ICON.play; pb.setAttribute('aria-label', 'Nghe thử'); pb.onclick = () => { audio(); say([id]); };
     const rb = el('button', 'btn ' + (recing ? 'recing' : 'rec'), r); rb.innerHTML = recing ? ICON.stop : ICON.mic; rb.setAttribute('aria-label', recing ? 'Dừng thu' : 'Thu giọng');
     rb.onclick = () => { audio(); if (recing) stopRec(); else startRec(id); };
-    if (has) { const db = el('button', 'btn', r); db.innerHTML = ICON.trash; db.setAttribute('aria-label', 'Xoá đoạn thu'); db.onclick = () => { const k = recKey(lang, id); store.del(k); recIndex.delete(k); clipCache.delete(k); renderVoiceList(); renderVoiceInfo(); }; }
+    t.onclick = () => { guide.i = guideIds().indexOf(id); renderGuide(); $('guide').scrollIntoView && $('guide').scrollIntoView({ block: 'nearest' }); };
+    if (has) { const db = el('button', 'btn', r); db.innerHTML = ICON.trash; db.setAttribute('aria-label', 'Xoá đoạn thu'); db.onclick = () => { const k = recKey(lang, id); store.del(k); recIndex.delete(k); clipCache.delete(k); renderVoiceList(); renderVoiceInfo(); renderGuide(); }; }
   });
 }
 $('voiceClear').onclick = () => askInline($('voiceAsk'), 'Xoá hết giọng đã thu cho ngôn ngữ này?', 'Xoá hết', () => {
   CLIP_IDS.forEach(id => { const k = recKey(save.lang, id); store.del(k); recIndex.delete(k); clipCache.delete(k); });
-  renderVoiceList(); renderVoiceInfo();
+  renderVoiceList(); renderVoiceInfo(); guide.i = -1; renderGuide();
 });
 /* face photo (circle crop) */
 const faceEd = { img: null, scale: 1, ox: 0, oy: 0, pts: new Map(), pinch: null };
