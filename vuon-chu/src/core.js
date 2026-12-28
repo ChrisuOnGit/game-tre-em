@@ -41,7 +41,7 @@
   const KEY = 'vuonchu.v1';
   const AVATARS = ['🐰', '🐱', '🐶', '🐼', '🐸', '🦊', '🐻', '🐯', '🐧', '🦄', '🐢', '🐝'];
   VC.AVATARS = AVATARS;
-  const newProfile = (name, avatar) => ({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name || 'Bé', avatar: avatar || '🐰', lang: 'vi', grade: { vi: 1, en: 1 }, srs: {}, stars: 0, days: {}, lessons: {}, created: today() });
+  const newProfile = (name, avatar) => ({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name || 'Bé', avatar: avatar || '🐰', lang: 'vi', grade: { vi: 1, en: 1 }, srs: {}, stars: 0, days: {}, lessons: {}, created: today(), diff: 'n', season: 'auto', decor: true, audio: { master: 0.8, music: 0.45, fx: 0.8, voice: 1, amb: 0.35, mute: false } });
   let store = null;
   function blank() { const p = newProfile('Bé 1', '🐰'); return { v: 1, profiles: [p], current: p.id, settings: { voice: 'auto', rate: 0.9, fx: true, perLesson: 8, goal: 2 } }; }
   function load() {
@@ -51,7 +51,7 @@
   function fix(s) {
     const b = blank();
     s.settings = Object.assign(b.settings, s.settings || {});
-    s.profiles.forEach((p) => { Object.assign(p, Object.assign(newProfile(p.name, p.avatar), p)); p.grade = Object.assign({ vi: 1, en: 1 }, p.grade); });
+    s.profiles.forEach((p) => { const d = newProfile(p.name, p.avatar); Object.assign(p, Object.assign(d, p)); p.grade = Object.assign({ vi: 1, en: 1 }, p.grade); p.audio = Object.assign({}, d.audio, p.audio); if (!['d', 'n', 'k'].includes(p.diff)) p.diff = 'n'; if (!['auto', 'xuan', 'ha', 'thu', 'dong'].includes(p.season)) p.season = 'auto'; for (const k in p.audio) if (k !== 'mute') p.audio[k] = Math.max(0, Math.min(1, +p.audio[k] || 0)); p.audio.mute = !!p.audio.mute; });
     if (!s.profiles.find((p) => p.id === s.current)) s.current = s.profiles[0].id;
     return s;
   }
@@ -69,13 +69,15 @@
   };
   VC.resetProfile = (id) => { const p = store.profiles.find((x) => x.id === id); if (p) { p.srs = {}; p.stars = 0; p.days = {}; p.lessons = {}; VC.save(); } };
   // Mã chuyển tiến độ: chép sang máy khác (điện thoại ↔ máy tính)
-  VC.exportCode = (id) => {
+  VC.exportCode = (id, withFace) => {
     const p = store.profiles.find((x) => x.id === id) || VC.me();
-    const json = JSON.stringify({ vc: 1, p });
+    const face = withFace && VC.faceOf ? VC.faceOf(p.id) : null;
+    const json = JSON.stringify(face ? { vc: 1, p, face } : { vc: 1, p });
     return 'VUONCHU1:' + btoa(unescape(encodeURIComponent(json)));
   };
   VC.importCode = (code) => {
     code = String(code || '').trim().replace(/\s+/g, '');
+    if (code.startsWith('{')) { try { const j = JSON.parse(code); if (j && j.code) code = String(j.code).replace(/\s+/g, ''); } catch (e) { /* không phải tệp sao lưu */ } }
     if (!code.startsWith('VUONCHU1:')) throw new Error('Mã không đúng. Mã phải bắt đầu bằng VUONCHU1:');
     const obj = JSON.parse(decodeURIComponent(escape(atob(code.slice(9)))));
     if (!obj || !obj.p || typeof obj.p !== 'object') throw new Error('Mã không đọc được.');
@@ -84,7 +86,9 @@
     p.name = String(p.name || 'Bé').slice(0, 24);
     p.avatar = AVATARS.includes(p.avatar) ? p.avatar : '🐰';
     store.profiles.push(fix({ profiles: [p], current: p.id }).profiles[0]);
-    store.current = p.id; VC.save(); return p;
+    store.current = p.id; VC.save();
+    const f = obj.face; if (f && VC.setFace && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(f.img || '') && f.img.length < 600000) VC.setFace(p.id, { img: f.img, dx: Math.max(-20, Math.min(20, +f.dx || 0)), dy: Math.max(-20, Math.min(20, +f.dy || 0)), scale: Math.max(0.4, Math.min(2.5, +f.scale || 1)) });
+    return p;
   };
 
   // ---------- Ôn tập ngắt quãng (5 hộp) ----------
@@ -153,22 +157,7 @@
   VC.confusables = (ini) => { const out = new Set(); for (const g of CONFUSE) if (g.includes(ini)) g.forEach((x) => x !== ini && out.add(x)); return [...out]; };
   VC.INITIALS = INITIALS;
 
-  // ---------- Âm thanh hiệu ứng ----------
-  let actx = null;
-  VC.fx = (kind) => {
-    if (!store.settings.fx) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      const notes = { ok: [660, 880], bad: [220, 180], win: [523, 659, 784, 1047], tap: [520], grow: [392, 523, 659] }[kind] || [440];
-      notes.forEach((f, i) => {
-        const o = actx.createOscillator(), g = actx.createGain(); const t0 = actx.currentTime + i * 0.11;
-        o.type = kind === 'bad' ? 'square' : 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? 0.05 : 0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
-        o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + 0.22);
-      });
-    } catch (e) { /* không có âm thanh */ }
-  };
+  VC.fx = () => {}; // sound.js thay bằng âm thanh thật
 
   // ---------- Giọng đọc ----------
   // Ưu tiên giọng có sẵn trên máy; nếu máy không có giọng của ngôn ngữ đó thì dùng giọng Claude (nếu trang được phép).
@@ -185,9 +174,10 @@
     const rate = store.settings.rate || 0.9; const v = voiceFor(lang);
     const useDevice = v && (m === 'device' || m === 'auto');
     if (useDevice) {
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; speechSynthesis.speak(u); return; } catch (e) { /* thử giọng Claude */ }
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; u.volume = VC.voiceVolume ? VC.voiceVolume() : 1; if (!u.volume) return; speechSynthesis.speak(u); return; } catch (e) { /* thử giọng Claude */ }
     }
     if (m === 'device') return;
+    if (VC.voiceVolume && !VC.voiceVolume()) return;
     await ttsReady;
     if (ctts) { try { await ctts.speak(text, { language: lang, rate: Math.max(0.7, Math.min(1.5, rate)) }); } catch (e) { /* bị từ chối hoặc tạm giới hạn */ } }
   };
@@ -209,13 +199,14 @@
     if (edition === 'desktop') k.push('type');
     return k;
   }
+  const DF = () => ({ d: 0, n: 1, k: 2 }[(VC.me() || {}).diff] ?? 1);
   function others(t, it, n, field) { return VC.pick(t.items.filter((x) => x !== it && x[field] !== it[field]), n); }
   function makePic(t, it, kind) {
     const q = { kind, item: it, topic: t, lang: t.lang };
-    if (kind === 'listen' || kind === 'read') { q.choices = VC.shuffle([it, ...others(t, it, 3, 'e')]); return q; }
+    if (kind === 'listen' || kind === 'read') { q.choices = VC.shuffle([it, ...others(t, it, [2, 3, 5][DF()], 'e')]); return q; }
     if (kind === 'tone') {
       const s = syls(it.w); if (s.length !== 1) return makePic(t, it, 'read');
-      const right = VC.toneOf(it.w); const opts = VC.shuffle([right, ...VC.pick([0, 1, 2, 3, 4, 5].filter((x) => x !== right), 3)]);
+      const right = VC.toneOf(it.w); const opts = VC.shuffle([right, ...VC.pick([0, 1, 2, 3, 4, 5].filter((x) => x !== right), [2, 3, 5][DF()])]);
       q.base = VC.stripTone(it.w); q.opts = opts.map((x) => ({ t: x, s: VC.applyTone(it.w, x) })); q.right = right; return q;
     }
     if (kind === 'missing') {
@@ -223,25 +214,25 @@
         const s = syls(it.w); const idx = VC.shuffle(s.map((_, i) => i)).find((i) => VC.splitInitial(s[i])[0]);
         if (idx === undefined) return makePic(t, it, 'read');
         const [ini, rest] = VC.splitInitial(s[idx]); const lo = ini.toLowerCase();
-        let d = VC.confusables(lo); if (d.length < 2) d = d.concat(VC.pick(INITIALS.filter((x) => x !== lo && !d.includes(x)), 2 - d.length));
+        const nd = [1, 2, 3][DF()]; let d = VC.confusables(lo); if (d.length < nd) d = d.concat(VC.pick(INITIALS.filter((x) => x !== lo && !d.includes(x)), nd - d.length));
         q.parts = { before: s.slice(0, idx).join(' '), rest, after: s.slice(idx + 1).join(' '), upper: ini !== lo };
-        q.answer = lo; q.opts = VC.shuffle([lo, ...VC.pick(d, 2)]); return q;
+        q.answer = lo; q.opts = VC.shuffle([lo, ...VC.pick(d, nd)]); return q;
       }
       const w = it.w; const idxs = [...w].map((c, i) => (/[a-z]/i.test(c) ? i : -1)).filter((i) => i >= 0);
       const i = idxs.length > 2 ? VC.pick(idxs.slice(1), 1)[0] : idxs[0]; const c = w[i].toLowerCase();
       const letters = 'abcdefghijklmnoprstuwy'.split('').filter((x) => x !== c);
-      q.parts = { before: w.slice(0, i), after: w.slice(i + 1) }; q.answer = c; q.opts = VC.shuffle([c, ...VC.pick(letters, 2)]); return q;
+      q.parts = { before: w.slice(0, i), after: w.slice(i + 1) }; q.answer = c; q.opts = VC.shuffle([c, ...VC.pick(letters, [1, 2, 3][DF()])]); return q;
     }
     if (kind === 'build') {
       if (t.lang === 'vi') {
         const s = syls(it.w); if (s.length < 2) return makePic(t, it, g1fallback(t));
         const extra = []; const pick = VC.pick(s, 2);
         for (const x of pick) { const tn = VC.toneOf(x); const alt = VC.applyTone(x, [1, 2, 0, 1, 3, 2][tn]); if (alt !== x && !s.includes(alt)) extra.push(alt); else { const [ini, rest] = VC.splitInitial(x); const c = VC.confusables(ini.toLowerCase())[0]; if (c && !s.includes(c + rest)) extra.push(c + rest); } }
-        q.answer = s; q.tiles = VC.shuffle([...s, ...extra.slice(0, t.grade >= 3 ? 2 : 1)]); return q;
+        q.answer = s; q.tiles = VC.shuffle([...s, ...extra.slice(0, [0, t.grade >= 3 ? 2 : 1, 2][DF()])]); return q;
       }
       const letters = [...it.w.replace(/[^A-Za-z]/g, '').toLowerCase()];
       if (letters.length > 9) return makePic(t, it, 'missing');
-      const extra = t.grade >= 4 ? VC.pick('abcdeghiklmnoprstuy'.split('').filter((x) => !letters.includes(x)), 2) : [];
+      const ne = [0, t.grade >= 4 ? 2 : 0, t.grade >= 4 ? 3 : 2][DF()]; const extra = VC.pick('abcdeghiklmnoprstuy'.split('').filter((x) => !letters.includes(x)), ne);
       q.answer = letters; q.tiles = VC.shuffle([...letters, ...extra]); return q;
     }
     if (kind === 'type') return q;
@@ -252,9 +243,9 @@
     // Hỏi theo một trong hai chiều; nhiễu lấy từ các cặp khác trong cùng chủ đề
     const flip = Math.random() < 0.5; const from = flip ? it.b : it.a; const ans = flip ? it.a : it.b;
     const pool = t.items.filter((x) => x !== it).flatMap((x) => [x.a, x.b]).filter((x) => x !== ans && x !== from);
-    return { kind: 'rel', item: it, topic: t, lang: t.lang, from, answer: ans, rel: t.rel, opts: VC.shuffle([ans, ...VC.pick(pool, 2)]) };
+    return { kind: 'rel', item: it, topic: t, lang: t.lang, from, answer: ans, rel: t.rel, opts: VC.shuffle([ans, ...VC.pick(pool, [1, 2, 3][DF()])]) };
   }
-  function makeSent(t, it) { return { kind: 'sent', item: it, topic: t, lang: t.lang, answer: it.a, opts: VC.shuffle([it.a, ...it.d]) }; }
+  function makeSent(t, it) { return { kind: 'sent', item: it, topic: t, lang: t.lang, answer: it.a, opts: VC.shuffle([it.a, ...(DF() === 0 ? it.d.slice(0, 1) : it.d)]) }; }
   function makeSort(t, it) { return { kind: 'sort', item: it, topic: t, lang: t.lang, cats: t.cats, answer: it.c }; }
   VC.buildLesson = (t, edition) => {
     const n = Math.max(4, Math.min(12, store.settings.perLesson || 8));
@@ -264,11 +255,11 @@
       const kinds = picKinds(t, edition);
       items.forEach((it, i) => {
         const c = VC.card(it.k); let kind;
-        if (!c || c.b === 0) kind = t.grade <= 2 || t.lang === 'en' ? 'listen' : 'read';
+        if (!c || c.b === 0) kind = DF() === 2 && t.grade >= 2 ? (t.lang === 'vi' ? 'missing' : 'read') : t.grade <= 2 || t.lang === 'en' ? 'listen' : 'read';
         else kind = kinds[(i + (c.b || 0)) % kinds.length];
         qs.push(makePic(t, it, kind));
       });
-      const pairItems = items.length >= 3 ? VC.pick(items, edition === 'desktop' ? 4 : 3) : null;
+      const np = edition === 'desktop' ? [3, 4, 6][DF()] : [3, 3, 4][DF()]; const pairItems = items.length >= 3 ? VC.pick(items, Math.min(np, items.length)) : null;
       if (pairItems) qs.push({ kind: 'pairs', topic: t, lang: t.lang, items: pairItems });
       if (edition === 'desktop' && items.length >= 4 && t.grade >= 2) qs.push({ kind: 'rain', topic: t, lang: t.lang, items: VC.pick(t.items, Math.min(8, t.items.length)) });
     } else if (t.type === 'rel') items.forEach((it) => qs.push(makeRel(t, it)));

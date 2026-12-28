@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vườn Chữ cho máy tính</title>
-<meta name="claude:search" content="Vườn Chữ là trò chơi học từ vựng cho trẻ tiểu học, bản đầy đủ cho máy tính. Bé nghe từ, chạm đúng hình, chọn dấu thanh, ghép chữ, lật thẻ tìm cặp, gõ từ và chơi mưa chữ bằng tiếng Việt hoặc tiếng Anh từ lớp 1 đến lớp 5. Mỗi chủ đề là một chậu cây trong khu vườn, cây lớn dần khi bé học đúng. Có bảng theo dõi cho phụ huynh. Kiểu trò chơi giáo dục, flashcard, ôn tập ngắt quãng.">
+<meta name="claude:search" content="Vườn Chữ là trò chơi học từ vựng cho trẻ tiểu học, bản đầy đủ cho máy tính. Bé nghe từ, chạm đúng hình, chọn dấu thanh, ghép chữ, lật thẻ tìm cặp, gõ từ và chơi mưa chữ bằng tiếng Việt hoặc tiếng Anh từ lớp 1 đến lớp 5. Bé có thể đặt ảnh mặt mình lên nhân vật, chọn độ khó và mùa trong năm, nghe nhạc nền nhẹ nhàng. Mỗi chủ đề là một chậu cây trong khu vườn, cây lớn dần khi bé học đúng. Có bảng theo dõi cho phụ huynh. Kiểu trò chơi giáo dục, flashcard, ôn tập ngắt quãng.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#bfe9ff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +119,66 @@ h1,h2,h3{margin:0;line-height:1.1}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 .pop{animation:pop .45s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- Mùa ---------- */
+:root[data-season=xuan]{--sky:light-dark(#d4f0ff,#10233a);--sky2:light-dark(#f2fbff,#142b45);--grass:light-dark(#7ccf5a,#22703c);--grass2:light-dark(#5cb845,#195a30)}
+:root[data-season=ha]{--sky:light-dark(#9fdcff,#0b2036);--sky2:light-dark(#e6f7ff,#112a44);--grass:light-dark(#4fb83a,#1d6a35);--grass2:light-dark(#3c9e2c,#16552a)}
+:root[data-season=thu]{--sky:light-dark(#ffe2b8,#2a1c14);--sky2:light-dark(#fff5e6,#33241a);--grass:light-dark(#c9a43e,#6b5520);--grass2:light-dark(#b48a2c,#57441a)}
+:root[data-season=dong]{--sky:light-dark(#dde9f5,#101b2a);--sky2:light-dark(#f4f8fc,#16233a);--grass:light-dark(#eef4fa,#2b3a4d);--grass2:light-dark(#d7e3ef,#223042)}
+:root[data-season=dong] .field h2{color:light-dark(#2b4a6b,#e6f0ff);text-shadow:none}
+/* ---------- Vật trang trí ---------- */
+#decor{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.dec{position:absolute;left:var(--x);top:var(--y);width:calc(26px * var(--s));animation:var(--d) linear forwards;opacity:.9}
+.dec svg{width:100%;height:auto;display:block}
+.dec.fall{top:-40px;animation-name:fall}
+.dec.drift{width:calc(90px * var(--s));left:-120px;opacity:.75;animation-name:drift}
+.dec.fly{width:calc(34px * var(--s));left:-50px;animation-name:fly}
+.dec.flutter{width:calc(28px * var(--s));left:-40px;animation-name:flutter}
+.dec.blow{width:calc(90px * var(--s));left:-100px;animation-name:blow;opacity:.7}
+.dec.crawl{width:48px;top:auto;bottom:calc(6px + env(safe-area-inset-bottom));left:-60px;animation-name:crawl}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
+@keyframes drift{to{transform:translateX(calc(100vw + 240px))}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(55vw,-30px)}100%{transform:translate(calc(100vw + 120px),10px)}}
+@keyframes flutter{0%{transform:translate(0,0)}25%{transform:translate(25vw,-40px)}50%{transform:translate(50vw,20px)}75%{transform:translate(75vw,-30px)}100%{transform:translate(calc(100vw + 80px),0)}}
+@keyframes blow{0%{transform:translateX(0);opacity:0}20%{opacity:.7}100%{transform:translateX(calc(100vw + 200px));opacity:0}}
+@keyframes crawl{to{transform:translateX(calc(100vw + 120px))}}
+.sun{position:absolute;right:-26px;top:-26px;width:120px;opacity:.95}
+.sun .rays{transform-origin:50px 50px;animation:spin 40s linear infinite}
+.rays-light{position:absolute;right:0;top:0;width:60vw;height:60vh;background:radial-gradient(circle at 100% 0,rgba(255,236,150,.35),transparent 60%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- Cô Ong cổ vũ ---------- */
+.cheer{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:4px;z-index:12;pointer-events:none;transform:translateX(140%);transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.cheer.on{transform:none}
+.cheer .bubble{background:var(--card);color:var(--ink);border-radius:16px 16px 4px 16px;padding:8px 12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:12em}
+.cheer .bubble b{color:var(--coral);display:block;font-size:20px}
+.cheer .bee{animation:hover 1.2s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-6px)}}
+/* ---------- Đường chạy ---------- */
+.track{position:relative;flex:1;height:58px;border-radius:16px;background:linear-gradient(var(--sky),var(--sky2));overflow:hidden}
+.track .ground{position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--grass)}
+.track .goal{position:absolute;right:2px;bottom:6px;display:flex;align-items:flex-end}
+.track .goal .flag{font-size:20px;margin-left:-6px}
+.track .runner{position:absolute;bottom:8px;transition:left .8s ease-out}
+.track .tdecor .dec{width:18px}
+.runner.walk .mascot{animation:walk .9s ease-in-out infinite}
+.runner.run .mascot{animation:walk .45s ease-in-out infinite}
+.runner.jump .mascot{animation:jump .6s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px) rotate(-8deg)}}
+.pace{text-align:center;margin-top:-6px;min-height:1.2em}
+.streak{font-weight:800;color:var(--coral);white-space:nowrap}
+/* ---------- Ảnh mặt ---------- */
+.face .fwrap{background:var(--card);border-radius:18px;padding:8px;box-shadow:var(--shadow);margin:10px 0}
+.face canvas{display:block;width:100%;max-height:60vh;object-fit:contain;touch-action:none;border-radius:12px}
+.fprev{width:220px;max-width:70vw;aspect-ratio:1;background:linear-gradient(var(--sky),var(--grass));border-radius:24px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.fprev svg{width:100%;height:auto}
+.mini{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0}
+.mini button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--card);font-weight:700;box-shadow:var(--shadow);font-size:15px}
+.mini button[aria-pressed=true]{background:var(--sun);color:#2b2100}
+.mini span{align-self:center;font-weight:700;color:var(--muted);font-size:15px}
+.slider{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.slider label{font-weight:700}
+.lmeta{display:flex;justify-content:space-between;padding:0 18px;min-height:1.5em}
+.finish{display:flex;align-items:flex-end;gap:6px}
 
 </style>
 <style>
@@ -171,6 +231,7 @@ h1,h2,h3{margin:0;line-height:1.1}
 </style>
 </head>
 <body>
+<div id="decor" aria-hidden="true"></div>
 <div id="app"><p style="padding:24px">Đang mở Vườn Chữ…</p></div>
 <script>window.VC_EDITION = 'desktop';</script>
 <script>
@@ -351,7 +412,7 @@ window.VC_DATA = {
   const KEY = 'vuonchu.v1';
   const AVATARS = ['🐰', '🐱', '🐶', '🐼', '🐸', '🦊', '🐻', '🐯', '🐧', '🦄', '🐢', '🐝'];
   VC.AVATARS = AVATARS;
-  const newProfile = (name, avatar) => ({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name || 'Bé', avatar: avatar || '🐰', lang: 'vi', grade: { vi: 1, en: 1 }, srs: {}, stars: 0, days: {}, lessons: {}, created: today() });
+  const newProfile = (name, avatar) => ({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name || 'Bé', avatar: avatar || '🐰', lang: 'vi', grade: { vi: 1, en: 1 }, srs: {}, stars: 0, days: {}, lessons: {}, created: today(), diff: 'n', season: 'auto', decor: true, audio: { master: 0.8, music: 0.45, fx: 0.8, voice: 1, amb: 0.35, mute: false } });
   let store = null;
   function blank() { const p = newProfile('Bé 1', '🐰'); return { v: 1, profiles: [p], current: p.id, settings: { voice: 'auto', rate: 0.9, fx: true, perLesson: 8, goal: 2 } }; }
   function load() {
@@ -361,7 +422,7 @@ window.VC_DATA = {
   function fix(s) {
     const b = blank();
     s.settings = Object.assign(b.settings, s.settings || {});
-    s.profiles.forEach((p) => { Object.assign(p, Object.assign(newProfile(p.name, p.avatar), p)); p.grade = Object.assign({ vi: 1, en: 1 }, p.grade); });
+    s.profiles.forEach((p) => { const d = newProfile(p.name, p.avatar); Object.assign(p, Object.assign(d, p)); p.grade = Object.assign({ vi: 1, en: 1 }, p.grade); p.audio = Object.assign({}, d.audio, p.audio); if (!['d', 'n', 'k'].includes(p.diff)) p.diff = 'n'; if (!['auto', 'xuan', 'ha', 'thu', 'dong'].includes(p.season)) p.season = 'auto'; for (const k in p.audio) if (k !== 'mute') p.audio[k] = Math.max(0, Math.min(1, +p.audio[k] || 0)); p.audio.mute = !!p.audio.mute; });
     if (!s.profiles.find((p) => p.id === s.current)) s.current = s.profiles[0].id;
     return s;
   }
@@ -379,13 +440,15 @@ window.VC_DATA = {
   };
   VC.resetProfile = (id) => { const p = store.profiles.find((x) => x.id === id); if (p) { p.srs = {}; p.stars = 0; p.days = {}; p.lessons = {}; VC.save(); } };
   // Mã chuyển tiến độ: chép sang máy khác (điện thoại ↔ máy tính)
-  VC.exportCode = (id) => {
+  VC.exportCode = (id, withFace) => {
     const p = store.profiles.find((x) => x.id === id) || VC.me();
-    const json = JSON.stringify({ vc: 1, p });
+    const face = withFace && VC.faceOf ? VC.faceOf(p.id) : null;
+    const json = JSON.stringify(face ? { vc: 1, p, face } : { vc: 1, p });
     return 'VUONCHU1:' + btoa(unescape(encodeURIComponent(json)));
   };
   VC.importCode = (code) => {
     code = String(code || '').trim().replace(/\s+/g, '');
+    if (code.startsWith('{')) { try { const j = JSON.parse(code); if (j && j.code) code = String(j.code).replace(/\s+/g, ''); } catch (e) { /* không phải tệp sao lưu */ } }
     if (!code.startsWith('VUONCHU1:')) throw new Error('Mã không đúng. Mã phải bắt đầu bằng VUONCHU1:');
     const obj = JSON.parse(decodeURIComponent(escape(atob(code.slice(9)))));
     if (!obj || !obj.p || typeof obj.p !== 'object') throw new Error('Mã không đọc được.');
@@ -394,7 +457,9 @@ window.VC_DATA = {
     p.name = String(p.name || 'Bé').slice(0, 24);
     p.avatar = AVATARS.includes(p.avatar) ? p.avatar : '🐰';
     store.profiles.push(fix({ profiles: [p], current: p.id }).profiles[0]);
-    store.current = p.id; VC.save(); return p;
+    store.current = p.id; VC.save();
+    const f = obj.face; if (f && VC.setFace && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(f.img || '') && f.img.length < 600000) VC.setFace(p.id, { img: f.img, dx: Math.max(-20, Math.min(20, +f.dx || 0)), dy: Math.max(-20, Math.min(20, +f.dy || 0)), scale: Math.max(0.4, Math.min(2.5, +f.scale || 1)) });
+    return p;
   };
 
   // ---------- Ôn tập ngắt quãng (5 hộp) ----------
@@ -463,22 +528,7 @@ window.VC_DATA = {
   VC.confusables = (ini) => { const out = new Set(); for (const g of CONFUSE) if (g.includes(ini)) g.forEach((x) => x !== ini && out.add(x)); return [...out]; };
   VC.INITIALS = INITIALS;
 
-  // ---------- Âm thanh hiệu ứng ----------
-  let actx = null;
-  VC.fx = (kind) => {
-    if (!store.settings.fx) return;
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.state === 'suspended') actx.resume();
-      const notes = { ok: [660, 880], bad: [220, 180], win: [523, 659, 784, 1047], tap: [520], grow: [392, 523, 659] }[kind] || [440];
-      notes.forEach((f, i) => {
-        const o = actx.createOscillator(), g = actx.createGain(); const t0 = actx.currentTime + i * 0.11;
-        o.type = kind === 'bad' ? 'square' : 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(kind === 'tap' ? 0.05 : 0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
-        o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + 0.22);
-      });
-    } catch (e) { /* không có âm thanh */ }
-  };
+  VC.fx = () => {}; // sound.js thay bằng âm thanh thật
 
   // ---------- Giọng đọc ----------
   // Ưu tiên giọng có sẵn trên máy; nếu máy không có giọng của ngôn ngữ đó thì dùng giọng Claude (nếu trang được phép).
@@ -495,9 +545,10 @@ window.VC_DATA = {
     const rate = store.settings.rate || 0.9; const v = voiceFor(lang);
     const useDevice = v && (m === 'device' || m === 'auto');
     if (useDevice) {
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; speechSynthesis.speak(u); return; } catch (e) { /* thử giọng Claude */ }
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; u.volume = VC.voiceVolume ? VC.voiceVolume() : 1; if (!u.volume) return; speechSynthesis.speak(u); return; } catch (e) { /* thử giọng Claude */ }
     }
     if (m === 'device') return;
+    if (VC.voiceVolume && !VC.voiceVolume()) return;
     await ttsReady;
     if (ctts) { try { await ctts.speak(text, { language: lang, rate: Math.max(0.7, Math.min(1.5, rate)) }); } catch (e) { /* bị từ chối hoặc tạm giới hạn */ } }
   };
@@ -519,13 +570,14 @@ window.VC_DATA = {
     if (edition === 'desktop') k.push('type');
     return k;
   }
+  const DF = () => ({ d: 0, n: 1, k: 2 }[(VC.me() || {}).diff] ?? 1);
   function others(t, it, n, field) { return VC.pick(t.items.filter((x) => x !== it && x[field] !== it[field]), n); }
   function makePic(t, it, kind) {
     const q = { kind, item: it, topic: t, lang: t.lang };
-    if (kind === 'listen' || kind === 'read') { q.choices = VC.shuffle([it, ...others(t, it, 3, 'e')]); return q; }
+    if (kind === 'listen' || kind === 'read') { q.choices = VC.shuffle([it, ...others(t, it, [2, 3, 5][DF()], 'e')]); return q; }
     if (kind === 'tone') {
       const s = syls(it.w); if (s.length !== 1) return makePic(t, it, 'read');
-      const right = VC.toneOf(it.w); const opts = VC.shuffle([right, ...VC.pick([0, 1, 2, 3, 4, 5].filter((x) => x !== right), 3)]);
+      const right = VC.toneOf(it.w); const opts = VC.shuffle([right, ...VC.pick([0, 1, 2, 3, 4, 5].filter((x) => x !== right), [2, 3, 5][DF()])]);
       q.base = VC.stripTone(it.w); q.opts = opts.map((x) => ({ t: x, s: VC.applyTone(it.w, x) })); q.right = right; return q;
     }
     if (kind === 'missing') {
@@ -533,25 +585,25 @@ window.VC_DATA = {
         const s = syls(it.w); const idx = VC.shuffle(s.map((_, i) => i)).find((i) => VC.splitInitial(s[i])[0]);
         if (idx === undefined) return makePic(t, it, 'read');
         const [ini, rest] = VC.splitInitial(s[idx]); const lo = ini.toLowerCase();
-        let d = VC.confusables(lo); if (d.length < 2) d = d.concat(VC.pick(INITIALS.filter((x) => x !== lo && !d.includes(x)), 2 - d.length));
+        const nd = [1, 2, 3][DF()]; let d = VC.confusables(lo); if (d.length < nd) d = d.concat(VC.pick(INITIALS.filter((x) => x !== lo && !d.includes(x)), nd - d.length));
         q.parts = { before: s.slice(0, idx).join(' '), rest, after: s.slice(idx + 1).join(' '), upper: ini !== lo };
-        q.answer = lo; q.opts = VC.shuffle([lo, ...VC.pick(d, 2)]); return q;
+        q.answer = lo; q.opts = VC.shuffle([lo, ...VC.pick(d, nd)]); return q;
       }
       const w = it.w; const idxs = [...w].map((c, i) => (/[a-z]/i.test(c) ? i : -1)).filter((i) => i >= 0);
       const i = idxs.length > 2 ? VC.pick(idxs.slice(1), 1)[0] : idxs[0]; const c = w[i].toLowerCase();
       const letters = 'abcdefghijklmnoprstuwy'.split('').filter((x) => x !== c);
-      q.parts = { before: w.slice(0, i), after: w.slice(i + 1) }; q.answer = c; q.opts = VC.shuffle([c, ...VC.pick(letters, 2)]); return q;
+      q.parts = { before: w.slice(0, i), after: w.slice(i + 1) }; q.answer = c; q.opts = VC.shuffle([c, ...VC.pick(letters, [1, 2, 3][DF()])]); return q;
     }
     if (kind === 'build') {
       if (t.lang === 'vi') {
         const s = syls(it.w); if (s.length < 2) return makePic(t, it, g1fallback(t));
         const extra = []; const pick = VC.pick(s, 2);
         for (const x of pick) { const tn = VC.toneOf(x); const alt = VC.applyTone(x, [1, 2, 0, 1, 3, 2][tn]); if (alt !== x && !s.includes(alt)) extra.push(alt); else { const [ini, rest] = VC.splitInitial(x); const c = VC.confusables(ini.toLowerCase())[0]; if (c && !s.includes(c + rest)) extra.push(c + rest); } }
-        q.answer = s; q.tiles = VC.shuffle([...s, ...extra.slice(0, t.grade >= 3 ? 2 : 1)]); return q;
+        q.answer = s; q.tiles = VC.shuffle([...s, ...extra.slice(0, [0, t.grade >= 3 ? 2 : 1, 2][DF()])]); return q;
       }
       const letters = [...it.w.replace(/[^A-Za-z]/g, '').toLowerCase()];
       if (letters.length > 9) return makePic(t, it, 'missing');
-      const extra = t.grade >= 4 ? VC.pick('abcdeghiklmnoprstuy'.split('').filter((x) => !letters.includes(x)), 2) : [];
+      const ne = [0, t.grade >= 4 ? 2 : 0, t.grade >= 4 ? 3 : 2][DF()]; const extra = VC.pick('abcdeghiklmnoprstuy'.split('').filter((x) => !letters.includes(x)), ne);
       q.answer = letters; q.tiles = VC.shuffle([...letters, ...extra]); return q;
     }
     if (kind === 'type') return q;
@@ -562,9 +614,9 @@ window.VC_DATA = {
     // Hỏi theo một trong hai chiều; nhiễu lấy từ các cặp khác trong cùng chủ đề
     const flip = Math.random() < 0.5; const from = flip ? it.b : it.a; const ans = flip ? it.a : it.b;
     const pool = t.items.filter((x) => x !== it).flatMap((x) => [x.a, x.b]).filter((x) => x !== ans && x !== from);
-    return { kind: 'rel', item: it, topic: t, lang: t.lang, from, answer: ans, rel: t.rel, opts: VC.shuffle([ans, ...VC.pick(pool, 2)]) };
+    return { kind: 'rel', item: it, topic: t, lang: t.lang, from, answer: ans, rel: t.rel, opts: VC.shuffle([ans, ...VC.pick(pool, [1, 2, 3][DF()])]) };
   }
-  function makeSent(t, it) { return { kind: 'sent', item: it, topic: t, lang: t.lang, answer: it.a, opts: VC.shuffle([it.a, ...it.d]) }; }
+  function makeSent(t, it) { return { kind: 'sent', item: it, topic: t, lang: t.lang, answer: it.a, opts: VC.shuffle([it.a, ...(DF() === 0 ? it.d.slice(0, 1) : it.d)]) }; }
   function makeSort(t, it) { return { kind: 'sort', item: it, topic: t, lang: t.lang, cats: t.cats, answer: it.c }; }
   VC.buildLesson = (t, edition) => {
     const n = Math.max(4, Math.min(12, store.settings.perLesson || 8));
@@ -574,11 +626,11 @@ window.VC_DATA = {
       const kinds = picKinds(t, edition);
       items.forEach((it, i) => {
         const c = VC.card(it.k); let kind;
-        if (!c || c.b === 0) kind = t.grade <= 2 || t.lang === 'en' ? 'listen' : 'read';
+        if (!c || c.b === 0) kind = DF() === 2 && t.grade >= 2 ? (t.lang === 'vi' ? 'missing' : 'read') : t.grade <= 2 || t.lang === 'en' ? 'listen' : 'read';
         else kind = kinds[(i + (c.b || 0)) % kinds.length];
         qs.push(makePic(t, it, kind));
       });
-      const pairItems = items.length >= 3 ? VC.pick(items, edition === 'desktop' ? 4 : 3) : null;
+      const np = edition === 'desktop' ? [3, 4, 6][DF()] : [3, 3, 4][DF()]; const pairItems = items.length >= 3 ? VC.pick(items, Math.min(np, items.length)) : null;
       if (pairItems) qs.push({ kind: 'pairs', topic: t, lang: t.lang, items: pairItems });
       if (edition === 'desktop' && items.length >= 4 && t.grade >= 2) qs.push({ kind: 'rain', topic: t, lang: t.lang, items: VC.pick(t.items, Math.min(8, t.items.length)) });
     } else if (t.type === 'rel') items.forEach((it) => qs.push(makeRel(t, it)));
@@ -622,6 +674,413 @@ window.VC_DATA = {
 
 </script>
 <script>
+// Vườn Chữ – âm thanh: nhạc nền tự tạo, hiệu ứng, âm thanh thiên nhiên, các kênh âm lượng.
+// Nhạc do code tự sinh (Web Audio), không dùng bài hát có sẵn. Mọi nốt đều ngắn (gảy, búng),
+// không có nốt ngân dài.
+{
+  const VC = window.VC;
+  const DEF = { master: 0.8, music: 0.45, fx: 0.8, voice: 1, amb: 0.35, mute: false };
+  VC.audioDefaults = DEF;
+  const A = () => Object.assign({}, DEF, VC.me().audio || {});
+  let ctx = null, bus = {}, noiseBuf = null;
+  function ensure() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
+    const m = ctx.createGain(); const comp = ctx.createDynamicsCompressor(); m.connect(comp).connect(ctx.destination); bus.master = m;
+    for (const k of ['music', 'fx', 'amb']) { bus[k] = ctx.createGain(); bus[k].connect(m); }
+    bus.duck = ctx.createGain(); bus.duck.connect(bus.music); // nhạc đi qua duck để nhỏ dần khi tạm dừng
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    VC.applyAudio(); return true;
+  }
+  VC.applyAudio = () => {
+    if (!ctx) return; const a = A(); const t = ctx.currentTime;
+    bus.master.gain.setTargetAtTime(a.mute ? 0 : a.master, t, 0.05);
+    bus.music.gain.setTargetAtTime(a.music, t, 0.05); bus.fx.gain.setTargetAtTime(a.fx, t, 0.05); bus.amb.gain.setTargetAtTime(a.amb, t, 0.05);
+  };
+  VC.voiceVolume = () => { const a = A(); return a.mute ? 0 : Math.min(1, a.master * a.voice * 1.1); };
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // Nốt gảy ngắn: lên nhanh, tắt dần trong tối đa ~0.35 giây
+  function pluck(out, t, midi, { vol = 0.2, dur = 0.25, type = 'triangle', cut = 2600 } = {}) {
+    const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    o.type = type; o.frequency.value = mtof(midi); f.type = 'lowpass'; f.frequency.setValueAtTime(cut, t); f.frequency.exponentialRampToValueAtTime(Math.max(300, cut / 4), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.min(dur, 0.35));
+    o.connect(f).connect(g).connect(out); o.start(t); o.stop(t + Math.min(dur, 0.35) + 0.02);
+  }
+  function noise(out, t, { vol = 0.05, dur = 0.04, hp = 6000 } = {}) {
+    const s = ctx.createBufferSource(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+    s.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f).connect(g).connect(out); s.start(t, Math.random()); s.stop(t + dur + 0.01);
+  }
+  function kick(out, t, vol = 0.25) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); o.connect(g).connect(out); o.start(t); o.stop(t + 0.18);
+  }
+
+  // ---------- Hiệu ứng ----------
+  const FX = { ok: [[76, 0], [83, 0.09]], bad: [[52, 0], [49, 0.12]], win: [[72, 0], [76, 0.1], [79, 0.2], [84, 0.3], [88, 0.42]], tap: [[79, 0]], grow: [[67, 0], [72, 0.1], [76, 0.2]], streak: [[79, 0], [83, 0.07], [86, 0.14], [91, 0.21]] };
+  VC.fx = (kind) => {
+    if (!ensure()) return; const t = ctx.currentTime + 0.01; const n = FX[kind] || FX.tap;
+    n.forEach(([m, d]) => pluck(bus.fx, t + d, m, { vol: kind === 'tap' ? 0.06 : kind === 'bad' ? 0.12 : 0.18, dur: kind === 'bad' ? 0.22 : 0.3, type: kind === 'bad' ? 'square' : 'triangle', cut: kind === 'bad' ? 900 : 4000 }));
+  };
+
+  // ---------- Nhạc nền ----------
+  const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], mixo: [0, 2, 4, 5, 7, 9, 10], dorian: [0, 2, 3, 5, 7, 9, 10], lyd: [0, 2, 4, 6, 7, 9, 11] };
+  // Các bài: tông, điệu thức, nhịp, vòng hợp âm (bậc), kiểu nhịp
+  const SONGS = {
+    home: [
+      { root: 60, sc: 'major', bpm: 96, prog: [0, 5, 3, 4], feel: 'sway' },
+      { root: 65, sc: 'lyd', bpm: 92, prog: [0, 1, 4, 0], feel: 'sway' },
+      { root: 62, sc: 'mixo', bpm: 100, prog: [0, 6, 3, 0], feel: 'bounce' }
+    ],
+    lesson: [
+      { root: 67, sc: 'major', bpm: 104, prog: [0, 3, 4, 0, 5, 3, 1, 4], feel: 'bounce' },
+      { root: 62, sc: 'dorian', bpm: 100, prog: [0, 3, 0, 4], feel: 'skip' },
+      { root: 64, sc: 'major', bpm: 108, prog: [0, 4, 5, 3], feel: 'bounce' },
+      { root: 60, sc: 'mixo', bpm: 102, prog: [0, 6, 3, 4], feel: 'skip' },
+      { root: 69, sc: 'major', bpm: 98, prog: [3, 4, 0, 5], feel: 'sway' }
+    ],
+    game: [
+      { root: 65, sc: 'major', bpm: 112, prog: [0, 4, 5, 3], feel: 'skip' },
+      { root: 63, sc: 'mixo', bpm: 110, prog: [0, 6, 0, 4], feel: 'bounce' }
+    ]
+  };
+  const M = { on: false, theme: 'home', song: null, bar: 0, step: 0, next: 0, timer: 0, level: 1, motif: null, lastNote: 0, songBars: 0, lastSongIdx: -1, idleAt: 0, ducked: false };
+  const deg = (s, d, oct = 0) => { const sc = SCALES[s.sc]; const n = ((d % 7) + 7) % 7; return s.root + sc[n] + 12 * (Math.floor(d / 7) + oct); };
+  function newMotif() {
+    // mẫu 16 ô (nốt móc kép); null là nghỉ. Độ dài tối đa của mỗi nốt vẫn ngắn.
+    const rhythms = [[1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0], [1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0], [1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0]];
+    const r = rhythms[Math.floor(Math.random() * rhythms.length)]; let d = 2 + Math.floor(Math.random() * 3);
+    return r.map((on) => { if (!on) return null; d += [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]; d = Math.max(0, Math.min(9, d)); return d; });
+  }
+  function pickSong() {
+    const list = SONGS[M.theme] || SONGS.home; let i; do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === M.lastSongIdx);
+    M.lastSongIdx = i; M.song = list[i]; M.bar = 0; M.songBars = 0; M.motif = newMotif();
+  }
+  function playStep(t) {
+    const s = M.song, step = M.step % 16, spb = 60 / s.bpm / 4; const chordDeg = s.prog[M.bar % s.prog.length];
+    const swing = s.feel === 'skip' && step % 2 === 1 ? spb * 0.25 : 0; const tt = t + swing; const L = M.level; const out = bus.duck;
+    // Hợp âm gảy (không ngân): búng 3 nốt rải rất nhanh
+    const chordSteps = s.feel === 'sway' ? [0, 6, 8, 14] : [0, 4, 8, 12];
+    if (chordSteps.includes(step)) [0, 2, 4].forEach((k, i) => pluck(out, tt + i * 0.012, deg(s, chordDeg + k), { vol: 0.07, dur: 0.28, type: 'triangle', cut: 1800 }));
+    // Bass ngắn
+    if (step === 0 || step === 8 || (s.feel === 'bounce' && step === 11)) pluck(out, tt, deg(s, chordDeg, -2), { vol: 0.16, dur: 0.22, type: 'sine', cut: 900 });
+    // Giai điệu: mẫu đổi nhẹ mỗi 2 ô nhịp, đổi hẳn khi sang đoạn mới
+    const m = M.motif[step];
+    if (m !== null && m !== undefined && L >= 0) { const shift = (M.bar % 2) * (chordDeg % 3 === 0 ? 2 : 1); pluck(out, tt, deg(s, m + shift + chordDeg % 2, 1), { vol: 0.09, dur: 0.2, type: 'square', cut: 2200 }); }
+    if (L >= 1 && step % 2 === 0 && step % 4 !== 0) pluck(out, tt, deg(s, chordDeg + [0, 2, 4, 7][(step / 2) % 4], 1), { vol: 0.035, dur: 0.14, type: 'triangle', cut: 3000 });
+    if (L >= 2) { if (step % 4 === 2) noise(out, tt, { vol: 0.03 }); if (step === 0 || step === 8) kick(out, tt, 0.18); }
+    if (L >= 3 && step === 14 && Math.random() < 0.6) pluck(out, tt, deg(s, chordDeg + 7, 2), { vol: 0.05, dur: 0.3, type: 'sine', cut: 6000 });
+    M.step++;
+    if (M.step % 16 === 0) {
+      M.bar++; M.songBars++;
+      if (M.bar % 8 === 0) M.motif = Math.random() < 0.5 ? newMotif() : M.motif.map((x) => (x === null ? null : Math.max(0, Math.min(9, x + (Math.random() < 0.5 ? 1 : -1)))));
+      if (M.songBars >= 24) pickSong(); // đổi sang bài khác sau khoảng 24 ô nhịp
+    }
+  }
+  function loop() {
+    if (!M.on || !ctx) return;
+    const ahead = ctx.currentTime + 0.18;
+    while (M.next < ahead) { playStep(M.next); M.next += 60 / M.song.bpm / 4; }
+    // Lâu không chạm thì nhạc nhỏ dần
+    const idle = Date.now() - M.idleAt > 25000; if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); }
+  }
+  VC.music = {
+    play(theme) {
+      if (!ensure()) return; M.idleAt = Date.now();
+      if (M.on && M.theme === theme) return;
+      M.theme = theme; pickSong(); M.step = 0; M.next = ctx.currentTime + 0.1;
+      if (!M.on) { M.on = true; clearInterval(M.timer); M.timer = setInterval(loop, 40); }
+      bus.duck.gain.setTargetAtTime(1, ctx.currentTime, 0.2);
+    },
+    stop() { M.on = false; clearInterval(M.timer); },
+    level(n) { M.level = Math.max(0, Math.min(3, n)); },
+    pause(p) { if (ctx) bus.duck.gain.setTargetAtTime(p ? 0.2 : 1, ctx.currentTime, 0.3); },
+    touch() { M.idleAt = Date.now(); }
+  };
+
+  // ---------- Âm thanh thiên nhiên ----------
+  let amb = { on: false, wind: null, timer: 0, season: 'xuan' };
+  function chirp(t) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); const f0 = 2400 + Math.random() * 1600;
+    o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * (1.2 + Math.random() * 0.5), t + 0.06); o.frequency.exponentialRampToValueAtTime(f0 * 0.9, t + 0.12);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.05, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+    o.connect(g).connect(bus.amb); o.start(t); o.stop(t + 0.15);
+  }
+  VC.ambience = {
+    start(season) {
+      if (!ensure()) return; amb.season = season;
+      if (!amb.wind) {
+        const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
+        s.buffer = noiseBuf; s.loop = true; f.type = 'bandpass'; f.frequency.value = 500; f.Q.value = 0.7; g.gain.value = 0.025;
+        lfo.frequency.value = 0.07; lg.gain.value = 250; lfo.connect(lg).connect(f.frequency); lfo.start();
+        s.connect(f).connect(g).connect(bus.amb); s.start(); amb.wind = { g };
+      }
+      amb.wind.g.gain.setTargetAtTime(season === 'dong' ? 0.05 : 0.02, ctx.currentTime, 1);
+      if (!amb.on) {
+        amb.on = true; const tick = () => {
+          if (!amb.on) return;
+          if (amb.season !== 'dong' && Math.random() < 0.7) { const t = ctx.currentTime + 0.05; chirp(t); if (Math.random() < 0.6) chirp(t + 0.18); }
+          amb.timer = setTimeout(tick, 4000 + Math.random() * 6000);
+        }; tick();
+      }
+    }
+  };
+  // Mở khoá âm thanh ở lần chạm đầu tiên
+  ['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { M.idleAt = Date.now(); ensure(); }, { passive: true }));
+}
+
+</script>
+<script>
+// Vườn Chữ – mùa, vật trang trí bay qua, Cô Ong cổ vũ chuỗi/combo, đường chạy của Mầm trong bài học.
+{
+  const VC = window.VC; const esc = VC.esc;
+  const ED = window.VC_EDITION || 'phone';
+  VC.SEASONS = { auto: 'Tự đổi theo tháng', xuan: 'Mùa xuân', ha: 'Mùa hạ', thu: 'Mùa thu', dong: 'Mùa đông' };
+  VC.season = () => { const s = VC.me().season || 'auto'; if (s !== 'auto') return s; const m = new Date().getMonth() + 1; return m >= 2 && m <= 4 ? 'xuan' : m >= 5 && m <= 7 ? 'ha' : m >= 8 && m <= 10 ? 'thu' : 'dong'; };
+  VC.applySeason = () => { const s = VC.season(); document.documentElement.dataset.season = s; if (VC.ambience && VC.me().audio) VC.ambience.start(s); };
+
+  // ---------- Hình nhỏ ----------
+  const SVG = {
+    petal: '<svg viewBox="0 0 20 20"><ellipse cx="10" cy="10" rx="5" ry="8" fill="#ffb7d0" transform="rotate(30 10 10)"/></svg>',
+    leaf: (c) => `<svg viewBox="0 0 24 24"><path d="M4 20C4 9 11 4 21 3c-1 10-6 17-17 17z" fill="${c}"/><path d="M4 20 15 9" stroke="#8a4b1f" stroke-width="1.2"/></svg>`,
+    snow: '<svg viewBox="0 0 20 20"><g stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M10 2v16M3 6l14 8M3 14l14-8"/></g></svg>',
+    cloud: '<svg viewBox="0 0 80 40"><path d="M18 34h46a12 12 0 0 0 0-24 16 16 0 0 0-30-4 12 12 0 0 0-16 12A8 8 0 0 0 18 34z" fill="#fff" opacity=".9"/></svg>',
+    bird: '<svg viewBox="0 0 30 16"><path d="M2 10q6-8 13 0q7-8 13 0" stroke="#33475b" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>',
+    butterfly: '<svg viewBox="0 0 30 24"><ellipse cx="9" cy="9" rx="7" ry="6" fill="#ffd166"/><ellipse cx="21" cy="9" rx="7" ry="6" fill="#ffd166"/><ellipse cx="10" cy="18" rx="5" ry="4" fill="#ff9f68"/><ellipse cx="20" cy="18" rx="5" ry="4" fill="#ff9f68"/><rect x="14" y="5" width="2" height="16" rx="1" fill="#5a3b12"/></svg>',
+    wind: '<svg viewBox="0 0 80 20"><path d="M2 8h50q8 0 8-6M10 16h44" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"/></svg>',
+    snail: '<svg viewBox="0 0 48 30"><path d="M4 26h38q4 0 4-3H8z" fill="#c9a26b"/><circle cx="24" cy="15" r="10" fill="#b76e3c"/><path d="M24 15m-6 0a6 6 0 1 1 6 6" stroke="#ffd9a8" stroke-width="2" fill="none"/><path d="M40 24q2-8 0-12M43 23q3-7 3-11" stroke="#c9a26b" stroke-width="2" fill="none"/><circle cx="40" cy="12" r="1.6" fill="#333"/><circle cx="46" cy="12" r="1.6" fill="#333"/></svg>',
+    sun: '<svg viewBox="0 0 100 100"><g class="rays" stroke="#ffd54a" stroke-width="5" stroke-linecap="round">' + Array.from({ length: 12 }, (_, i) => `<path d="M50 6v12" transform="rotate(${i * 30} 50 50)"/>`).join('') + '</g><circle cx="50" cy="50" r="24" fill="#ffd54a"/><circle cx="42" cy="47" r="2.6" fill="#7a4b00"/><circle cx="58" cy="47" r="2.6" fill="#7a4b00"/><path d="M42 57q8 7 16 0" stroke="#7a4b00" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>'
+  };
+  VC.bee = (size = 70) => `<svg class="bee" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="20" rx="11" ry="8" fill="#e6f6ff" stroke="#9cc9e6" stroke-width="1.5" transform="rotate(-25 22 20)"/><ellipse cx="42" cy="20" rx="11" ry="8" fill="#e6f6ff" stroke="#9cc9e6" stroke-width="1.5" transform="rotate(25 42 20)"/><ellipse cx="32" cy="38" rx="18" ry="17" fill="#ffcf33"/><path d="M15 34h34M14 42h36" stroke="#3b2a12" stroke-width="5"/><circle cx="26" cy="32" r="2.6" fill="#3b2a12"/><circle cx="38" cy="32" r="2.6" fill="#3b2a12"/><path d="M27 39q5 4 10 0" stroke="#3b2a12" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="22" cy="37" r="2.4" fill="#ff8f7a" opacity=".7"/><circle cx="42" cy="37" r="2.4" fill="#ff8f7a" opacity=".7"/><path d="M28 21q-3-8-7-9M36 21q3-8 7-9" stroke="#3b2a12" stroke-width="1.8" fill="none"/><path d="M18 50q14 8 28 0" stroke="#ff6f59" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+
+  // ---------- Vật trang trí bay qua ----------
+  const SETS = {
+    xuan: [['petal', 'fall'], ['petal', 'fall'], ['butterfly', 'flutter'], ['bird', 'fly'], ['cloud', 'drift'], ['snail', 'crawl']],
+    ha: [['cloud', 'drift'], ['bird', 'fly'], ['butterfly', 'flutter'], ['cloud', 'drift'], ['snail', 'crawl']],
+    thu: [['leafO', 'fall'], ['leafR', 'fall'], ['leafY', 'fall'], ['wind', 'blow'], ['bird', 'fly'], ['snail', 'crawl']],
+    dong: [['snow', 'fall'], ['snow', 'fall'], ['snow', 'fall'], ['cloud', 'drift'], ['wind', 'blow']]
+  };
+  let decorTimer = 0, layer = null;
+  const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+  function spawn(root, max, onlyGentle) {
+    if (!root.isConnected || document.hidden) return;
+    if (root.querySelectorAll('.dec').length >= max) return;
+    const s = VC.season(); let [kind, mv] = SETS[s][Math.floor(Math.random() * SETS[s].length)];
+    if (onlyGentle && mv !== 'drift' && mv !== 'fly') return;
+    if (mv === 'crawl' && root.querySelector('.dec.crawl')) return;
+    const el = document.createElement('div'); el.className = 'dec ' + mv;
+    el.innerHTML = kind.startsWith('leaf') ? SVG.leaf({ leafO: '#f08a24', leafR: '#d9542b', leafY: '#f2c230' }[kind]) : SVG[kind];
+    const dur = { fall: 9 + Math.random() * 6, drift: 30 + Math.random() * 20, fly: 10 + Math.random() * 6, flutter: 14 + Math.random() * 6, blow: 5 + Math.random() * 3, crawl: 60 }[mv];
+    el.style.setProperty('--d', dur + 's');
+    el.style.setProperty('--x', Math.round(Math.random() * 90) + '%');
+    el.style.setProperty('--y', Math.round(5 + Math.random() * (mv === 'drift' || mv === 'fly' ? 25 : 60)) + '%');
+    el.style.setProperty('--s', (0.7 + Math.random() * 0.6).toFixed(2));
+    el.addEventListener('animationend', () => el.remove());
+    root.appendChild(el);
+  }
+  VC.decor = (root, max, gentle) => {
+    clearInterval(decorTimer); if (layer && layer !== root) layer.innerHTML = '';
+    layer = root; if (!root) return;
+    root.innerHTML = '';
+    if (VC.season() === 'ha') root.insertAdjacentHTML('beforeend', `<div class="sun">${SVG.sun}</div><div class="rays-light"></div>`);
+    if (VC.me().decor === false || reduced()) return;
+    spawn(root, max, gentle); decorTimer = setInterval(() => spawn(root, max, gentle), gentle ? 7000 : ED === 'phone' ? 4200 : 2800);
+  };
+  VC.decorStop = () => { clearInterval(decorTimer); };
+
+  // ---------- Chuỗi / combo và Cô Ong ----------
+  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!'] };
+  let cheerT = 0;
+  VC.cheer = (n, lang) => {
+    const en = lang === 'en'; let el = document.querySelector('.cheer');
+    if (!el) { el = document.createElement('div'); el.className = 'cheer'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    const label = en ? `Combo x${n}!` : `Chuỗi ${n}!`; const msg = CHEER[en ? 'en' : 'vi'][Math.floor(Math.random() * 5)];
+    el.innerHTML = `<div class="bubble"><b>${esc(label)}</b> ${esc(msg)}</div>${VC.bee(ED === 'phone' ? 64 : 84)}`;
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    clearTimeout(cheerT); cheerT = setTimeout(() => el.classList.remove('on'), 2200);
+    VC.fx('streak');
+  };
+  VC.isCheerStep = (n) => n === 3 || n === 5 || n === 7 || (n >= 10 && n % 5 === 0);
+
+  // ---------- Đường chạy của Mầm ----------
+  // Mầm đi, chạy hay nhảy tuỳ tốc độ trả lời trung bình; Cô Ong đợi ở cuối đường.
+  VC.trackHTML = () => `<div class="track" aria-hidden="true"><div class="tdecor"></div><div class="ground"></div><div class="goal">${VC.bee(ED === 'phone' ? 40 : 52)}<span class="flag">🌼</span></div><div class="runner walk" style="left:0%">${VC.mascot(ED === 'phone' ? 40 : 52)}</div></div><div class="pace note" aria-live="polite"></div>`;
+  VC.paceOf = (times) => {
+    if (!times.length) return 'walk'; const last = times.slice(-3); const avg = last.reduce((a, b) => a + b, 0) / last.length;
+    return avg < 3500 ? 'jump' : avg < 7000 ? 'run' : 'walk';
+  };
+  VC.PACE_TXT = { walk: { vi: 'Mầm đang đi bộ', en: 'Mầm is walking' }, run: { vi: 'Mầm đang chạy', en: 'Mầm is running' }, jump: { vi: 'Mầm nhảy tưng tưng!', en: 'Mầm is jumping!' } };
+  VC.moveRunner = (frac, pace, lang) => {
+    const r = document.querySelector('.track .runner'); if (!r) return;
+    r.style.left = `calc(${Math.min(1, frac) * 100}% - ${frac * (ED === 'phone' ? 40 : 52)}px)`;
+    r.className = 'runner ' + pace;
+    const p = document.querySelector('.pace'); if (p) p.textContent = VC.PACE_TXT[pace][lang === 'en' ? 'en' : 'vi'];
+  };
+}
+
+</script>
+<script>
+// Vườn Chữ – ảnh mặt của bé trên nhân vật Mầm. Ảnh chỉ nằm trong trình duyệt của máy này.
+{
+  const VC = window.VC; const esc = VC.esc; const $ = (s, r = document) => r.querySelector(s);
+  const app = document.getElementById('app');
+  VC.screens = VC.screens || {};
+  const KEY = (id) => 'vuonchu.face.' + id;
+  const cache = {};
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  VC.faceOf = (id) => {
+    id = id || VC.me().id; if (id in cache) return cache[id];
+    let f = null; try { const s = JSON.parse(localStorage.getItem(KEY(id)) || 'null'); if (s && /^data:image\/(png|jpeg);base64,/.test(s.img)) f = { img: s.img, dx: +s.dx || 0, dy: +s.dy || 0, scale: +s.scale || 1 }; } catch (e) { /* không đọc được */ }
+    return (cache[id] = f);
+  };
+  VC.setFace = (id, f) => {
+    cache[id] = f;
+    try { if (f) localStorage.setItem(KEY(id), JSON.stringify(f)); else localStorage.removeItem(KEY(id)); return true; } catch (e) { return false; }
+  };
+
+  // Nhân vật Mầm (hạt mầm), có thể mang mặt của bé
+  let uid = 0;
+  VC.mascot = (size = 64, opt = {}) => {
+    const face = 'face' in opt ? opt.face : VC.faceOf(); const id = 'mf' + (uid++);
+    let inner;
+    if (face) {
+      const w = 34 * face.scale; const x = 32 + face.dx - w / 2, y = 39 + face.dy - w / 2;
+      inner = `<defs><clipPath id="${id}"><ellipse cx="32" cy="39" rx="16" ry="17.5"/></clipPath></defs><ellipse cx="32" cy="39" rx="16" ry="17.5" fill="#e3a86b"/><image href="${face.img}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" preserveAspectRatio="xMidYMid meet" clip-path="url(#${id})"/><ellipse cx="32" cy="39" rx="16" ry="17.5" fill="none" stroke="#9c6534" stroke-width="1.5"/>`;
+    } else {
+      inner = `<ellipse cx="32" cy="40" rx="14" ry="15" fill="#e3a86b"/><circle cx="25" cy="36" r="3.4" fill="#2b1a0b"/><circle cx="39" cy="36" r="3.4" fill="#2b1a0b"/><circle cx="26" cy="35" r="1.1" fill="#fff"/><circle cx="40" cy="35" r="1.1" fill="#fff"/><path d="M27 45q5 5 10 0" stroke="#2b1a0b" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="43" r="3" fill="#ff8f7a" opacity=".6"/><circle cx="44" cy="43" r="3" fill="#ff8f7a" opacity=".6"/>`;
+    }
+    return `<svg class="mascot" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="20" ry="22" fill="#c9884f"/>${inner}<path d="M32 17q-2-10 8-13q2 9-8 13z" fill="#5ec24a"/><path d="M32 17q-8-8-16-4q6 8 16 4z" fill="#7fd36a"/><ellipse cx="24" cy="60" rx="5" ry="2.6" fill="#9c6534"/><ellipse cx="40" cy="60" rx="5" ry="2.6" fill="#9c6534"/></svg>`;
+  };
+
+  // ---------- Màn hình chỉnh ảnh ----------
+  const FE = { work: null, strokes: [], cur: null, z: 1, ox: 0, oy: 0, pan: null, panMode: false, adj: false, move: null, pts: new Map(), pinch: null, cache: null, draft: null, drag: null };
+  function rdp(pts, eps) {
+    if (pts.length < 3 || eps <= 0) return pts.slice();
+    const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1; const st = [[0, pts.length - 1]];
+    while (st.length) { const [a, b] = st.pop(); const [ax, ay] = pts[a], [bx, by] = pts[b]; const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1; let md = -1, mi = -1;
+      for (let i = a + 1; i < b; i++) { const d = Math.abs(dy * pts[i][0] - dx * pts[i][1] + bx * ay - by * ax) / len; if (d > md) { md = d; mi = i; } }
+      if (md > eps) { keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+    return pts.filter((_, i) => keep[i]);
+  }
+  function chaikin(pts, it) { for (let n = 0; n < it; n++) { const o = []; for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; o.push([p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25], [p[0] * 0.25 + q[0] * 0.75, p[1] * 0.25 + q[1] * 0.75]); } pts = o; } return pts; }
+  VC._lasso = { rdp, chaikin, FE }; // dùng cho bài kiểm tra tự động
+  const raw = () => [].concat(...FE.strokes);
+  function lassoPts() {
+    const r = raw(), lv = +($('#fSmooth') ? $('#fSmooth').value : 4); if (r.length < 3 || !lv || !FE.work) return r;
+    const key = r.length + ':' + lv + ':' + (r[0] || []).join(',') + (r[r.length - 1] || []).join(','); if (FE.cache && FE.cache.key === key) return FE.cache.pts;
+    let p = rdp(r, (lv * Math.max(FE.work.width, FE.work.height)) / 900); if (p.length < 3) p = r; p = chaikin(p, lv >= 7 ? 4 : lv >= 3 ? 3 : 2);
+    FE.cache = { key, pts: p }; return p;
+  }
+  const poly = (c, p) => { c.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) c.lineTo(p[i][0], p[i][1]); c.closePath(); };
+  function inPoly(p, [x, y]) { let s = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) s = !s; } return s; }
+  const moveShape = (dx, dy) => { FE.strokes.forEach((s) => s.forEach((q) => { q[0] += dx; q[1] += dy; })); FE.cache = null; };
+  function scaleShape(f) { const p = raw(); if (p.length < 3) return VC.toast('Hãy khoanh hoặc chọn hình bầu dục trước nhé'); let cx = 0, cy = 0; p.forEach((q) => { cx += q[0]; cy += q[1]; }); cx /= p.length; cy /= p.length; FE.strokes.forEach((s) => s.forEach((q) => { q[0] = cx + (q[0] - cx) * f; q[1] = cy + (q[1] - cy) * f; })); FE.cache = null; draw(); }
+  function clampView() { const w = FE.work; if (!w) return; FE.z = clamp(FE.z, 1, 8); const vw = w.width / FE.z, vh = w.height / FE.z; FE.ox = clamp(FE.ox, -vw * 0.5, w.width - vw * 0.5); FE.oy = clamp(FE.oy, -vh * 0.5, w.height - vh * 0.5); const zl = $('#fZl'); if (zl) zl.textContent = Math.round(FE.z * 100) + '%'; }
+  function zoomAt(cx, cy, f) { if (!FE.work) return; const ix = cx / FE.z + FE.ox, iy = cy / FE.z + FE.oy; FE.z = clamp(FE.z * f, 1, 8); FE.ox = ix - cx / FE.z; FE.oy = iy - cy / FE.z; clampView(); draw(); }
+  function draw() {
+    const cv = $('#fEdit'); if (!cv) return; const c = cv.getContext('2d'); const w = FE.work; c.setTransform(1, 0, 0, 1, 0, 0);
+    if (!w) { cv.width = 480; cv.height = 320; c.fillStyle = '#eef6ea'; c.fillRect(0, 0, 480, 320); c.fillStyle = '#4d6650'; c.font = '20px sans-serif'; c.textAlign = 'center'; c.fillText('Bấm "Chọn ảnh" để bắt đầu', 240, 165); return; }
+    c.fillStyle = '#dfe9dc'; c.fillRect(0, 0, w.width, w.height); c.setTransform(FE.z, 0, 0, FE.z, -FE.ox * FE.z, -FE.oy * FE.z); c.drawImage(w, 0, 0);
+    const p = FE.cur ? raw() : lassoPts();
+    if (p.length > 2) { c.fillStyle = 'rgba(20,30,20,.55)'; c.beginPath(); c.rect(0, 0, w.width, w.height); poly(c, p); c.fill('evenodd'); }
+    if (p.length > 1) { const lw = Math.max(2, w.width / 200) / FE.z; c.lineWidth = lw; c.strokeStyle = FE.adj ? '#5ab2ff' : '#ffc83d'; c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) c.lineTo(p[i][0], p[i][1]); c.stroke(); }
+    c.setTransform(1, 0, 0, 1, 0, 0); cv.style.cursor = FE.adj ? 'move' : FE.panMode ? 'grab' : 'crosshair';
+  }
+  function setWork(im) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height; if (!iw || !ih) return VC.toast('Không mở được ảnh này');
+    const k = Math.min(1, 800 / Math.max(iw, ih)); const c = document.createElement('canvas'); c.width = Math.round(iw * k); c.height = Math.round(ih * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    FE.work = c; FE.strokes = []; FE.cur = null; FE.z = 1; FE.ox = FE.oy = 0; FE.cache = null; const cv = $('#fEdit'); cv.width = c.width; cv.height = c.height; draw();
+  }
+  function cutOut() {
+    const w = FE.work, p = lassoPts(); if (!w) return VC.toast('Hãy chọn ảnh trước nhé'); if (p.length < 3) return VC.toast('Hãy vẽ một vòng quanh mặt bé trước nhé');
+    const fth = (+$('#fFeather').value * Math.max(w.width, w.height)) / 500; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; p.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+    x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(w.width, Math.ceil(x1)); y1 = Math.min(w.height, Math.ceil(y1)); if (x1 - x0 < 10 || y1 - y0 < 10) return VC.toast('Vòng khoanh hơi nhỏ, vẽ to hơn chút nhé');
+    const m = Math.ceil(fth * 2) + 2, sz = Math.max(x1 - x0, y1 - y0) + 2 * m; const c = document.createElement('canvas'); c.width = c.height = sz; const x = c.getContext('2d');
+    x.translate(m - x0 + (sz - 2 * m - (x1 - x0)) / 2, m - y0 + (sz - 2 * m - (y1 - y0)) / 2); if (fth > 0 && 'filter' in x) x.filter = `blur(${fth.toFixed(1)}px)`;
+    x.fillStyle = '#fff'; x.beginPath(); poly(x, p); x.fill(); x.filter = 'none'; x.globalCompositeOperation = 'source-in'; x.drawImage(w, 0, 0);
+    const o = document.createElement('canvas'); o.width = o.height = Math.min(256, sz); o.getContext('2d').drawImage(c, 0, 0, o.width, o.height);
+    let img = ''; try { img = o.toDataURL('image/png'); } catch (e) { return VC.toast('Trình duyệt không cho cắt ảnh này'); }
+    FE.draft = { img, dx: 0, dy: 0, scale: 1 }; $('#fScale').value = 100; prev(); VC.toast('Cắt xong! Kéo để đặt mặt bé vào Mầm nhé.', 'ok');
+  }
+  function prev() { const b = $('#fPrev'); if (b) b.innerHTML = VC.mascot(220, { face: FE.draft }); }
+  const evPt = (e, el) => { const r = el.getBoundingClientRect(); return [((e.clientX - r.left) * el.width) / (r.width || 1), ((e.clientY - r.top) * el.height) / (r.height || 1)]; };
+  const toImg = (p) => [p[0] / FE.z + FE.ox, p[1] / FE.z + FE.oy];
+
+  VC.screens.face = () => {
+    const me = VC.me(); const cur = VC.faceOf(me.id); FE.draft = cur ? Object.assign({}, cur) : null;
+    app.onclick = null;
+    app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page face"><h2>Ảnh mặt của ${esc(me.name)}</h2>
+      <p class="note">Chọn một ảnh có mặt bé, khoanh quanh mặt rồi bấm Cắt. Ảnh chỉ được lưu trong trình duyệt của máy này và không gửi đi đâu.</p>
+      <div class="btns" style="justify-content:flex-start"><label class="btn main" for="fFile">Chọn ảnh</label><input id="fFile" type="file" accept="image/*" hidden>
+        <button class="btn" data-f="oval">Hình bầu dục</button><button class="btn" data-f="undo">Bỏ nét vừa vẽ</button><button class="btn" data-f="clear">Vẽ lại</button></div>
+      <div class="fwrap"><canvas id="fEdit" width="480" height="320" aria-label="Khung khoanh ảnh"></canvas></div>
+      <div class="btns" style="justify-content:flex-start"><button class="icon" data-f="zin" aria-label="Phóng to">＋</button><button class="icon" data-f="zout" aria-label="Thu nhỏ">－</button><button class="icon" data-f="fit">Vừa khung</button><span id="fZl" class="note"></span>
+        <button class="btn" data-f="pan" aria-pressed="false">Kéo ảnh: tắt</button><button class="btn" data-f="adj" aria-pressed="false">Chỉnh vùng cắt: tắt</button><button class="icon" data-f="big" aria-label="Vùng cắt to hơn">⬛＋</button><button class="icon" data-f="small" aria-label="Vùng cắt nhỏ hơn">⬛－</button></div>
+      <p class="note">Lăn chuột hoặc chụm hai ngón để phóng to. Giữ chuột phải, hoặc bật "Kéo ảnh", để dời ảnh. Bật "Chỉnh vùng cắt" rồi kéo bên trong vùng để dời vùng, kéo bên ngoài để dời ảnh.</p>
+      <div class="opt"><label for="fSmooth">Làm mượt đường cắt</label><input id="fSmooth" type="range" min="0" max="10" value="4"></div>
+      <div class="opt"><label for="fFeather">Làm mềm viền</label><input id="fFeather" type="range" min="0" max="10" value="3"></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn main" data-f="cut">Cắt</button></div>
+      <h3>Đặt mặt vào Mầm</h3><div class="fprev" id="fPrev" aria-label="Kéo để đặt mặt"></div>
+      <div class="opt"><label for="fScale">Cỡ ảnh</label><input id="fScale" type="range" min="40" max="250" value="${Math.round((FE.draft ? FE.draft.scale : 1) * 100)}"></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn main" data-f="save">Lưu ảnh</button><button class="btn danger" data-f="del">Xoá ảnh</button></div></div>`;
+    draw(); prev();
+    const cv = $('#fEdit'), pv = $('#fPrev');
+    $('#fFile').onchange = (e) => {
+      const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (!/^image\//.test(f.type)) return VC.toast('Hãy chọn tệp ảnh (JPG hoặc PNG)');
+      const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => setWork(im); im.onerror = () => VC.toast('Không mở được ảnh này, thử ảnh khác nhé'); im.src = r.result; }; r.readAsDataURL(f);
+    };
+    cv.addEventListener('contextmenu', (e) => e.preventDefault());
+    cv.addEventListener('pointerdown', (e) => {
+      if (!FE.work) return; e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) { /* bỏ qua */ }
+      const p = evPt(e, cv); FE.pts.set(e.pointerId, p);
+      if (FE.pts.size === 2) { if (FE.cur) { FE.strokes.pop(); FE.cur = null; } const [a, b] = [...FE.pts.values()]; FE.pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; return; }
+      if (e.button === 1 || e.button === 2 || FE.panMode) { FE.pan = p; return; }
+      if (FE.adj) { if (raw().length < 3) return VC.toast('Hãy khoanh hoặc chọn hình bầu dục trước nhé'); FE.move = { type: inPoly(raw(), toImg(p)) ? 'shape' : 'photo', p }; return; }
+      FE.cur = [toImg(p)]; FE.strokes.push(FE.cur); draw();
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!FE.pts.has(e.pointerId)) return; const p = evPt(e, cv); FE.pts.set(e.pointerId, p);
+      if (FE.pinch && FE.pts.size === 2) { const [a, b] = [...FE.pts.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        FE.ox -= (m[0] - FE.pinch.m[0]) / FE.z; FE.oy -= (m[1] - FE.pinch.m[1]) / FE.z; zoomAt(m[0], m[1], d / (FE.pinch.d || d)); FE.pinch = { d, m }; return; }
+      if (FE.pan) { FE.ox -= (p[0] - FE.pan[0]) / FE.z; FE.oy -= (p[1] - FE.pan[1]) / FE.z; FE.pan = p; clampView(); draw(); return; }
+      if (FE.move) { const dx = (p[0] - FE.move.p[0]) / FE.z, dy = (p[1] - FE.move.p[1]) / FE.z; if (FE.move.type === 'shape') moveShape(dx, dy); else { FE.ox -= dx; FE.oy -= dy; moveShape(-dx, -dy); } FE.move.p = p; draw(); return; }
+      if (!FE.cur) return; const q = toImg(p), l = FE.cur[FE.cur.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) > 1.5 / FE.z) { FE.cur.push(q); draw(); }
+    });
+    const end = (e) => { FE.pts.delete(e.pointerId); if (FE.pts.size < 2) FE.pinch = null; if (FE.cur && FE.cur.length < 2) FE.strokes.pop(); FE.cur = null; FE.pan = null; FE.move = null; FE.cache = null; draw(); };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    cv.addEventListener('wheel', (e) => { if (!FE.work) return; e.preventDefault(); if (FE.adj && raw().length > 2) return scaleShape(e.deltaY < 0 ? 1.06 : 1 / 1.06); const p = evPt(e, cv); zoomAt(p[0], p[1], e.deltaY < 0 ? 1.2 : 1 / 1.2); }, { passive: false });
+    // kéo ảnh mặt trong khung xem trước
+    pv.addEventListener('pointerdown', (e) => { if (!FE.draft) return; e.preventDefault(); try { pv.setPointerCapture(e.pointerId); } catch (er) { /* bỏ qua */ } FE.drag = [e.clientX, e.clientY]; });
+    pv.addEventListener('pointermove', (e) => { if (!FE.drag || !FE.draft) return; const k = 64 / (pv.clientWidth || 220); FE.draft.dx = clamp(FE.draft.dx + (e.clientX - FE.drag[0]) * k, -20, 20); FE.draft.dy = clamp(FE.draft.dy + (e.clientY - FE.drag[1]) * k, -20, 20); FE.drag = [e.clientX, e.clientY]; prev(); });
+    const pend = () => { FE.drag = null; }; pv.addEventListener('pointerup', pend); pv.addEventListener('pointercancel', pend);
+    pv.addEventListener('wheel', (e) => { if (!FE.draft) return; e.preventDefault(); FE.draft.scale = clamp(FE.draft.scale * (e.deltaY < 0 ? 1.08 : 1 / 1.08), 0.4, 2.5); $('#fScale').value = Math.round(FE.draft.scale * 100); prev(); }, { passive: false });
+    $('#fScale').oninput = (e) => { if (FE.draft) { FE.draft.scale = e.target.value / 100; prev(); } };
+    $('#fSmooth').oninput = () => { FE.cache = null; draw(); };
+    app.onclick = async (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-back')) return VC.screens.home();
+      const f = b.dataset.f; const w = FE.work;
+      if (f === 'oval') { if (!w) return VC.toast('Hãy chọn ảnh trước nhé'); const p = [], cx = w.width / 2, cy = w.height * 0.45, rx = w.width * 0.28, ry = Math.min(w.height * 0.38, rx * 1.3); for (let i = 0; i < 64; i++) { const a = (i / 64) * Math.PI * 2; p.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]); } FE.strokes = [p]; FE.cache = null; draw(); }
+      if (f === 'undo') { FE.strokes.pop(); FE.cache = null; draw(); }
+      if (f === 'clear') { FE.strokes = []; FE.cache = null; draw(); }
+      if (f === 'zin' && w) zoomAt(cv.width / 2, cv.height / 2, 1.5);
+      if (f === 'zout' && w) zoomAt(cv.width / 2, cv.height / 2, 1 / 1.5);
+      if (f === 'fit') { FE.z = 1; FE.ox = FE.oy = 0; clampView(); draw(); }
+      if (f === 'pan') { FE.panMode = !FE.panMode; if (FE.panMode) FE.adj = false; }
+      if (f === 'adj') { FE.adj = !FE.adj; if (FE.adj) FE.panMode = false; }
+      if (f === 'pan' || f === 'adj') { const pb = $('[data-f=pan]'), ab = $('[data-f=adj]'); pb.textContent = 'Kéo ảnh: ' + (FE.panMode ? 'bật' : 'tắt'); pb.setAttribute('aria-pressed', FE.panMode); ab.textContent = 'Chỉnh vùng cắt: ' + (FE.adj ? 'bật' : 'tắt'); ab.setAttribute('aria-pressed', FE.adj); draw(); }
+      if (f === 'big') scaleShape(1.1);
+      if (f === 'small') scaleShape(1 / 1.1);
+      if (f === 'cut') cutOut();
+      if (f === 'save') { if (!FE.draft) return VC.toast('Hãy chọn ảnh và cắt trước nhé'); VC.toast(VC.setFace(me.id, Object.assign({}, FE.draft)) ? 'Đã lưu! Mầm giờ mang khuôn mặt của bé.' : 'Đã dùng ảnh cho lần này, nhưng trình duyệt không cho lưu lâu dài.', 'ok'); }
+      if (f === 'del') { if (!VC.faceOf(me.id) && !FE.draft) return; if (await VC.ask('Xoá ảnh mặt của bé khỏi máy này?', 'Xoá ảnh')) { VC.setFace(me.id, null); FE.draft = null; FE.work = null; FE.strokes = []; draw(); prev(); VC.toast('Đã xoá ảnh. Mầm trở lại khuôn mặt cũ.'); } }
+    };
+  };
+}
+
+</script>
+<script>
 // Vườn Chữ – giao diện chung. window.VC_EDITION = 'phone' | 'desktop'.
 {
   const VC = window.VC; const ED = window.VC_EDITION || 'phone'; const esc = VC.esc;
@@ -657,7 +1116,6 @@ window.VC_DATA = {
     if (st >= 5) g += `<path d="M28 30l3 6 6 1-5 4 1 6-5-3-6 3 1-6-4-4 6-1z" fill="#ffd84d"/><path d="M92 46l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffd84d"/>`;
     return `<svg viewBox="0 0 120 120" role="img" aria-label="Cây mức ${st}">${g}</svg>`;
   };
-  VC.mascot = (size = 64) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="20" ry="22" fill="#c9884f"/><ellipse cx="32" cy="40" rx="14" ry="15" fill="#e3a86b"/><path d="M32 17q-2-10 8-13q2 9-8 13z" fill="#5ec24a"/><path d="M32 17q-8-8-16-4q6 8 16 4z" fill="#7fd36a"/><circle cx="25" cy="36" r="3.4" fill="#2b1a0b"/><circle cx="39" cy="36" r="3.4" fill="#2b1a0b"/><circle cx="26" cy="35" r="1.1" fill="#fff"/><circle cx="40" cy="35" r="1.1" fill="#fff"/><path d="M27 45q5 5 10 0" stroke="#2b1a0b" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="43" r="3" fill="#ff8f7a" opacity=".6"/><circle cx="44" cy="43" r="3" fill="#ff8f7a" opacity=".6"/></svg>`;
 
   // ---------- Tiện ích ----------
   let toastT = 0;
@@ -678,6 +1136,7 @@ window.VC_DATA = {
   VC.screens.home = () => {
     const me = VC.me(); const lang = me.lang; const g = me.grade[lang];
     const day = me.days[VC.today()] || { l: 0 }; const goal = VC.settings().goal || 2;
+    VC.applySeason(); VC.music.play('home');
     app.innerHTML = `
       <div class="bar"><button class="who" data-go="profiles" aria-label="Đổi người chơi"><span class="av">${me.avatar}</span><b>${esc(me.name)}</b></button>
         <span class="stars" aria-label="Số sao">⭐ ${me.stars}</span>
@@ -686,17 +1145,20 @@ window.VC_DATA = {
       <div class="hero">${VC.mascot(64)}<div><h1>Vườn Chữ</h1><p>Hôm nay: ${Math.min(day.l || 0, goal)}/${goal} bài${(day.l || 0) >= goal ? ' · Xong mục tiêu!' : ''}</p></div></div>
       <div class="seg" role="group" aria-label="Ngôn ngữ"><button data-lang="vi" aria-pressed="${lang === 'vi'}">Tiếng Việt</button><button data-lang="en" aria-pressed="${lang === 'en'}">English</button></div>
       <div class="grades" role="group" aria-label="Lớp">${[1, 2, 3, 4, 5].map((n) => `<button data-grade="${n}" aria-pressed="${g === n}">Lớp ${n}</button>`).join('')}</div>
+      <div class="mini" role="group" aria-label="Độ khó"><span>Độ khó:</span>${[['d', 'Dễ'], ['n', 'Vừa'], ['k', 'Khó']].map(([k, n]) => `<button data-diff="${k}" aria-pressed="${me.diff === k}">${n}</button>`).join('')}<button data-go="face">Ảnh của bé</button></div>
       <button class="go" data-start>▶ Học bài mới <small>khoảng 3 phút</small></button>
       <section class="field"><h2>Vườn của ${esc(me.name)} · ${lang === 'vi' ? 'Tiếng Việt' : 'English'} lớp ${g}</h2><div class="plots">${plotGrid(lang, g)}</div></section>`;
     app.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return; VC.fx('tap');
       if (b.dataset.lang) { me.lang = b.dataset.lang; VC.save(); VC.screens.home(); }
       else if (b.dataset.grade) { me.grade[lang] = +b.dataset.grade; VC.save(); VC.screens.home(); }
+      else if (b.dataset.diff) { me.diff = b.dataset.diff; VC.save(); VC.screens.home(); }
       else if (b.hasAttribute('data-start')) VC.startLesson(VC.nextTopic(lang, g));
       else if (b.dataset.topic) VC.startLesson(VC.topicById(b.dataset.topic));
       else if (b.dataset.go) VC.screens[b.dataset.go]();
     };
-    window.scrollTo(0, 0);
+    try { window.scrollTo(0, 0); } catch (e) { /* bỏ qua */ }
+    VC.decor(document.getElementById('decor'), ED === 'phone' ? 4 : 7);
   };
 
   // ---------- Bài học ----------
@@ -706,15 +1168,23 @@ window.VC_DATA = {
     if (!t) return;
     // iPhone chỉ cho đọc to sau một lần chạm: mở khoá giọng đọc ngay trong lần chạm này
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { /* không có giọng máy */ }
-    L = { t, qs: qs || VC.buildLesson(t, ED), i: 0, first: 0, okFirst: 0, retried: new Set() };
+    L = { t, qs: qs || VC.buildLesson(t, ED), i: 0, first: 0, okFirst: 0, retried: new Set(), streak: 0, best: 0, times: [] };
+    VC.music.play('lesson'); VC.music.level(1); VC.decor(document.getElementById('decor'), 2, true);
     VC.showQ();
   };
   VC.showQ = () => {
     const q = L.qs[L.i]; if (!q) return VC.finish();
     q.recorded = false;
     app.onclick = null;
-    app.innerHTML = `<div class="lesson"><div class="ltop"><button class="icon" data-quit aria-label="Thoát bài">✕</button><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${L.qs.length}" aria-valuenow="${L.i}"><i style="width:${(L.i / L.qs.length) * 100}%"></i></div><span class="note">${L.i + 1}/${L.qs.length}</span></div><div class="stage" id="stage"></div></div>`;
-    $('[data-quit]').onclick = async () => { if (await VC.ask('Dừng bài này và về vườn?', 'Về vườn', 'Học tiếp')) { try { speechSynthesis.cancel(); } catch (e) { /* không có */ } VC.screens.home(); } };
+    q.shownAt = Date.now();
+    const en = L.t.lang === 'en';
+    if (!document.querySelector('.lesson .track')) {
+      app.innerHTML = `<div class="lesson"><div class="ltop"><button class="icon" data-quit aria-label="Thoát bài">✕</button>${VC.trackHTML()}</div><div class="lmeta"><span class="note" id="qn"></span><span class="streak" id="stk"></span></div><div class="stage" id="stage"></div></div>`;
+      $('[data-quit]').onclick = async () => { VC.music.pause(true); const yes = await VC.ask('Dừng bài này và về vườn?', 'Về vườn', 'Học tiếp'); VC.music.pause(false); if (yes) { try { speechSynthesis.cancel(); } catch (e) { /* không có */ } VC.screens.home(); } };
+    } else { const st = $('#stage'); st.replaceWith(Object.assign(document.createElement('div'), { className: 'stage', id: 'stage' })); }
+    $('#qn').textContent = `${L.i + 1}/${L.qs.length}`;
+    $('#stk').textContent = L.streak >= 2 ? (en ? `Combo x${L.streak}` : `Chuỗi ${L.streak}`) : '';
+    VC.moveRunner(L.i / L.qs.length, VC.paceOf(L.times), L.t.lang);
     const ctx = { root: $('#stage'), answer: (ok) => answer(q, ok), next: () => { L.i++; VC.showQ(); } };
     (VC.R[q.kind] || VC.R.read)(q, ctx);
   };
@@ -723,8 +1193,11 @@ window.VC_DATA = {
     if (!q.recorded) {
       q.recorded = true; L.first++;
       if (q.item) VC.mark(q.item.k, ok);
-      if (ok) L.okFirst++;
-      else if (q.item && !L.retried.has(q.item.k)) { L.retried.add(q.item.k); L.qs.push(VC.remake(q, ED)); }
+      L.times.push(Date.now() - q.shownAt);
+      if (ok) { L.okFirst++; L.streak++; L.best = Math.max(L.best, L.streak); if (VC.isCheerStep(L.streak)) VC.cheer(L.streak, lang); }
+      else { L.streak = 0; if (q.item && !L.retried.has(q.item.k)) { L.retried.add(q.item.k); L.qs.push(VC.remake(q, ED)); } }
+      VC.music.level(ok ? 1 + (L.streak >= 3) + (L.streak >= 7) : 0);
+      VC.moveRunner((L.i + 1) / L.qs.length, VC.paceOf(L.times), lang);
       VC.save();
     }
     if (ok) {
@@ -739,10 +1212,10 @@ window.VC_DATA = {
     const me = VC.me(); const pct = L.first ? L.okFirst / L.first : 1; const stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     me.stars += stars; const d = (me.days[VC.today()] = me.days[VC.today()] || { q: 0, ok: 0, l: 0 }); d.l = (d.l || 0) + 1;
     const prev = me.lessons[L.t.id] || { n: 0, best: 0 }; me.lessons[L.t.id] = { n: prev.n + 1, best: Math.max(prev.best, stars), last: VC.today() };
-    VC.save(); VC.fx('win');
+    VC.save(); VC.fx('win'); VC.music.level(2); VC.moveRunner(1, 'jump', L.t.lang);
     const idx = VC.topicList(L.t.lang, L.t.grade).indexOf(L.t);
     app.innerHTML = `<div class="lesson"><div class="done"><div class="st pop">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><h2>${stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2>
-      <p>Đúng ngay lần đầu ${L.okFirst}/${L.first} câu</p><div style="width:170px" class="pop">${VC.plant(VC.topicStage(L.t), idx)}</div><p class="note">Cây «${esc(L.t.name)}» lớn thêm khi bé học và ôn đều.</p>
+      <div class="finish">${VC.mascot(70)}${VC.bee(60)}</div><p>Đúng ngay lần đầu ${L.okFirst}/${L.first} câu${L.best >= 3 ? ` · ${L.t.lang === 'en' ? 'Combo' : 'Chuỗi'} dài nhất ${L.best}` : ''}</p><div style="width:170px" class="pop">${VC.plant(VC.topicStage(L.t), idx)}</div><p class="note">Cây «${esc(L.t.name)}» lớn thêm khi bé học và ôn đều.</p>
       <div class="btns"><button class="btn" data-home>Về vườn</button><button class="btn main" data-more>Học tiếp</button></div></div></div>`;
     $('[data-home]').onclick = () => VC.screens.home();
     $('[data-more]').onclick = () => { const m = VC.me(); VC.startLesson(VC.nextTopic(m.lang, m.grade[m.lang])); };
@@ -864,9 +1337,12 @@ window.VC_DATA = {
       <h3>Thêm bé mới</h3><div class="opt"><input id="nn" maxlength="24" placeholder="Tên của bé" aria-label="Tên của bé"><button class="btn main" data-add>Thêm</button></div>
       <div class="avs" id="avs">${VC.AVATARS.map((a, i) => `<button data-av="${a}" aria-pressed="${i === 0}" aria-label="Hình ${a}">${a}</button>`).join('')}</div>
       <h3>Chuyển tiến độ sang máy khác</h3><p class="note">Bản điện thoại và bản máy tính lưu riêng trên từng máy. Chép mã của bé ở máy này rồi dán vào ô bên dưới ở máy kia. Tiến độ được thêm thành một hồ sơ mới.</p>
-      <div class="btns" style="justify-content:flex-start"><button class="btn" data-export>Lấy mã của ${esc(VC.me().name)}</button></div>
+      <div class="opt"><label for="wf">Kèm ảnh mặt của bé</label><input id="wf" type="checkbox" style="width:28px;height:28px"></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn" data-export>Lấy mã của ${esc(VC.me().name)}</button><button class="btn" data-file hidden>Lưu tệp sao lưu</button></div>
       <textarea id="code" placeholder="Dán mã VUONCHU1:… vào đây" aria-label="Mã chuyển tiến độ"></textarea>
-      <div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn" data-import>Thêm từ mã</button></div></div>`;
+      <div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn" data-import>Thêm từ mã</button><label class="btn" for="bf">Mở tệp sao lưu</label><input id="bf" type="file" accept=".json,application/json,text/plain" hidden></div></div>`;
+    let dl = null; (async () => { try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; } const fb = $('[data-file]'); if (dl && fb) fb.hidden = false; })();
+    $('#bf').onchange = (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 2e6) return VC.toast('Tệp quá lớn, không phải tệp sao lưu của Vườn Chữ', 'bad'); const r = new FileReader(); r.onload = () => { try { const p = VC.importCode(String(r.result)); VC.toast(`Đã thêm hồ sơ ${esc(p.name)}`, 'ok'); VC.screens.home(); } catch (err) { VC.toast(esc(err.message), 'bad'); } }; r.readAsText(f); };
     let av = VC.AVATARS[0];
     app.onclick = async (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -875,7 +1351,8 @@ window.VC_DATA = {
       if (b.dataset.av) { av = b.dataset.av; [...$('#avs').children].forEach((x) => x.setAttribute('aria-pressed', x === b)); return; }
       if (b.hasAttribute('data-add')) { const n = $('#nn').value.trim(); if (!n) { $('#nn').focus(); return; } VC.addProfile(n.slice(0, 24), av); return VC.screens.home(); }
       if (b.dataset.edit) return editProfile(b.dataset.edit);
-      if (b.hasAttribute('data-export')) { const c = VC.exportCode(); $('#code').value = c; $('#code').select(); VC.toast((await VC.copy(c)) ? 'Đã chép mã. Dán vào máy kia nhé.' : 'Mã đã hiện trong ô, bạn chọn và chép giúp.'); return; }
+      if (b.hasAttribute('data-file')) { const me = VC.me(); try { await dl.save({ filename: `vuon-chu-${me.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-${VC.today()}.json`, data: JSON.stringify({ app: 'Vườn Chữ', made: VC.today(), code: VC.exportCode(me.id, $('#wf').checked) }) }); VC.toast('Đã lưu tệp sao lưu.', 'ok'); } catch (err) { VC.toast('Chưa lưu được tệp. Bạn có thể dùng mã ở trên.', 'bad'); } return; }
+      if (b.hasAttribute('data-export')) { const c = VC.exportCode(VC.me().id, $('#wf').checked); $('#code').value = c; $('#code').select(); VC.toast((await VC.copy(c)) ? 'Đã chép mã. Dán vào máy kia nhé.' : 'Mã đã hiện trong ô, bạn chọn và chép giúp.'); return; }
       if (b.hasAttribute('data-import')) { try { const p = VC.importCode($('#code').value); VC.toast(`Đã thêm hồ sơ ${esc(p.name)}`, 'ok'); VC.screens.home(); } catch (err) { VC.toast(esc(err.message), 'bad'); } }
     };
   };
@@ -891,26 +1368,35 @@ window.VC_DATA = {
       if (b.dataset.av) { p.avatar = b.dataset.av; VC.save(); return editProfile(id); }
       if (b.hasAttribute('data-rename')) { const n = $('#rn').value.trim(); if (n) { p.name = n.slice(0, 24); VC.save(); } return VC.screens.profiles(); }
       if (b.hasAttribute('data-reset') && await VC.ask(`Xoá hết tiến độ và sao của ${p.name}?`, 'Xoá tiến độ')) { VC.resetProfile(id); return VC.screens.profiles(); }
-      if (b.hasAttribute('data-del') && await VC.ask(`Xoá hẳn hồ sơ ${p.name}? Không lấy lại được.`, 'Xoá hồ sơ')) { VC.deleteProfile(id); return VC.screens.profiles(); }
+      if (b.hasAttribute('data-del') && await VC.ask(`Xoá hẳn hồ sơ ${p.name}? Không lấy lại được.`, 'Xoá hồ sơ')) { if (VC.setFace) VC.setFace(id, null); VC.deleteProfile(id); return VC.screens.profiles(); }
     };
   }
 
   // ---------- Cài đặt ----------
   VC.screens.settings = () => {
-    const s = VC.settings(); const vi = VC.voiceInfo('vi'), en = VC.voiceInfo('en');
+    const s = VC.settings(); const me = VC.me(); const au = me.audio; const vi = VC.voiceInfo('vi'), en = VC.voiceInfo('en');
     const has = (x) => (x.device ? 'giọng của máy' : x.claude ? 'giọng Claude' : 'chưa có giọng');
-    app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Cài đặt</h2>
-      <div class="opt"><label for="voice">Giọng đọc</label><select id="voice"><option value="auto">Tự chọn</option><option value="device">Chỉ giọng của máy</option><option value="claude">Giọng Claude</option><option value="off">Tắt</option></select></div>
+    const sl = (k, n) => `<div class="slider"><label for="a-${k}">${n}</label><input id="a-${k}" data-a="${k}" type="range" min="0" max="100" value="${Math.round(au[k] * 100)}"><span>${Math.round(au[k] * 100)}</span></div>`;
+    app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Cài đặt của ${esc(me.name)}</h2>
+      <h3>Âm thanh</h3>${sl('master', 'Âm lượng chung')}${sl('music', 'Nhạc nền')}${sl('fx', 'Hiệu ứng')}${sl('voice', 'Giọng đọc')}${sl('amb', 'Thiên nhiên')}
+      <div class="opt"><label for="mute">Tắt hết âm thanh</label><input id="mute" type="checkbox" ${au.mute ? 'checked' : ''} style="width:28px;height:28px"><button class="btn" data-test>Nghe thử</button></div>
+      <h3>Giọng đọc</h3><div class="opt"><label for="voice">Loại giọng</label><select id="voice"><option value="auto">Tự chọn</option><option value="device">Chỉ giọng của máy</option><option value="claude">Giọng Claude</option><option value="off">Tắt</option></select></div>
       <p class="note">Trên máy này: tiếng Việt dùng ${has(vi)}, tiếng Anh dùng ${has(en)}. Khi không có giọng, game hiện chữ để bé đọc.</p>
-      <div class="opt"><label for="rate">Tốc độ đọc</label><input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="${s.rate}"><button class="btn" data-test>Thử</button></div>
-      <div class="opt"><label for="fx">Tiếng hiệu ứng</label><input id="fx" type="checkbox" ${s.fx ? 'checked' : ''} style="width:28px;height:28px"></div>
-      <div class="opt"><label for="per">Số câu mỗi bài</label><select id="per">${[5, 6, 8, 10, 12].map((n) => `<option ${n === s.perLesson ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="opt"><label for="rate">Tốc độ đọc</label><input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="${s.rate}"></div>
+      <h3>Khung cảnh</h3><div class="opt"><label for="season">Mùa</label><select id="season">${Object.entries(VC.SEASONS).map(([k, n]) => `<option value="${k}" ${me.season === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="opt"><label for="decor">Lá, chim, mây bay qua màn hình</label><input id="decor" type="checkbox" ${me.decor !== false ? 'checked' : ''} style="width:28px;height:28px"></div>
+      <h3>Bài học</h3><div class="opt"><label for="per">Số câu mỗi bài</label><select id="per">${[5, 6, 8, 10, 12].map((n) => `<option ${n === s.perLesson ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="opt"><label for="goal">Mục tiêu mỗi ngày</label><select id="goal">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === s.goal ? 'selected' : ''}>${n} bài</option>`).join('')}</select></div>
-      <p class="note">Mọi tiến độ chỉ lưu trong trình duyệt của máy này. Xoá dữ liệu trình duyệt sẽ mất tiến độ, nên thỉnh thoảng hãy lấy mã chuyển tiến độ ở trang Hồ sơ để giữ lại.</p></div>`;
+      <p class="note">Âm thanh, mùa và độ khó được lưu riêng cho từng bé. Mọi tiến độ chỉ lưu trong trình duyệt của máy này, nên thỉnh thoảng hãy lấy mã hoặc tệp sao lưu ở trang Hồ sơ.</p></div>`;
     $('#voice').value = s.voice;
-    const upd = () => { s.voice = $('#voice').value; s.rate = +$('#rate').value; s.fx = $('#fx').checked; s.perLesson = +$('#per').value; s.goal = +$('#goal').value; VC.save(); };
-    app.onchange = upd;
-    app.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-back')) { app.onchange = null; return VC.screens.home(); } if (b.hasAttribute('data-test')) { upd(); VC.speak(VC.me().lang === 'en' ? 'Hello! Let us learn new words.' : 'Chào bé! Mình cùng học từ mới nhé.', VC.me().lang); } };
+    const upd = () => {
+      document.querySelectorAll('[data-a]').forEach((r) => { au[r.dataset.a] = r.value / 100; r.nextElementSibling.textContent = r.value; });
+      au.mute = $('#mute').checked; s.voice = $('#voice').value; s.rate = +$('#rate').value; s.perLesson = +$('#per').value; s.goal = +$('#goal').value;
+      const ns = $('#season').value, nd = $('#decor').checked; const sc = ns !== me.season || nd !== (me.decor !== false); me.season = ns; me.decor = nd;
+      VC.save(); VC.applyAudio(); if (sc) { VC.applySeason(); VC.decor(document.getElementById('decor'), ED === 'phone' ? 4 : 7); }
+    };
+    app.oninput = upd; app.onchange = upd;
+    app.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-back')) { app.oninput = app.onchange = null; return VC.screens.home(); } if (b.hasAttribute('data-test')) { upd(); VC.fx('win'); VC.speak(me.lang === 'en' ? 'Hello! Let us learn new words.' : 'Chào bé! Mình cùng học từ mới nhé.', me.lang); } };
   };
   VC.onVoices = () => { if ($('#voice')) VC.screens.settings(); };
 
@@ -991,6 +1477,7 @@ window.VC_DATA = {
   // ---------- Khu trò chơi ----------
   VC.screens.arcade = () => {
     const me = VC.me(); const lang = me.lang; const g = me.grade[lang];
+    VC.music.play('game');
     const pics = VC.topicList(lang, g).filter((t) => t.type === 'pic');
     const all = pics.length ? pics : VC.topicList(lang, 1).concat(VC.topicList(lang, 2), VC.topicList(lang, 3)).filter((t) => t.type === 'pic');
     app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Trò chơi thêm</h2>

@@ -107,3 +107,63 @@ h1,h2,h3{margin:0;line-height:1.1}
 @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 .pop{animation:pop .45s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---------- Mùa ---------- */
+:root[data-season=xuan]{--sky:light-dark(#d4f0ff,#10233a);--sky2:light-dark(#f2fbff,#142b45);--grass:light-dark(#7ccf5a,#22703c);--grass2:light-dark(#5cb845,#195a30)}
+:root[data-season=ha]{--sky:light-dark(#9fdcff,#0b2036);--sky2:light-dark(#e6f7ff,#112a44);--grass:light-dark(#4fb83a,#1d6a35);--grass2:light-dark(#3c9e2c,#16552a)}
+:root[data-season=thu]{--sky:light-dark(#ffe2b8,#2a1c14);--sky2:light-dark(#fff5e6,#33241a);--grass:light-dark(#c9a43e,#6b5520);--grass2:light-dark(#b48a2c,#57441a)}
+:root[data-season=dong]{--sky:light-dark(#dde9f5,#101b2a);--sky2:light-dark(#f4f8fc,#16233a);--grass:light-dark(#eef4fa,#2b3a4d);--grass2:light-dark(#d7e3ef,#223042)}
+:root[data-season=dong] .field h2{color:light-dark(#2b4a6b,#e6f0ff);text-shadow:none}
+/* ---------- Vật trang trí ---------- */
+#decor{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.dec{position:absolute;left:var(--x);top:var(--y);width:calc(26px * var(--s));animation:var(--d) linear forwards;opacity:.9}
+.dec svg{width:100%;height:auto;display:block}
+.dec.fall{top:-40px;animation-name:fall}
+.dec.drift{width:calc(90px * var(--s));left:-120px;opacity:.75;animation-name:drift}
+.dec.fly{width:calc(34px * var(--s));left:-50px;animation-name:fly}
+.dec.flutter{width:calc(28px * var(--s));left:-40px;animation-name:flutter}
+.dec.blow{width:calc(90px * var(--s));left:-100px;animation-name:blow;opacity:.7}
+.dec.crawl{width:48px;top:auto;bottom:calc(6px + env(safe-area-inset-bottom));left:-60px;animation-name:crawl}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(40px,55vh) rotate(180deg)}100%{transform:translate(-10px,110vh) rotate(360deg)}}
+@keyframes drift{to{transform:translateX(calc(100vw + 240px))}}
+@keyframes fly{0%{transform:translate(0,0)}50%{transform:translate(55vw,-30px)}100%{transform:translate(calc(100vw + 120px),10px)}}
+@keyframes flutter{0%{transform:translate(0,0)}25%{transform:translate(25vw,-40px)}50%{transform:translate(50vw,20px)}75%{transform:translate(75vw,-30px)}100%{transform:translate(calc(100vw + 80px),0)}}
+@keyframes blow{0%{transform:translateX(0);opacity:0}20%{opacity:.7}100%{transform:translateX(calc(100vw + 200px));opacity:0}}
+@keyframes crawl{to{transform:translateX(calc(100vw + 120px))}}
+.sun{position:absolute;right:-26px;top:-26px;width:120px;opacity:.95}
+.sun .rays{transform-origin:50px 50px;animation:spin 40s linear infinite}
+.rays-light{position:absolute;right:0;top:0;width:60vw;height:60vh;background:radial-gradient(circle at 100% 0,rgba(255,236,150,.35),transparent 60%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ---------- Cô Ong cổ vũ ---------- */
+.cheer{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;gap:4px;z-index:12;pointer-events:none;transform:translateX(140%);transition:transform .35s cubic-bezier(.3,1.4,.6,1)}
+.cheer.on{transform:none}
+.cheer .bubble{background:var(--card);color:var(--ink);border-radius:16px 16px 4px 16px;padding:8px 12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:12em}
+.cheer .bubble b{color:var(--coral);display:block;font-size:20px}
+.cheer .bee{animation:hover 1.2s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-6px)}}
+/* ---------- Đường chạy ---------- */
+.track{position:relative;flex:1;height:58px;border-radius:16px;background:linear-gradient(var(--sky),var(--sky2));overflow:hidden}
+.track .ground{position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--grass)}
+.track .goal{position:absolute;right:2px;bottom:6px;display:flex;align-items:flex-end}
+.track .goal .flag{font-size:20px;margin-left:-6px}
+.track .runner{position:absolute;bottom:8px;transition:left .8s ease-out}
+.track .tdecor .dec{width:18px}
+.runner.walk .mascot{animation:walk .9s ease-in-out infinite}
+.runner.run .mascot{animation:walk .45s ease-in-out infinite}
+.runner.jump .mascot{animation:jump .6s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes jump{0%,100%{transform:translateY(0)}45%{transform:translateY(-16px) rotate(-8deg)}}
+.pace{text-align:center;margin-top:-6px;min-height:1.2em}
+.streak{font-weight:800;color:var(--coral);white-space:nowrap}
+/* ---------- Ảnh mặt ---------- */
+.face .fwrap{background:var(--card);border-radius:18px;padding:8px;box-shadow:var(--shadow);margin:10px 0}
+.face canvas{display:block;width:100%;max-height:60vh;object-fit:contain;touch-action:none;border-radius:12px}
+.fprev{width:220px;max-width:70vw;aspect-ratio:1;background:linear-gradient(var(--sky),var(--grass));border-radius:24px;display:grid;place-items:center;touch-action:none;cursor:grab}
+.fprev svg{width:100%;height:auto}
+.mini{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0}
+.mini button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--card);font-weight:700;box-shadow:var(--shadow);font-size:15px}
+.mini button[aria-pressed=true]{background:var(--sun);color:#2b2100}
+.mini span{align-self:center;font-weight:700;color:var(--muted);font-size:15px}
+.slider{display:grid;grid-template-columns:8em minmax(0,1fr) 3em;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:8px 12px;margin-bottom:8px}
+.slider label{font-weight:700}
+.lmeta{display:flex;justify-content:space-between;padding:0 18px;min-height:1.5em}
+.finish{display:flex;align-items:flex-end;gap:6px}

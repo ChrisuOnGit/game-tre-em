@@ -68,6 +68,7 @@
   // ---------- Khu trò chơi ----------
   VC.screens.arcade = () => {
     const me = VC.me(); const lang = me.lang; const g = me.grade[lang];
+    VC.music.play('game');
     const pics = VC.topicList(lang, g).filter((t) => t.type === 'pic');
     const all = pics.length ? pics : VC.topicList(lang, 1).concat(VC.topicList(lang, 2), VC.topicList(lang, 3)).filter((t) => t.type === 'pic');
     app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Trò chơi thêm</h2>

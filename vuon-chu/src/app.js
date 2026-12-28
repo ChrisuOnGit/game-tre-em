@@ -33,7 +33,6 @@
     if (st >= 5) g += `<path d="M28 30l3 6 6 1-5 4 1 6-5-3-6 3 1-6-4-4 6-1z" fill="#ffd84d"/><path d="M92 46l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#ffd84d"/>`;
     return `<svg viewBox="0 0 120 120" role="img" aria-label="Cây mức ${st}">${g}</svg>`;
   };
-  VC.mascot = (size = 64) => `<svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="20" ry="22" fill="#c9884f"/><ellipse cx="32" cy="40" rx="14" ry="15" fill="#e3a86b"/><path d="M32 17q-2-10 8-13q2 9-8 13z" fill="#5ec24a"/><path d="M32 17q-8-8-16-4q6 8 16 4z" fill="#7fd36a"/><circle cx="25" cy="36" r="3.4" fill="#2b1a0b"/><circle cx="39" cy="36" r="3.4" fill="#2b1a0b"/><circle cx="26" cy="35" r="1.1" fill="#fff"/><circle cx="40" cy="35" r="1.1" fill="#fff"/><path d="M27 45q5 5 10 0" stroke="#2b1a0b" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="20" cy="43" r="3" fill="#ff8f7a" opacity=".6"/><circle cx="44" cy="43" r="3" fill="#ff8f7a" opacity=".6"/></svg>`;
 
   // ---------- Tiện ích ----------
   let toastT = 0;
@@ -54,6 +53,7 @@
   VC.screens.home = () => {
     const me = VC.me(); const lang = me.lang; const g = me.grade[lang];
     const day = me.days[VC.today()] || { l: 0 }; const goal = VC.settings().goal || 2;
+    VC.applySeason(); VC.music.play('home');
     app.innerHTML = `
       <div class="bar"><button class="who" data-go="profiles" aria-label="Đổi người chơi"><span class="av">${me.avatar}</span><b>${esc(me.name)}</b></button>
         <span class="stars" aria-label="Số sao">⭐ ${me.stars}</span>
@@ -62,17 +62,20 @@
       <div class="hero">${VC.mascot(64)}<div><h1>Vườn Chữ</h1><p>Hôm nay: ${Math.min(day.l || 0, goal)}/${goal} bài${(day.l || 0) >= goal ? ' · Xong mục tiêu!' : ''}</p></div></div>
       <div class="seg" role="group" aria-label="Ngôn ngữ"><button data-lang="vi" aria-pressed="${lang === 'vi'}">Tiếng Việt</button><button data-lang="en" aria-pressed="${lang === 'en'}">English</button></div>
       <div class="grades" role="group" aria-label="Lớp">${[1, 2, 3, 4, 5].map((n) => `<button data-grade="${n}" aria-pressed="${g === n}">Lớp ${n}</button>`).join('')}</div>
+      <div class="mini" role="group" aria-label="Độ khó"><span>Độ khó:</span>${[['d', 'Dễ'], ['n', 'Vừa'], ['k', 'Khó']].map(([k, n]) => `<button data-diff="${k}" aria-pressed="${me.diff === k}">${n}</button>`).join('')}<button data-go="face">Ảnh của bé</button></div>
       <button class="go" data-start>▶ Học bài mới <small>khoảng 3 phút</small></button>
       <section class="field"><h2>Vườn của ${esc(me.name)} · ${lang === 'vi' ? 'Tiếng Việt' : 'English'} lớp ${g}</h2><div class="plots">${plotGrid(lang, g)}</div></section>`;
     app.onclick = (e) => {
       const b = e.target.closest('button'); if (!b) return; VC.fx('tap');
       if (b.dataset.lang) { me.lang = b.dataset.lang; VC.save(); VC.screens.home(); }
       else if (b.dataset.grade) { me.grade[lang] = +b.dataset.grade; VC.save(); VC.screens.home(); }
+      else if (b.dataset.diff) { me.diff = b.dataset.diff; VC.save(); VC.screens.home(); }
       else if (b.hasAttribute('data-start')) VC.startLesson(VC.nextTopic(lang, g));
       else if (b.dataset.topic) VC.startLesson(VC.topicById(b.dataset.topic));
       else if (b.dataset.go) VC.screens[b.dataset.go]();
     };
-    window.scrollTo(0, 0);
+    try { window.scrollTo(0, 0); } catch (e) { /* bỏ qua */ }
+    VC.decor(document.getElementById('decor'), ED === 'phone' ? 4 : 7);
   };
 
   // ---------- Bài học ----------
@@ -82,15 +85,23 @@
     if (!t) return;
     // iPhone chỉ cho đọc to sau một lần chạm: mở khoá giọng đọc ngay trong lần chạm này
     try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { /* không có giọng máy */ }
-    L = { t, qs: qs || VC.buildLesson(t, ED), i: 0, first: 0, okFirst: 0, retried: new Set() };
+    L = { t, qs: qs || VC.buildLesson(t, ED), i: 0, first: 0, okFirst: 0, retried: new Set(), streak: 0, best: 0, times: [] };
+    VC.music.play('lesson'); VC.music.level(1); VC.decor(document.getElementById('decor'), 2, true);
     VC.showQ();
   };
   VC.showQ = () => {
     const q = L.qs[L.i]; if (!q) return VC.finish();
     q.recorded = false;
     app.onclick = null;
-    app.innerHTML = `<div class="lesson"><div class="ltop"><button class="icon" data-quit aria-label="Thoát bài">✕</button><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${L.qs.length}" aria-valuenow="${L.i}"><i style="width:${(L.i / L.qs.length) * 100}%"></i></div><span class="note">${L.i + 1}/${L.qs.length}</span></div><div class="stage" id="stage"></div></div>`;
-    $('[data-quit]').onclick = async () => { if (await VC.ask('Dừng bài này và về vườn?', 'Về vườn', 'Học tiếp')) { try { speechSynthesis.cancel(); } catch (e) { /* không có */ } VC.screens.home(); } };
+    q.shownAt = Date.now();
+    const en = L.t.lang === 'en';
+    if (!document.querySelector('.lesson .track')) {
+      app.innerHTML = `<div class="lesson"><div class="ltop"><button class="icon" data-quit aria-label="Thoát bài">✕</button>${VC.trackHTML()}</div><div class="lmeta"><span class="note" id="qn"></span><span class="streak" id="stk"></span></div><div class="stage" id="stage"></div></div>`;
+      $('[data-quit]').onclick = async () => { VC.music.pause(true); const yes = await VC.ask('Dừng bài này và về vườn?', 'Về vườn', 'Học tiếp'); VC.music.pause(false); if (yes) { try { speechSynthesis.cancel(); } catch (e) { /* không có */ } VC.screens.home(); } };
+    } else { const st = $('#stage'); st.replaceWith(Object.assign(document.createElement('div'), { className: 'stage', id: 'stage' })); }
+    $('#qn').textContent = `${L.i + 1}/${L.qs.length}`;
+    $('#stk').textContent = L.streak >= 2 ? (en ? `Combo x${L.streak}` : `Chuỗi ${L.streak}`) : '';
+    VC.moveRunner(L.i / L.qs.length, VC.paceOf(L.times), L.t.lang);
     const ctx = { root: $('#stage'), answer: (ok) => answer(q, ok), next: () => { L.i++; VC.showQ(); } };
     (VC.R[q.kind] || VC.R.read)(q, ctx);
   };
@@ -99,8 +110,11 @@
     if (!q.recorded) {
       q.recorded = true; L.first++;
       if (q.item) VC.mark(q.item.k, ok);
-      if (ok) L.okFirst++;
-      else if (q.item && !L.retried.has(q.item.k)) { L.retried.add(q.item.k); L.qs.push(VC.remake(q, ED)); }
+      L.times.push(Date.now() - q.shownAt);
+      if (ok) { L.okFirst++; L.streak++; L.best = Math.max(L.best, L.streak); if (VC.isCheerStep(L.streak)) VC.cheer(L.streak, lang); }
+      else { L.streak = 0; if (q.item && !L.retried.has(q.item.k)) { L.retried.add(q.item.k); L.qs.push(VC.remake(q, ED)); } }
+      VC.music.level(ok ? 1 + (L.streak >= 3) + (L.streak >= 7) : 0);
+      VC.moveRunner((L.i + 1) / L.qs.length, VC.paceOf(L.times), lang);
       VC.save();
     }
     if (ok) {
@@ -115,10 +129,10 @@
     const me = VC.me(); const pct = L.first ? L.okFirst / L.first : 1; const stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     me.stars += stars; const d = (me.days[VC.today()] = me.days[VC.today()] || { q: 0, ok: 0, l: 0 }); d.l = (d.l || 0) + 1;
     const prev = me.lessons[L.t.id] || { n: 0, best: 0 }; me.lessons[L.t.id] = { n: prev.n + 1, best: Math.max(prev.best, stars), last: VC.today() };
-    VC.save(); VC.fx('win');
+    VC.save(); VC.fx('win'); VC.music.level(2); VC.moveRunner(1, 'jump', L.t.lang);
     const idx = VC.topicList(L.t.lang, L.t.grade).indexOf(L.t);
     app.innerHTML = `<div class="lesson"><div class="done"><div class="st pop">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><h2>${stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2>
-      <p>Đúng ngay lần đầu ${L.okFirst}/${L.first} câu</p><div style="width:170px" class="pop">${VC.plant(VC.topicStage(L.t), idx)}</div><p class="note">Cây «${esc(L.t.name)}» lớn thêm khi bé học và ôn đều.</p>
+      <div class="finish">${VC.mascot(70)}${VC.bee(60)}</div><p>Đúng ngay lần đầu ${L.okFirst}/${L.first} câu${L.best >= 3 ? ` · ${L.t.lang === 'en' ? 'Combo' : 'Chuỗi'} dài nhất ${L.best}` : ''}</p><div style="width:170px" class="pop">${VC.plant(VC.topicStage(L.t), idx)}</div><p class="note">Cây «${esc(L.t.name)}» lớn thêm khi bé học và ôn đều.</p>
       <div class="btns"><button class="btn" data-home>Về vườn</button><button class="btn main" data-more>Học tiếp</button></div></div></div>`;
     $('[data-home]').onclick = () => VC.screens.home();
     $('[data-more]').onclick = () => { const m = VC.me(); VC.startLesson(VC.nextTopic(m.lang, m.grade[m.lang])); };
@@ -240,9 +254,12 @@
       <h3>Thêm bé mới</h3><div class="opt"><input id="nn" maxlength="24" placeholder="Tên của bé" aria-label="Tên của bé"><button class="btn main" data-add>Thêm</button></div>
       <div class="avs" id="avs">${VC.AVATARS.map((a, i) => `<button data-av="${a}" aria-pressed="${i === 0}" aria-label="Hình ${a}">${a}</button>`).join('')}</div>
       <h3>Chuyển tiến độ sang máy khác</h3><p class="note">Bản điện thoại và bản máy tính lưu riêng trên từng máy. Chép mã của bé ở máy này rồi dán vào ô bên dưới ở máy kia. Tiến độ được thêm thành một hồ sơ mới.</p>
-      <div class="btns" style="justify-content:flex-start"><button class="btn" data-export>Lấy mã của ${esc(VC.me().name)}</button></div>
+      <div class="opt"><label for="wf">Kèm ảnh mặt của bé</label><input id="wf" type="checkbox" style="width:28px;height:28px"></div>
+      <div class="btns" style="justify-content:flex-start"><button class="btn" data-export>Lấy mã của ${esc(VC.me().name)}</button><button class="btn" data-file hidden>Lưu tệp sao lưu</button></div>
       <textarea id="code" placeholder="Dán mã VUONCHU1:… vào đây" aria-label="Mã chuyển tiến độ"></textarea>
-      <div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn" data-import>Thêm từ mã</button></div></div>`;
+      <div class="btns" style="justify-content:flex-start;margin-top:8px"><button class="btn" data-import>Thêm từ mã</button><label class="btn" for="bf">Mở tệp sao lưu</label><input id="bf" type="file" accept=".json,application/json,text/plain" hidden></div></div>`;
+    let dl = null; (async () => { try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (e) { dl = null; } const fb = $('[data-file]'); if (dl && fb) fb.hidden = false; })();
+    $('#bf').onchange = (e) => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; if (f.size > 2e6) return VC.toast('Tệp quá lớn, không phải tệp sao lưu của Vườn Chữ', 'bad'); const r = new FileReader(); r.onload = () => { try { const p = VC.importCode(String(r.result)); VC.toast(`Đã thêm hồ sơ ${esc(p.name)}`, 'ok'); VC.screens.home(); } catch (err) { VC.toast(esc(err.message), 'bad'); } }; r.readAsText(f); };
     let av = VC.AVATARS[0];
     app.onclick = async (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -251,7 +268,8 @@
       if (b.dataset.av) { av = b.dataset.av; [...$('#avs').children].forEach((x) => x.setAttribute('aria-pressed', x === b)); return; }
       if (b.hasAttribute('data-add')) { const n = $('#nn').value.trim(); if (!n) { $('#nn').focus(); return; } VC.addProfile(n.slice(0, 24), av); return VC.screens.home(); }
       if (b.dataset.edit) return editProfile(b.dataset.edit);
-      if (b.hasAttribute('data-export')) { const c = VC.exportCode(); $('#code').value = c; $('#code').select(); VC.toast((await VC.copy(c)) ? 'Đã chép mã. Dán vào máy kia nhé.' : 'Mã đã hiện trong ô, bạn chọn và chép giúp.'); return; }
+      if (b.hasAttribute('data-file')) { const me = VC.me(); try { await dl.save({ filename: `vuon-chu-${me.name.replace(/[^\p{L}\p{N}]+/gu, '-')}-${VC.today()}.json`, data: JSON.stringify({ app: 'Vườn Chữ', made: VC.today(), code: VC.exportCode(me.id, $('#wf').checked) }) }); VC.toast('Đã lưu tệp sao lưu.', 'ok'); } catch (err) { VC.toast('Chưa lưu được tệp. Bạn có thể dùng mã ở trên.', 'bad'); } return; }
+      if (b.hasAttribute('data-export')) { const c = VC.exportCode(VC.me().id, $('#wf').checked); $('#code').value = c; $('#code').select(); VC.toast((await VC.copy(c)) ? 'Đã chép mã. Dán vào máy kia nhé.' : 'Mã đã hiện trong ô, bạn chọn và chép giúp.'); return; }
       if (b.hasAttribute('data-import')) { try { const p = VC.importCode($('#code').value); VC.toast(`Đã thêm hồ sơ ${esc(p.name)}`, 'ok'); VC.screens.home(); } catch (err) { VC.toast(esc(err.message), 'bad'); } }
     };
   };
@@ -267,26 +285,35 @@
       if (b.dataset.av) { p.avatar = b.dataset.av; VC.save(); return editProfile(id); }
       if (b.hasAttribute('data-rename')) { const n = $('#rn').value.trim(); if (n) { p.name = n.slice(0, 24); VC.save(); } return VC.screens.profiles(); }
       if (b.hasAttribute('data-reset') && await VC.ask(`Xoá hết tiến độ và sao của ${p.name}?`, 'Xoá tiến độ')) { VC.resetProfile(id); return VC.screens.profiles(); }
-      if (b.hasAttribute('data-del') && await VC.ask(`Xoá hẳn hồ sơ ${p.name}? Không lấy lại được.`, 'Xoá hồ sơ')) { VC.deleteProfile(id); return VC.screens.profiles(); }
+      if (b.hasAttribute('data-del') && await VC.ask(`Xoá hẳn hồ sơ ${p.name}? Không lấy lại được.`, 'Xoá hồ sơ')) { if (VC.setFace) VC.setFace(id, null); VC.deleteProfile(id); return VC.screens.profiles(); }
     };
   }
 
   // ---------- Cài đặt ----------
   VC.screens.settings = () => {
-    const s = VC.settings(); const vi = VC.voiceInfo('vi'), en = VC.voiceInfo('en');
+    const s = VC.settings(); const me = VC.me(); const au = me.audio; const vi = VC.voiceInfo('vi'), en = VC.voiceInfo('en');
     const has = (x) => (x.device ? 'giọng của máy' : x.claude ? 'giọng Claude' : 'chưa có giọng');
-    app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Cài đặt</h2>
-      <div class="opt"><label for="voice">Giọng đọc</label><select id="voice"><option value="auto">Tự chọn</option><option value="device">Chỉ giọng của máy</option><option value="claude">Giọng Claude</option><option value="off">Tắt</option></select></div>
+    const sl = (k, n) => `<div class="slider"><label for="a-${k}">${n}</label><input id="a-${k}" data-a="${k}" type="range" min="0" max="100" value="${Math.round(au[k] * 100)}"><span>${Math.round(au[k] * 100)}</span></div>`;
+    app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Cài đặt của ${esc(me.name)}</h2>
+      <h3>Âm thanh</h3>${sl('master', 'Âm lượng chung')}${sl('music', 'Nhạc nền')}${sl('fx', 'Hiệu ứng')}${sl('voice', 'Giọng đọc')}${sl('amb', 'Thiên nhiên')}
+      <div class="opt"><label for="mute">Tắt hết âm thanh</label><input id="mute" type="checkbox" ${au.mute ? 'checked' : ''} style="width:28px;height:28px"><button class="btn" data-test>Nghe thử</button></div>
+      <h3>Giọng đọc</h3><div class="opt"><label for="voice">Loại giọng</label><select id="voice"><option value="auto">Tự chọn</option><option value="device">Chỉ giọng của máy</option><option value="claude">Giọng Claude</option><option value="off">Tắt</option></select></div>
       <p class="note">Trên máy này: tiếng Việt dùng ${has(vi)}, tiếng Anh dùng ${has(en)}. Khi không có giọng, game hiện chữ để bé đọc.</p>
-      <div class="opt"><label for="rate">Tốc độ đọc</label><input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="${s.rate}"><button class="btn" data-test>Thử</button></div>
-      <div class="opt"><label for="fx">Tiếng hiệu ứng</label><input id="fx" type="checkbox" ${s.fx ? 'checked' : ''} style="width:28px;height:28px"></div>
-      <div class="opt"><label for="per">Số câu mỗi bài</label><select id="per">${[5, 6, 8, 10, 12].map((n) => `<option ${n === s.perLesson ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="opt"><label for="rate">Tốc độ đọc</label><input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="${s.rate}"></div>
+      <h3>Khung cảnh</h3><div class="opt"><label for="season">Mùa</label><select id="season">${Object.entries(VC.SEASONS).map(([k, n]) => `<option value="${k}" ${me.season === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="opt"><label for="decor">Lá, chim, mây bay qua màn hình</label><input id="decor" type="checkbox" ${me.decor !== false ? 'checked' : ''} style="width:28px;height:28px"></div>
+      <h3>Bài học</h3><div class="opt"><label for="per">Số câu mỗi bài</label><select id="per">${[5, 6, 8, 10, 12].map((n) => `<option ${n === s.perLesson ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="opt"><label for="goal">Mục tiêu mỗi ngày</label><select id="goal">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === s.goal ? 'selected' : ''}>${n} bài</option>`).join('')}</select></div>
-      <p class="note">Mọi tiến độ chỉ lưu trong trình duyệt của máy này. Xoá dữ liệu trình duyệt sẽ mất tiến độ, nên thỉnh thoảng hãy lấy mã chuyển tiến độ ở trang Hồ sơ để giữ lại.</p></div>`;
+      <p class="note">Âm thanh, mùa và độ khó được lưu riêng cho từng bé. Mọi tiến độ chỉ lưu trong trình duyệt của máy này, nên thỉnh thoảng hãy lấy mã hoặc tệp sao lưu ở trang Hồ sơ.</p></div>`;
     $('#voice').value = s.voice;
-    const upd = () => { s.voice = $('#voice').value; s.rate = +$('#rate').value; s.fx = $('#fx').checked; s.perLesson = +$('#per').value; s.goal = +$('#goal').value; VC.save(); };
-    app.onchange = upd;
-    app.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-back')) { app.onchange = null; return VC.screens.home(); } if (b.hasAttribute('data-test')) { upd(); VC.speak(VC.me().lang === 'en' ? 'Hello! Let us learn new words.' : 'Chào bé! Mình cùng học từ mới nhé.', VC.me().lang); } };
+    const upd = () => {
+      document.querySelectorAll('[data-a]').forEach((r) => { au[r.dataset.a] = r.value / 100; r.nextElementSibling.textContent = r.value; });
+      au.mute = $('#mute').checked; s.voice = $('#voice').value; s.rate = +$('#rate').value; s.perLesson = +$('#per').value; s.goal = +$('#goal').value;
+      const ns = $('#season').value, nd = $('#decor').checked; const sc = ns !== me.season || nd !== (me.decor !== false); me.season = ns; me.decor = nd;
+      VC.save(); VC.applyAudio(); if (sc) { VC.applySeason(); VC.decor(document.getElementById('decor'), ED === 'phone' ? 4 : 7); }
+    };
+    app.oninput = upd; app.onchange = upd;
+    app.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.hasAttribute('data-back')) { app.oninput = app.onchange = null; return VC.screens.home(); } if (b.hasAttribute('data-test')) { upd(); VC.fx('win'); VC.speak(me.lang === 'en' ? 'Hello! Let us learn new words.' : 'Chào bé! Mình cùng học từ mới nhé.', me.lang); } };
   };
   VC.onVoices = () => { if ($('#voice')) VC.screens.settings(); };
 

@@ -9,6 +9,13 @@ Game học từ vựng tiếng Việt và tiếng Anh cho bé lớp 1 đến l�
 | Điện thoại | `vuon-chu-dien-thoai.html` | Nghe từ chạm đúng hình, chọn dấu thanh, ghép chữ, lật thẻ tìm cặp |
 | Máy tính | `vuon-chu-may-tinh.html` | Như bản điện thoại, thêm gõ từ, mưa chữ và bảng theo dõi cho phụ huynh |
 
+## Tính năng chung
+
+- Nhiều hồ sơ cho nhiều bé, có sao lưu và khôi phục.
+- Ghép ảnh mặt bé vào nhân vật (ảnh chỉ lưu trong trình duyệt).
+- Nhạc nền, hiệu ứng và bảng chỉnh âm lượng riêng cho từng hồ sơ.
+- Chuỗi trả lời đúng có Cô Ong cổ vũ, chọn độ khó, khu vườn đổi theo mùa và đồ trang trí.
+
 ## Cách mở
 
 1. Tải file của bản muốn chơi về máy.
@@ -21,8 +28,8 @@ Game dùng giọng đọc có sẵn trên máy. Nếu máy không có giọng ti
 
 ## Dữ liệu
 
-Tiến độ của bé chỉ lưu trong trình duyệt trên máy đó (localStorage).
+Tiến độ của bé chỉ lưu trong trình duyệt trên máy đó (localStorage). Khi mở file tải về, hãy sao lưu bằng mã sao lưu; nút lưu file .json chỉ hiện khi chơi trong Claude.
 
 ## Mã nguồn
 
-Thư mục `src/` chứa mã nguồn tách rời (data.js, core.js, app.js, extra.js và CSS). Hai file .html ở trên là bản gộp sẵn từ các file này.
+Thư mục `src/` chứa mã nguồn tách rời (data.js, core.js, sound.js, scene.js, face.js, app.js, extra.js và CSS). Hai file .html ở trên là bản gộp sẵn từ các file này.
