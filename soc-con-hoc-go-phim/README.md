@@ -10,10 +10,12 @@ Game luyện gõ phím 10 ngón cho trẻ em, chơi trên máy tính (bàn phím
 
 ## Có gì trong game
 
-- 4 chế độ: Bài học (từ hàng phím cơ sở đến câu), Chạy đua, Hứng trái cây, Thử thách tính giờ. Tổng cộng 44 màn.
+- 4 chế độ: Bài học (từ hàng phím cơ sở đến câu), Chạy đua, Hứng trái cây, Thử thách tính giờ. Tổng cộng 67 màn, chọn độ khó Dễ, Vừa hoặc Khó.
+- Chuỗi gõ đúng có Cô Cú cổ vũ. Sóc Con đi, chạy hoặc nhảy theo tốc độ gõ của bé.
+- Bốn mùa (tự đổi hoặc chọn cố định) và cảnh vật chuyển động nhẹ, có thể tắt.
 - Chọn ngôn ngữ: tiếng Việt (không dấu) hoặc tiếng Anh.
 - Nhiều hồ sơ cho nhiều bé, có sao lưu và khôi phục bằng mã hoặc file .json.
-- Nhạc nền thay đổi theo nhịp chơi, bảng chỉnh âm lượng riêng cho nhạc, tiếng phím, hiệu ứng và âm thanh thiên nhiên.
+- 15 bản nhạc nền thay đổi theo nhịp chơi, bảng chỉnh âm lượng riêng cho nhạc, tiếng phím, hiệu ứng và âm thanh thiên nhiên.
 - Phụ huynh có thể ghép ảnh mặt bé vào nhân vật Sóc Con.
 
 ## Dữ liệu

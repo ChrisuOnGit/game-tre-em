@@ -48,10 +48,11 @@ h1{margin:14px 0 2px;font-size:clamp(26px,4vw,40px);text-align:center}
 .lv{background:#fff;border-radius:18px;padding:12px;box-shadow:var(--shadow);text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
 .lv .n{font-size:26px;font-weight:800;color:var(--accent)}
 .lv .nm{font-size:14px;min-height:36px}
+.lv .tag{font-size:12px}
 .lv .st{font-size:20px;letter-spacing:2px;color:#ffc107}
 .lv .st .off{color:#dde3ea}
 .lv.locked{opacity:.55}
-.lvbar{display:flex;gap:10px;align-items:center;margin:12px 0;width:min(1000px,100%)}
+.lvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0;width:min(1000px,100%)}
 .lvbar label{margin-left:auto;color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
 /* game */
 #scrGame{flex-direction:column}
@@ -144,7 +145,9 @@ button.danger{background:#e2574c;color:#fff}
 .dlg .box{max-width:440px}
 .snd{min-width:min(440px,92vw);text-align:left}
 .snd label{display:grid;grid-template-columns:minmax(0,1fr) 160px 42px;gap:10px;align-items:center;font-size:15px}
-.snd label.chk{display:flex}
+.snd label.chk{display:flex;flex-wrap:wrap}
+.snd h3{margin:8px 0 0;font-size:16px}
+.snd select{font:inherit;padding:6px 10px;border-radius:10px;border:2px solid #d5dde8}
 .snd output{font-weight:700;text-align:right}
 @media (max-height:700px){#menuArt{height:130px}.mode{min-height:140px}}
 </style>
@@ -158,7 +161,7 @@ button.danger{background:#e2574c;color:#fff}
     <button id="btnFace" title="Đặt ảnh mặt của bé lên nhân vật">🖼️ Ảnh bé</button>
     <button id="btnLang" title="Đổi ngôn ngữ của từ và câu">Từ: Tiếng Việt</button>
     <button id="btnMute" title="Bật/tắt âm thanh">🔊</button>
-    <button id="btnSnd" title="Chỉnh âm lượng">🎚️ Âm thanh</button>
+    <button id="btnSnd" title="Âm thanh, mùa và cảnh vật">⚙️ Cài đặt</button>
     <button id="btnFull" title="Toàn màn hình">⛶</button>
     <button id="btnHome" title="Về trang chính">🏠</button>
   </div>
@@ -180,6 +183,7 @@ button.danger{background:#e2574c;color:#fff}
     <div class="lvbar">
       <button id="btnBack">◀ Quay lại</button>
       <h2 id="lvTitle"></h2>
+      <div class="row" id="dsel"></div>
       <label><input type="checkbox" id="unlockAll"> Phụ huynh: mở tất cả màn</label>
     </div>
     <div class="levels" id="levels"></div>
@@ -279,13 +283,18 @@ button.danger{background:#e2574c;color:#fff}
 </div>
 <div id="toast"></div>
 <div class="dlg" id="snd"><div class="box snd">
-  <h2>Cài đặt âm thanh</h2>
+  <h2>Cài đặt</h2>
+  <h3>Âm thanh</h3>
   <label>Âm lượng chung <input type="range" min="0" max="100" data-k="master"><output></output></label>
   <label>Nhạc nền <input type="range" min="0" max="100" data-k="music"><output></output></label>
   <label>Tiếng gõ phím <input type="range" min="0" max="100" data-k="keys"><output></output></label>
   <label>Hiệu ứng (đúng, sai, phần thưởng) <input type="range" min="0" max="100" data-k="sfx"><output></output></label>
   <label>Âm thanh thiên nhiên (gió, chim hót) <input type="range" min="0" max="100" data-k="amb"><output></output></label>
   <label class="chk"><input type="checkbox" id="vMute"> Tắt toàn bộ âm thanh</label>
+  <h3>Hình ảnh</h3>
+  <label class="chk">Mùa trong game
+    <select id="vSeason"><option value="auto">Tự động đổi theo màn chơi</option><option value="spring">Mùa xuân</option><option value="summer">Mùa hạ</option><option value="autumn">Mùa thu</option><option value="winter">Mùa đông</option></select></label>
+  <label class="chk"><input type="checkbox" id="vDecor"> Hiện cảnh vật chuyển động nhẹ (lá rơi, chim bay, ốc sên, gió)</label>
   <p class="hint">Nhạc nền tự đổi theo từng chế độ chơi, rộn ràng hơn khi bé gõ đúng liên tục và nhẹ lại khi bé gõ nhầm hoặc tạm dừng. Cài đặt được lưu riêng cho từng hồ sơ.</p>
   <div class="btns"><button id="vTest">🔔 Nghe thử</button><button class="primary" id="sndClose">Xong</button></div>
 </div></div>
@@ -335,15 +344,18 @@ function cleanSave(s) {
   const d = defaultSave(); if (!s || typeof s !== 'object') return d;
   for (const m of Object.keys(d.stars)) {
     const src = (s.stars && typeof s.stars[m] === 'object' && s.stars[m]) || {};
-    for (const k of Object.keys(src)) if (/^\d{1,2}$/.test(k)) { const v = Math.round(+src[k]); if (v >= 1 && v <= 3) d.stars[m][k] = v; }
+    for (const k of Object.keys(src)) if (/^\d{1,2}[eh]?$/.test(k)) { const v = Math.round(+src[k]); if (v >= 1 && v <= 3) d.stars[m][k] = v; }
   }
   const b = (s.best && typeof s.best === 'object') ? s.best : {};
-  for (const k of Object.keys(b)) if (/^(lesson|runner|fruit|timed)\d{1,2}$/.test(k)) { const v = Math.round(+b[k]); if (v >= 0 && v < 1000) d.best[k] = v; }
+  for (const k of Object.keys(b)) if (/^(lesson|runner|fruit|timed)\d{1,2}[eh]?$/.test(k)) { const v = Math.round(+b[k]); if (v >= 0 && v < 1000) d.best[k] = v; }
   if (s.audio && typeof s.audio === 'object') for (const k of Object.keys(d.audio)) { const v = +s.audio[k]; if (isFinite(v)) d.audio[k] = clamp(v, 0, 1); }
+  if (s.diff && typeof s.diff === 'object') for (const m of Object.keys(d.diff)) if (['e', 'n', 'h'].includes(s.diff[m])) d.diff[m] = s.diff[m];
+  if (['auto', 'spring', 'summer', 'autumn', 'winter'].includes(s.season)) d.season = s.season;
+  d.decor = s.decor !== false;
   d.lang = s.lang === 'en' ? 'en' : 'vi'; d.muted = !!s.muted; d.kb = s.kb !== false; d.unlockAll = !!s.unlockAll;
   return d;
 }
-function defaultSave() { return { stars: { lesson: {}, runner: {}, fruit: {}, timed: {} }, best: {}, lang: 'vi', muted: false, kb: true, unlockAll: false, audio: { master: 0.8, music: 0.5, keys: 0.7, sfx: 0.8, amb: 0.4 } }; }
+function defaultSave() { return { stars: { lesson: {}, runner: {}, fruit: {}, timed: {} }, best: {}, lang: 'vi', muted: false, kb: true, unlockAll: false, audio: { master: 0.8, music: 0.5, keys: 0.7, sfx: 0.8, amb: 0.4 }, diff: { lesson: 'n', runner: 'n', fruit: 'n', timed: 'n' }, season: 'auto', decor: true }; }
 function loadSave(id) {
   try { return cleanSave(JSON.parse(localStorage.getItem(saveKey(id)) || 'null')); } catch (e) { return defaultSave(); }
 }
@@ -415,40 +427,73 @@ const sfx = {
   star(i) { tone(988 + i * 200, 0.15, 'sine', 0.09); },
   count() { tone(520, 0.1, 'sine', 0.09); },
   go() { tone(820, 0.22, 'sine', 0.1); },
-  click() { tone(700, 0.04, 'triangle', 0.05); }
+  click() { tone(700, 0.04, 'triangle', 0.05); },
+  combo(n) { const b = n >= 30 ? 784 : n >= 15 ? 659 : 523; [0, 4, 7, 12].forEach((st, i) => tone(b * Math.pow(2, st / 12), 0.12, 'triangle', 0.07, 0, i * 0.06)); }
 };
 
-/* Generative background music: a theme per mode, layers come and go with how well the child is playing. */
+/* Generative background music: each mode has several original songs. A song lasts 16 bars, then another one starts.
+   Melodies are built from short motifs that repeat with variation, all notes are short and bouncy. */
 const MAJOR = [0, 2, 4, 5, 7, 9, 11], MINOR = [0, 2, 3, 5, 7, 8, 10];
+const S = (bpm, root, mode, lead, progs, extra) => Object.assign({ bpm, root, mode, lead, progs }, extra || {});
 const THEMES = {
-  menu:   { bpm: 100, root: 60, mode: MAJOR, lead: 'triangle', pad: 'sine', base: 0.45, cap: 0.8, birds: true, breeze: 0.5,
-            progs: [[0, 5, 3, 4], [0, 3, 4, 0], [5, 3, 0, 4], [0, 4, 5, 3]] },
-  lesson: { bpm: 90, root: 53, mode: MAJOR, lead: 'sine', pad: 'triangle', base: 0.35, cap: 0.65, birds: true, breeze: 0.6,
-            progs: [[0, 3, 0, 4], [0, 5, 3, 4], [3, 4, 0, 0], [0, 2, 3, 4]] },
-  runner: { bpm: 112, root: 55, mode: MAJOR, lead: 'square', pad: 'triangle', base: 0.45, cap: 1, birds: true, breeze: 0.35,
-            progs: [[0, 4, 5, 3], [0, 3, 4, 4], [5, 3, 0, 4], [0, 0, 3, 4]] },
-  fruit:  { bpm: 104, root: 50, mode: MAJOR, lead: 'triangle', pad: 'sine', base: 0.45, cap: 1, birds: true, breeze: 0.45, penta: true,
-            progs: [[0, 3, 4, 0], [0, 5, 3, 4], [3, 0, 4, 0], [0, 4, 3, 4]] },
-  timed:  { bpm: 116, root: 57, mode: MINOR, lead: 'square', pad: 'triangle', base: 0.5, cap: 1, birds: false, breeze: 0,
-            progs: [[0, 5, 2, 6], [0, 3, 4, 0], [5, 6, 0, 0], [0, 6, 5, 4]] }
+  menu: { base: 0.45, cap: 0.8, birds: true, breeze: 0.5, songs: [
+    S(100, 60, MAJOR, 'triangle', [[0, 5, 3, 4], [0, 3, 4, 0]]),
+    S(96, 62, MAJOR, 'sine', [[0, 4, 5, 3], [3, 4, 0, 0]], { bell: true }),
+    S(104, 58, MAJOR, 'triangle', [[0, 3, 0, 4], [5, 3, 4, 0]], { swing: true }) ] },
+  lesson: { base: 0.35, cap: 0.65, birds: true, breeze: 0.6, songs: [
+    S(90, 57, MAJOR, 'sine', [[0, 3, 0, 4], [0, 5, 3, 4]], { bell: true }),
+    S(88, 60, MAJOR, 'triangle', [[3, 4, 0, 0], [0, 2, 3, 4]]),
+    S(94, 55, MAJOR, 'sine', [[0, 4, 3, 4], [5, 4, 3, 0]], { swing: true }) ] },
+  runner: { base: 0.45, cap: 1, birds: true, breeze: 0.35, songs: [
+    S(112, 55, MAJOR, 'square', [[0, 4, 5, 3], [0, 3, 4, 4]]),
+    S(108, 60, MAJOR, 'triangle', [[5, 3, 0, 4], [0, 0, 3, 4]], { swing: true }),
+    S(116, 57, MAJOR, 'square', [[0, 5, 3, 4], [3, 0, 4, 0]]) ] },
+  fruit: { base: 0.45, cap: 1, birds: true, breeze: 0.45, songs: [
+    S(104, 62, MAJOR, 'triangle', [[0, 3, 4, 0], [0, 5, 3, 4]], { penta: true }),
+    S(100, 57, MAJOR, 'sine', [[3, 0, 4, 0], [0, 4, 3, 4]], { penta: true, bell: true }),
+    S(108, 60, MAJOR, 'triangle', [[0, 5, 4, 3], [0, 3, 0, 4]], { penta: true, swing: true }) ] },
+  timed: { base: 0.5, cap: 1, birds: false, breeze: 0, songs: [
+    S(116, 57, MINOR, 'square', [[0, 5, 2, 6], [0, 3, 4, 0]]),
+    S(112, 60, MINOR, 'triangle', [[0, 6, 5, 4], [5, 6, 0, 0]]),
+    S(120, 55, MINOR, 'square', [[0, 3, 6, 4], [0, 5, 6, 4]], { swing: true }) ] }
 };
 const RHYTHMS = [
   [1, 0, 1, 0, 1, 0, 1, 0], [1, 0, 0, 1, 0, 0, 1, 0], [1, 1, 0, 1, 1, 0, 1, 0], [1, 0, 1, 1, 0, 1, 1, 0],
-  [1, 0, 0, 0, 1, 0, 1, 1], [0, 0, 1, 0, 1, 0, 1, 0], [1, 0, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 1, 0, 0, 0]
+  [1, 0, 0, 0, 1, 0, 1, 1], [0, 0, 1, 0, 1, 0, 1, 0], [1, 0, 1, 0, 0, 1, 0, 0], [1, 1, 1, 0, 1, 0, 0, 0]
 ];
 const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
 function degMidi(th, d) { const n = th.mode.length, o = Math.floor(d / n), i = ((d % n) + n) % n; return th.root + th.mode[i] + 12 * o; }
+function makeMotif(song) {
+  // two bars of eighth notes: degrees from a gentle random walk, ending on a long-ish (but still short) note
+  const out = []; let d = pick([7, 9, 11]);
+  for (let bar = 0; bar < 2; bar++) {
+    const r = pick(RHYTHMS);
+    for (let s = 0; s < 8; s++) {
+      if (!r[s]) { out.push(null); continue; }
+      d = clamp(d + pick([-2, -1, -1, 1, 1, 2, 0, 3, -3]), 5, 13);
+      if (song.penta) { const k = ((d % 7) + 7) % 7; if (k === 3 || k === 6) d += 1; }
+      out.push(d);
+    }
+  }
+  return out;
+}
 const music = {
-  theme: null, next: 0, step: 0, bar: 0, prog: null, rhythm: RHYTHMS[0], deg: 7, octave: 0,
+  theme: null, song: null, songIdx: -1, next: 0, step: 0, bar: 0, prog: null, motifA: null, motifB: null,
   intensity: 0.4, target: 0.4, paused: false, birdAt: 0,
   setTheme(name) {
     if (this.theme === name) return;
-    this.theme = name; this.step = 0; this.bar = 0; this.deg = 7;
-    const th = THEMES[name]; this.prog = pick(th.progs); this.target = th.base; this.intensity = Math.min(this.intensity, th.base);
+    this.theme = name; this.songIdx = -1; this.newSong();
+    const th = THEMES[name]; this.target = th.base; this.intensity = Math.min(this.intensity, th.base);
     if (actx) {
       this.next = actx.currentTime + 0.12;
       if (AUD.breezeGain) AUD.breezeGain.gain.setTargetAtTime(0.05 * th.breeze, actx.currentTime, 1.2);
     }
+  },
+  newSong() {
+    const th = THEMES[this.theme]; let i;
+    do { i = randi(0, th.songs.length - 1); } while (th.songs.length > 1 && i === this.songIdx);
+    this.songIdx = i; this.song = th.songs[i]; this.step = 0; this.bar = 0;
+    this.prog = pick(this.song.progs); this.motifA = makeMotif(this.song); this.motifB = makeMotif(this.song);
   },
   setTarget(v) { if (!this.theme) return; const th = THEMES[this.theme]; this.target = clamp(v, 0.15, th.cap); },
   setPaused(p) {
@@ -461,15 +506,24 @@ const music = {
   tick() {
     if (!actx || !this.theme) return;
     const now = actx.currentTime;
-    if (this.next < now - 0.25) this.next = now + 0.05; // tab was in the background: start again from now
+    if (this.next < now - 0.25) this.next = now + 0.05;
     const silent = save.muted || save.audio.master < 0.001;
-    const th = THEMES[this.theme], spb = 30 / th.bpm;
+    const th = THEMES[this.theme];
     this.intensity += (this.target - this.intensity) * 0.04;
-    // let the energy settle back slowly when nothing is happening
     this.target += (th.base - this.target) * 0.004;
     while (this.next < now + 0.18) {
-      if (!silent && save.audio.music > 0.001) this.play(this.next, th, spb);
+      const spb = 30 / this.song.bpm;
+      let swing = (this.song.swing && this.step % 2 === 1) ? spb * 0.18 : 0;
+      if (!silent && save.audio.music > 0.001) this.play(this.next + swing, this.song, spb);
       this.next += spb; this.step++;
+      if (this.step % 8 === 0) {
+        this.bar++;
+        if (this.bar >= 16) this.newSong();
+        else {
+          if (this.bar % 4 === 0) this.prog = pick(this.song.progs);
+          if (this.bar % 8 === 0) this.motifB = makeMotif(this.song);
+        }
+      }
     }
     if (!silent && save.audio.amb > 0.001 && th.birds && now > this.birdAt) {
       if (this.birdAt) this.bird(now + 0.05);
@@ -482,7 +536,7 @@ const music = {
     o.type = type; o.frequency.setValueAtTime(freq, t);
     if (opts.detune) o.detune.setValueAtTime(opts.detune, t);
     if (opts.drop) o.frequency.exponentialRampToValueAtTime(opts.drop, t + dur);
-    const at = opts.attack || 0.01;
+    const at = opts.attack || 0.008;
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + at);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -492,46 +546,46 @@ const music = {
     o.start(t); o.stop(t + dur + 0.05);
   },
   hit(t, kind, vol) {
-    if (kind === 'kick') { this.voice(t, 130, 0.18, 'sine', vol, { drop: 45 }); return; }
+    if (kind === 'kick') { this.voice(t, 130, 0.16, 'sine', vol, { drop: 45 }); return; }
     const s = actx.createBufferSource(); s.buffer = AUD.noise;
     const f = actx.createBiquadFilter(); f.type = kind === 'hat' ? 'highpass' : 'bandpass'; f.frequency.value = kind === 'hat' ? 7000 : 1800;
-    const g = actx.createGain(), dur = kind === 'hat' ? 0.05 : 0.12;
+    const g = actx.createGain(), dur = kind === 'hat' ? 0.04 : 0.1;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f); f.connect(g); g.connect(AUD.musicIn);
     s.start(t, Math.random()); s.stop(t + dur + 0.02);
   },
   play(t, th, spb) {
-    const s = this.step % 8, I = this.intensity;
-    if (s === 0 && this.step > 0) {
-      this.bar++;
-      if (this.bar % 8 === 0) { this.prog = pick(th.progs); this.octave = Math.random() < 0.3 ? 1 : 0; }
-      if (this.bar % 2 === 0) this.rhythm = pick(RHYTHMS);
-    }
-    const chordDeg = this.prog[this.bar % 4];
+    const s = this.step % 8, I = this.intensity, bar = this.bar;
+    const chordDeg = this.prog[bar % 4];
     const chord = [0, 2, 4].map(k => degMidi(th, chordDeg + k));
-    // pad: soft chord at the start of each bar
-    if (s === 0) chord.forEach((m, k) => this.voice(t, mtof(m), spb * 8.2, th.pad, 0.028, { attack: 0.25, detune: k * 4 - 4, lp: 1500 }));
-    // bass
-    if (I > 0.2 && (s === 0 || s === 4 || (I > 0.65 && s === 6))) this.voice(t, mtof(degMidi(th, chordDeg) - 12), spb * 1.7, 'triangle', 0.07, { lp: 600 });
-    // melody: random walk that lands on chord notes on strong beats
-    if (I > 0.28 && this.rhythm[s]) {
-      let step = pick([-2, -1, -1, 0, 1, 1, 2]);
-      this.deg = clamp(this.deg + step, 4, 13);
-      if (th.penta) { const k = ((this.deg % 7) + 7) % 7; if (k === 3 || k === 6) this.deg += step >= 0 ? 1 : -1; }
-      if (s % 4 === 0) { // snap to the nearest chord note
-        let best = this.deg, bd = 99;
-        for (let d = this.deg - 3; d <= this.deg + 3; d++) { const k = (((d - chordDeg) % 7) + 7) % 7; if ((k === 0 || k === 2 || k === 4) && Math.abs(d - this.deg) < bd) { bd = Math.abs(d - this.deg); best = d; } }
-        this.deg = best;
+    const breakBar = bar === 15; // last bar of a song: lighter, so the change to the next song is gentle
+    // short chord plucks on the off-beats (no long held notes)
+    if (s === 2 || s === 6 || (I > 0.6 && s === 4)) chord.forEach((m, k) => this.voice(t + k * 0.012, mtof(m), spb * 0.7, 'triangle', 0.022, { lp: 1800 }));
+    // bass: short notes
+    if (I > 0.2 && (s === 0 || (s === 4 && !breakBar) || (I > 0.65 && s === 7))) this.voice(t, mtof(degMidi(th, chordDeg) - 12), spb * 0.85, 'triangle', 0.075, { lp: 700 });
+    // melody from motifs: A A' B A
+    if (I > 0.25 && !breakBar) {
+      const phrase = Math.floor(bar / 2) % 4, motif = phrase === 2 ? this.motifB : this.motifA;
+      let d = motif[(bar % 2) * 8 + s];
+      if (phrase === 1 && bar % 2 === 1 && s >= 4 && d != null) d += pick([-1, 1, 2]); // small variation
+      if (d != null) {
+        if (s % 4 === 0) { // land on a chord note on strong beats
+          let best = d, bd = 99;
+          for (let x = d - 2; x <= d + 2; x++) { const k = (((x - chordDeg) % 7) + 7) % 7; if ((k === 0 || k === 2 || k === 4) && Math.abs(x - d) < bd) { bd = Math.abs(x - d); best = x; } }
+          d = best;
+        }
+        const m = degMidi(th, d);
+        const vol = th.lead === 'square' ? 0.024 : 0.05;
+        this.voice(t, mtof(m), spb * rand(0.55, 0.85), th.lead, vol, { lp: 2800 });
+        if (th.bell) this.voice(t, mtof(m + 12), spb * 0.5, 'sine', 0.015);
       }
-      const m = degMidi(th, this.deg) + 12 * this.octave;
-      this.voice(t, mtof(m), spb * (this.rhythm[(s + 1) % 8] ? 0.9 : 1.8), th.lead, th.lead === 'square' ? 0.025 : 0.05, { lp: 2600 });
     }
     // sparkly arpeggio when the child is on a roll
-    if (I > 0.72) { const m = chord[s % 3] + 24; this.voice(t, mtof(m), spb * 0.8, 'sine', 0.022); }
+    if (I > 0.72 && !breakBar) { const m = chord[s % 3] + 24; this.voice(t, mtof(m), spb * 0.45, 'sine', 0.02); }
     // light drums
-    if (I > 0.38 && (s === 0 || s === 4)) this.hit(t, 'kick', 0.16);
-    if (I > 0.55 && s % 2 === 1) this.hit(t, 'hat', 0.03);
-    if (I > 0.8 && (s === 2 || s === 6)) this.hit(t, 'snare', 0.05);
+    if (I > 0.38 && (s === 0 || s === 4)) this.hit(t, 'kick', 0.15);
+    if (I > 0.55 && s % 2 === 1) this.hit(t, 'hat', 0.028);
+    if (I > 0.8 && (s === 2 || s === 6)) this.hit(t, 'snare', 0.045);
   },
   bird(t) {
     const n = randi(2, 4), base = rand(2200, 3200);
@@ -654,14 +708,16 @@ const WORDS = {
       'co cu day em go phim', 'em rua tay truoc khi an', 'ban be cung nhau hoc bai']
   }
 };
-const ALPHA = 'abcdefghijklmnopqrstuvwxyz';
+const ALPHA = 'abcdefghijklmnopqrstuvwxyz', UPPER = ALPHA.toUpperCase();
+const cap = s => s[0].toUpperCase() + s.slice(1);
 function bank() { return WORDS[save.lang] || WORDS.vi; }
 function wordsOf(kind) {
   const b = bank();
   if (kind === 'mix') return b.easy.concat(b.medium);
+  if (kind === 'capsEasy') return b.easy.filter(w => !w.includes(' ')).map(w => cap(w));
+  if (kind === 'phrase') { const out = []; for (let i = 0; i < 30; i++) out.push(pick(b.easy) + ' ' + pick(b.easy)); return out; }
   return b[kind] || b.easy;
 }
-const cap = s => s[0].toUpperCase() + s.slice(1);
 function chunkLines(tokens, max) {
   const lines = []; let cur = '';
   tokens.forEach(t => {
@@ -673,6 +729,26 @@ function chunkLines(tokens, max) {
   return lines;
 }
 function pickN(arr, n) { const s = shuffle(arr); const out = []; while (out.length < n) out.push(s[out.length % s.length]); return out; }
+
+/* ---------------- Difficulty & seasons ---------------- */
+const DIFF = {
+  e: { name: 'Dễ', len: 0.7, speed: 1.3, goal: 0.75 },
+  n: { name: 'Vừa', len: 1, speed: 1, goal: 1 },
+  h: { name: 'Khó', len: 1.4, speed: 0.78, goal: 1.25 }
+};
+const starKey = (i, dk) => String(i) + (dk && dk !== 'n' ? dk : '');
+const SEASONS = {
+  spring: { name: 'Mùa xuân', sky: ['#9ad8ff', '#eaf8ff'], far: '#b8e8a8', near: '#90d68a', grass: '#86d16a', dirt: '#e2b07a', dirt2: '#d29b63', tuft: '#6cc055', sun: '#ffe58a',
+    canopy: ['#5cbf6a', '#76cc7a'], blossom: '#ffb7d5', fall: { kind: 'petal', n: 7, col: ['#ffb7d5', '#ffd1e6', '#ffffff'] }, butterflies: 2 },
+  summer: { name: 'Mùa hạ', sky: ['#7fcbff', '#dcf3ff'], far: '#a9e3a4', near: '#7cc97a', grass: '#6fc458', dirt: '#e2b07a', dirt2: '#d29b63', tuft: '#55ad42', sun: '#ffd84a',
+    canopy: ['#4fae55', '#62c068'], fall: { kind: 'leaf', n: 3, col: ['#5cbf6a', '#7fd37c'] }, butterflies: 1 },
+  autumn: { name: 'Mùa thu', sky: ['#ffd9ad', '#fff4e4'], far: '#e8b878', near: '#d9904b', grass: '#c6a148', dirt: '#c98e57', dirt2: '#b57a46', tuft: '#a8803a', sun: '#ffc35a',
+    canopy: ['#e07b39', '#f2a541'], fall: { kind: 'leaf', n: 11, col: ['#f28a2e', '#e0592a', '#f2c14e', '#b5522a'] }, butterflies: 0 },
+  winter: { name: 'Mùa đông', sky: ['#b8d6ee', '#f0f7fc'], far: '#e9f2f9', near: '#d7e7f3', grass: '#f7fbfe', dirt: '#d5e2ec', dirt2: '#c2d3e0', tuft: '#c5d6e3', sun: '#fff2b8',
+    canopy: ['#e8f1f8', '#ffffff'], fall: { kind: 'snow', n: 22, col: ['#ffffff'] }, butterflies: 0, snow: true }
+};
+const SEASON_KEYS = ['spring', 'summer', 'autumn', 'winter'];
+let season = 'summer';
 
 /* ---------------- Level definitions ---------------- */
 const LESSONS = [
@@ -694,8 +770,17 @@ const LESSONS = [
   { name: 'Số 6 đến 0', keys: '67890', tip: 'Tay phải gõ số 6 đến 0.' },
   { name: 'Chữ hoa với Shift', mode: 'caps', tip: 'Giữ Shift bằng ngón út của tay bên kia rồi gõ chữ để được chữ hoa.' },
   { name: 'Gõ từ', mode: 'words', tip: 'Bây giờ mình gõ cả từ nhé. Nhìn màn hình, đừng nhìn bàn phím!' },
-  { name: 'Gõ câu', mode: 'sentence', tip: 'Gõ cả câu thật đều tay nhé. Sóc Con tin bé làm được!' }
+  { name: 'Gõ câu', mode: 'sentence', tip: 'Gõ cả câu thật đều tay nhé. Sóc Con tin bé làm được!' },
+  { name: 'Ôn hàng phím giữa', mode: 'review', pool: 'asdfghjkl;', tip: 'Ôn lại hàng phím giữa, giữ ngón tay ở đúng chỗ nhé.' },
+  { name: 'Ôn hàng phím trên', mode: 'review', pool: 'qwertyuiop', tip: 'Ôn hàng phím trên. Gõ xong nhớ đưa ngón tay về hàng giữa.' },
+  { name: 'Ôn hàng phím dưới', mode: 'review', pool: 'zxcvbnm,.', tip: 'Ôn hàng phím dưới, cúi ngón tay xuống nhẹ nhàng.' },
+  { name: 'Ôn các con số', mode: 'review', pool: '1234567890', tip: 'Ôn hàng số. Đừng nhìn bàn phím nhé!' },
+  { name: 'Từ dài', mode: 'long', tip: 'Những từ dài hơn đây. Gõ từng chữ thật chắc.' },
+  { name: 'Câu có chữ hoa', mode: 'capsSentence', tip: 'Câu bắt đầu bằng chữ hoa và kết thúc bằng dấu chấm.' },
+  { name: 'Dấu phẩy và dấu chấm', mode: 'punct', tip: 'Nhớ gõ cả dấu phẩy và dấu chấm nhé.' },
+  { name: 'Đoạn văn ngắn', mode: 'paragraph', tip: 'Một đoạn văn ngắn. Bé đã là cao thủ gõ phím rồi!' }
 ];
+LESSONS.forEach((L, i) => { L.tier = i < 5 ? 1 : i < 13 ? 2 : i < 23 ? 3 : 4; });
 const RUNNER_LEVELS = [
   { name: 'Đồng cỏ F J', chars: 'fj', travel: 7.5, gap: [2.4, 3.0], count: 10 },
   { name: 'Hàng phím giữa', chars: 'asdfjkl;', travel: 7, gap: [2.2, 2.8], count: 14 },
@@ -706,8 +791,15 @@ const RUNNER_LEVELS = [
   { name: 'Từ ngắn', words: 'easy', travel: 8.5, gap: [2.8, 3.4], count: 12 },
   { name: 'Từ dài hơn', words: 'medium', travel: 9, gap: [3.0, 3.6], count: 12 },
   { name: 'Từ khó', words: 'long', travel: 9.5, gap: [3.3, 3.9], count: 12 },
-  { name: 'Siêu tốc', words: 'mix', travel: 6.5, gap: [2.0, 2.6], count: 18 }
+  { name: 'Siêu tốc', words: 'mix', travel: 6.5, gap: [2.0, 2.6], count: 18 },
+  { name: 'Hàng phím dưới', chars: 'zxcvbnm', travel: 6.2, gap: [1.9, 2.5], count: 16 },
+  { name: 'Chữ hoa', chars: UPPER, travel: 6.8, gap: [2.1, 2.7], count: 16 },
+  { name: 'Chữ và số', chars: ALPHA + '0123456789', travel: 5.2, gap: [1.6, 2.1], count: 20 },
+  { name: 'Từ có chữ hoa', words: 'capsEasy', travel: 8.8, gap: [2.8, 3.4], count: 14 },
+  { name: 'Cụm hai từ', words: 'phrase', travel: 10, gap: [3.4, 4.0], count: 12 },
+  { name: 'Bão chướng ngại', words: 'mix', travel: 5.8, gap: [1.7, 2.2], count: 22 }
 ];
+[1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 2, 3, 3, 3, 4, 4].forEach((t, i) => RUNNER_LEVELS[i].tier = t);
 const FRUIT_LEVELS = [
   { name: 'Táo chữ cái', chars: 'asdfjkl;', fall: 11, spawn: 2.4, count: 15, maxOn: 3 },
   { name: 'Thêm hàng trên', chars: 'asdfghjklqwertyuiop', fall: 10, spawn: 2.2, count: 18, maxOn: 4 },
@@ -716,8 +808,14 @@ const FRUIT_LEVELS = [
   { name: 'Từ vừa', words: 'medium', fall: 14, spawn: 3.2, count: 14, maxOn: 3 },
   { name: 'Mưa trái cây', words: 'mix', fall: 12, spawn: 2.6, count: 16, maxOn: 4 },
   { name: 'Từ dài', words: 'long', fall: 15, spawn: 3.6, count: 12, maxOn: 3 },
-  { name: 'Bão trái cây', words: 'mix', fall: 9, spawn: 2.0, count: 20, maxOn: 5 }
+  { name: 'Bão trái cây', words: 'mix', fall: 9, spawn: 2.0, count: 20, maxOn: 5 },
+  { name: 'Hàng phím dưới', chars: 'zxcvbnm,.', fall: 10, spawn: 2.2, count: 18, maxOn: 4 },
+  { name: 'Mưa con số', chars: '1234567890', fall: 10, spawn: 2.2, count: 18, maxOn: 4 },
+  { name: 'Chữ hoa', chars: UPPER, fall: 10, spawn: 2.3, count: 18, maxOn: 4 },
+  { name: 'Cụm hai từ', words: 'phrase', fall: 17, spawn: 4.0, count: 10, maxOn: 3 },
+  { name: 'Mưa sao băng', words: 'mix', fall: 8, spawn: 1.8, count: 22, maxOn: 5 }
 ];
+[1, 2, 2, 2, 3, 3, 3, 4, 2, 2, 3, 4, 4].forEach((t, i) => FRUIT_LEVELS[i].tier = t);
 const TIMED_LEVELS = [
   { name: 'Hàng phím giữa', src: 'home', time: 60, goal: [6, 10, 14] },
   { name: 'Từ ngắn', src: 'easy', time: 60, goal: [8, 12, 16] },
@@ -725,24 +823,43 @@ const TIMED_LEVELS = [
   { name: 'Câu ngắn', src: 'sentence', time: 60, goal: [10, 15, 20] },
   { name: 'Câu có chữ hoa', src: 'caps', time: 60, goal: [10, 15, 20] },
   { name: 'Chữ và số', src: 'num', time: 60, goal: [8, 12, 16] },
-  { name: 'Siêu thử thách 2 phút', src: 'caps', time: 120, goal: [15, 20, 25] }
+  { name: 'Siêu thử thách 2 phút', src: 'caps', time: 120, goal: [15, 20, 25] },
+  { name: 'Hàng phím trên', src: 'top', time: 60, goal: [6, 10, 14] },
+  { name: 'Từ dài', src: 'long', time: 60, goal: [10, 15, 20] },
+  { name: 'Đoạn văn', src: 'paragraph', time: 90, goal: [12, 18, 24] },
+  { name: 'Siêu thử thách 3 phút', src: 'paragraph', time: 180, goal: [16, 22, 28] }
 ];
+[1, 2, 2, 3, 3, 3, 4, 2, 3, 4, 4].forEach((t, i) => TIMED_LEVELS[i].tier = t);
+const TIER_NAME = { 1: ['Dễ', 'd1'], 2: ['Vừa', 'd2'], 3: ['Khó', 'd3'], 4: ['Siêu khó', 'd4'] };
 
 function cumulativeKeys(i) {
   let s = '';
   for (let j = 0; j <= i; j++) if (LESSONS[j].keys) s += LESSONS[j].keys;
   return [...new Set(s)];
 }
-function genLesson(i) {
-  const L = LESSONS[i], b = bank();
-  if (L.mode === 'caps') return chunkLines(pickN(b.easy.filter(w => !w.includes(' ')), 10).map(cap), 22);
-  if (L.mode === 'words') return chunkLines(pickN(b.easy, 6).concat(pickN(b.medium, 4)), 24);
-  if (L.mode === 'sentence') return pickN(b.sentences, 3);
+function sentenceWithComma() { const b = bank(); return cap(pick(b.sentences)) + ', ' + pick(b.sentences) + '.'; }
+function genLesson(i, dk) {
+  const L = LESSONS[i], b = bank(), k = DIFF[dk || 'n'].len;
+  const n = x => Math.max(1, Math.round(x * k));
+  if (L.mode === 'caps') return chunkLines(pickN(b.easy.filter(w => !w.includes(' ')), n(10)).map(cap), 22);
+  if (L.mode === 'words') return chunkLines(pickN(b.easy, n(6)).concat(pickN(b.medium, n(4))), 24);
+  if (L.mode === 'sentence') return pickN(b.sentences, n(3));
+  if (L.mode === 'long') return chunkLines(pickN(b.long, n(8)), 24);
+  if (L.mode === 'capsSentence') return pickN(b.sentences, n(3)).map(x => cap(x) + '.');
+  if (L.mode === 'punct') { const out = []; for (let j = 0; j < n(2); j++) out.push(...chunkLines(sentenceWithComma().split(' '), 26)); return out; }
+  if (L.mode === 'paragraph') return chunkLines(pickN(b.sentences, n(3)).map(x => cap(x) + '.').join(' ').split(' '), 26);
+  if (L.mode === 'review') {
+    const pool = [...L.pool], g = [];
+    for (let j = 0; j < n(10); j++) { let w = ''; for (let c = randi(2, 5); c > 0; c--) w += pick(pool); g.push(w); }
+    const words = [...new Set(b.easy.concat(b.medium, b.home, WORDS.en.easy))].filter(w => !w.includes(' ') && [...w].every(c => pool.includes(c)));
+    shuffle(words).slice(0, n(3)).forEach(w => g.push(w));
+    return chunkLines(shuffle(g), 22);
+  }
   const nk = [...L.keys], known = cumulativeKeys(i);
   const g = [];
   nk.forEach(k => g.push(k.repeat(3)));
   g.push(nk.join(''), nk.slice().reverse().join(''), nk.join(''));
-  for (let n = 0; n < 8; n++) {
+  for (let m = 0; m < n(8); m++) {
     let s = ''; const len = randi(2, 4);
     for (let c = 0; c < len; c++) s += Math.random() < 0.6 ? pick(nk) : pick(known);
     g.push(s);
@@ -763,6 +880,9 @@ function timedLine(src) {
   if (src === 'sentence') return pick(b.sentences);
   if (src === 'caps') return cap(pick(b.sentences)) + '.';
   if (src === 'num') return chunkLines(pickN(b.easy, 4).map(w => w + ' ' + randi(1, 99)), 24)[0];
+  if (src === 'top') { const t = []; for (let m = 0; m < 5; m++) { let w = ''; for (let c = randi(2, 4); c > 0; c--) w += pick([...'qwertyuiop']); t.push(w); } return t.join(' '); }
+  if (src === 'long') return chunkLines(pickN(b.long, 6), 24)[0];
+  if (src === 'paragraph') return chunkLines(sentenceWithComma().split(' '), 26).join('\n');
   return pick(b.easy);
 }
 
@@ -814,35 +934,124 @@ function repeatX(v, period, par, scroll, fn) {
   const start = Math.floor((v.x0 + off) / period) - 1;
   for (let k = start; k * period - off < v.x1 + period; k++) fn(k * period - off, k);
 }
-const skyCache = {};
+function drawSun(c, x, y, t, P) {
+  c.save(); c.translate(x, y);
+  c.globalAlpha = 0.45; c.fillStyle = P.sun;
+  for (let i = 0; i < 12; i++) {
+    c.save(); c.rotate(t * 0.15 + i * Math.PI / 6);
+    c.beginPath(); c.moveTo(48, -5); c.lineTo(72 + Math.sin(t * 2 + i) * 5, 0); c.lineTo(48, 5); c.fill(); c.restore();
+  }
+  c.globalAlpha = 1;
+  c.beginPath(); c.arc(0, 0, 42, 0, 7); c.fill();
+  c.strokeStyle = '#c98a2b'; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.arc(-14, -6, 6, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+  c.beginPath(); c.arc(14, -6, 6, Math.PI * 1.1, Math.PI * 1.9); c.stroke();
+  c.beginPath(); c.arc(0, 6, 14, 0.25, Math.PI - 0.25); c.stroke();
+  c.fillStyle = 'rgba(255,140,120,.45)'; c.beginPath(); c.arc(-24, 8, 6, 0, 7); c.arc(24, 8, 6, 0, 7); c.fill();
+  c.restore();
+}
 function drawWorld(c, v, scroll, t, opt) {
   opt = opt || {};
+  const sk = opt.season || season, P = SEASONS[sk] || SEASONS.summer;
   const sg = c.createLinearGradient(0, v.y0, 0, GROUND);
-  sg.addColorStop(0, opt.sky1 || '#8fd3ff'); sg.addColorStop(1, opt.sky2 || '#dff4ff');
+  sg.addColorStop(0, P.sky[0]); sg.addColorStop(1, P.sky[1]);
   c.fillStyle = sg; c.fillRect(v.x0, v.y0, v.x1 - v.x0, GROUND - v.y0);
-  // sun
-  c.fillStyle = '#ffe58a'; c.beginPath(); c.arc(v.x1 - 120, 80, 42, 0, 7); c.fill();
-  c.fillStyle = 'rgba(255,229,138,.35)'; c.beginPath(); c.arc(v.x1 - 120, 80, 58 + Math.sin(t * 2) * 4, 0, 7); c.fill();
+  drawSun(c, v.x1 - 120, 84, t, P);
   // clouds
-  c.fillStyle = '#ffffff';
+  c.fillStyle = sk === 'winter' ? '#f7fbff' : '#ffffff';
   repeatX(v, 330, 0.12, scroll + t * 12, (x, k) => {
     const y = 60 + ((k * 53) % 3) * 38;
     c.beginPath(); c.arc(x, y, 22, 0, 7); c.arc(x + 26, y - 12, 26, 0, 7); c.arc(x + 54, y, 22, 0, 7); c.rect(x, y, 54, 22); c.fill();
   });
   // far hills
-  c.fillStyle = '#a9e3a4';
+  c.fillStyle = P.far;
   repeatX(v, 420, 0.25, scroll, x => { c.beginPath(); c.ellipse(x + 210, GROUND + 10, 260, 130, 0, Math.PI, 0); c.fill(); });
   // near hills
-  c.fillStyle = '#86d17f';
+  c.fillStyle = P.near;
   repeatX(v, 300, 0.5, scroll, (x, k) => { c.beginPath(); c.ellipse(x + 150, GROUND + 6, 170, 70 + (k % 2) * 25, 0, Math.PI, 0); c.fill(); });
+  if (P.blossom) {
+    c.fillStyle = P.blossom;
+    repeatX(v, 300, 0.5, scroll, (x, k) => { for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(x + 70 + i * 38, GROUND - 22 - ((k + i) % 3) * 14, 5, 0, 7); c.fill(); } });
+  }
   // ground
-  c.fillStyle = '#7cc95f'; c.fillRect(v.x0, GROUND, v.x1 - v.x0, 18);
-  c.fillStyle = '#e2b07a'; c.fillRect(v.x0, GROUND + 18, v.x1 - v.x0, v.y1 - GROUND - 18);
-  c.fillStyle = '#d29b63';
+  c.fillStyle = P.grass; c.fillRect(v.x0, GROUND, v.x1 - v.x0, 18);
+  c.fillStyle = P.dirt; c.fillRect(v.x0, GROUND + 18, v.x1 - v.x0, v.y1 - GROUND - 18);
+  c.fillStyle = P.dirt2;
   repeatX(v, 90, 1, scroll, (x, k) => { c.beginPath(); c.ellipse(x + 30, GROUND + 50 + (k % 3) * 18, 12, 5, 0, 0, 7); c.fill(); });
-  c.fillStyle = '#62b548';
+  c.fillStyle = P.tuft;
   repeatX(v, 70, 1, scroll, x => { c.beginPath(); c.moveTo(x, GROUND + 2); c.lineTo(x + 6, GROUND - 10); c.lineTo(x + 12, GROUND + 2); c.fill(); });
+  if (opt.amb && save.decor !== false) opt.amb.step(c, v, scroll, t, P, sk);
 }
+/* Calm moving decorations: falling leaves or snow, small birds, a snail, a butterfly, gusts of wind. */
+class Ambient {
+  constructor() { this.items = []; this.birds = []; this.winds = []; this.flies = []; this.snail = null; this.lastT = null; this.lastS = null; this.birdT = rand(3, 8); this.windT = rand(5, 10); }
+  step(c, v, scroll, t, P, sk) {
+    const dt = this.lastT == null ? 0 : clamp(t - this.lastT, 0, 0.05); this.lastT = t;
+    let ds = this.lastS == null ? 0 : scroll - this.lastS; this.lastS = scroll; if (Math.abs(ds) > 200) ds = 0;
+    const F = P.fall;
+    if (this.items.length < F.n && Math.random() < dt * F.n * 0.3)
+      this.items.push({ x: rand(v.x0, v.x1 + 120), y: v.y0 - 10, vy: rand(16, 36) * (F.kind === 'snow' ? 0.8 : 1), vx: rand(-24, -8), r: rand(0, 6), vr: rand(-2, 2), sw: rand(0, 6), col: pick(F.col), s: rand(0.7, 1.25) });
+    for (const q of this.items) { q.y += q.vy * dt; q.x += (q.vx + Math.sin(t * 1.5 + q.sw) * 12) * dt - ds * 0.6; q.r += q.vr * dt; }
+    this.items = this.items.filter(q => q.y < GROUND + 30 && q.x > v.x0 - 40);
+    this.birdT -= dt;
+    if (this.birdT <= 0) {
+      this.birdT = rand(9, 18);
+      const n = randi(1, 3), y = rand(70, 170), dir = Math.random() < 0.5 ? 1 : -1;
+      for (let i = 0; i < n; i++) this.birds.push({ x: dir > 0 ? v.x0 - 30 - i * 28 : v.x1 + 30 + i * 28, y: y + i * 12, dir, sp: rand(55, 75), ph: rand(0, 6) });
+    }
+    for (const b of this.birds) b.x += b.dir * b.sp * dt;
+    this.birds = this.birds.filter(b => b.x > v.x0 - 140 && b.x < v.x1 + 140);
+    this.windT -= dt;
+    if (this.windT <= 0) { this.windT = rand(7, 14); this.winds.push({ x: v.x1 + 20, y: rand(120, 300), life: 0 }); }
+    for (const w of this.winds) { w.x -= 150 * dt; w.life += dt; }
+    this.winds = this.winds.filter(w => w.life < 4);
+    if (sk !== 'winter') {
+      if (!this.snail || this.snail.x < v.x0 - 60 || this.snail.x > v.x1 + 60) this.snail = { x: rand(v.x0 + 260, v.x1 - 60), dir: Math.random() < 0.5 ? 1 : -1 };
+      this.snail.x += this.snail.dir * 7 * dt - ds;
+    } else this.snail = null;
+    while (this.flies.length < P.butterflies) this.flies.push({ x: rand(v.x0, v.x1), y: rand(260, 360), ph: rand(0, 6), vx: rand(-14, 14) || 8, col: pick(['#ffd166', '#c08bff', '#ff8fc8', '#5ab2ff']) });
+    if (this.flies.length > P.butterflies) this.flies.length = P.butterflies;
+    for (const f of this.flies) { f.x += f.vx * dt - ds * 0.3; f.y += Math.sin(t * 1.3 + f.ph) * 10 * dt; if (f.x < v.x0 - 30) f.x = v.x1 + 20; if (f.x > v.x1 + 30) f.x = v.x0 - 20; }
+    // draw, softly
+    c.save(); c.globalAlpha = 0.85;
+    c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 3; c.lineCap = 'round';
+    for (const w of this.winds) {
+      c.globalAlpha = 0.6 * Math.min(1, w.life, 4 - w.life);
+      c.beginPath(); for (let i = 0; i <= 12; i++) { const x = w.x + i * 12, y = w.y + Math.sin(i * 0.8 + w.life * 3) * 5; i ? c.lineTo(x, y) : c.moveTo(x, y); }
+      c.stroke();
+      c.beginPath(); c.arc(w.x + 150, w.y - 8, 8, Math.PI * 0.5, Math.PI * 2.2); c.stroke();
+    }
+    c.globalAlpha = 0.8; c.strokeStyle = '#4a5a6e'; c.lineWidth = 2;
+    for (const b of this.birds) {
+      const f = Math.sin(t * 10 + b.ph) * 4;
+      c.beginPath(); c.moveTo(b.x - 9, b.y - f); c.quadraticCurveTo(b.x - 4, b.y - 3, b.x, b.y); c.quadraticCurveTo(b.x + 4, b.y - 3, b.x + 9, b.y - f); c.stroke();
+    }
+    if (this.snail) {
+      const x = this.snail.x, y = GROUND + 4, d = this.snail.dir;
+      c.globalAlpha = 0.95;
+      c.fillStyle = '#e7c9a0'; c.beginPath(); c.ellipse(x + d * 4, y - 3, 13, 4, 0, 0, 7); c.fill();
+      c.beginPath(); c.moveTo(x + d * 14, y - 5); c.lineTo(x + d * 18, y - 13); c.strokeStyle = '#e7c9a0'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#b86b3c'; c.beginPath(); c.arc(x - d * 2, y - 10, 8, 0, 7); c.fill();
+      c.strokeStyle = '#8a4b26'; c.lineWidth = 1.5; c.beginPath(); c.arc(x - d * 2, y - 10, 4, 0, 5.5); c.stroke();
+    }
+    for (const f of this.flies) {
+      const w = Math.abs(Math.sin(t * 12 + f.ph));
+      c.fillStyle = f.col; c.globalAlpha = 0.9;
+      c.beginPath(); c.ellipse(f.x - 4, f.y, 5 * w + 1, 6, 0, 0, 7); c.ellipse(f.x + 4, f.y, 5 * w + 1, 6, 0, 0, 7); c.fill();
+      c.fillStyle = '#4a3a2a'; c.fillRect(f.x - 0.8, f.y - 4, 1.6, 8);
+    }
+    for (const q of this.items) {
+      c.globalAlpha = 0.8; c.fillStyle = q.col;
+      if (F.kind === 'snow') { c.beginPath(); c.arc(q.x, q.y, 2.4 * q.s, 0, 7); c.fill(); continue; }
+      c.save(); c.translate(q.x, q.y); c.rotate(q.r); c.scale(q.s, q.s);
+      c.beginPath(); c.ellipse(0, 0, F.kind === 'petal' ? 3.5 : 4.5, F.kind === 'petal' ? 6 : 8, 0, 0, 7); c.fill();
+      if (F.kind === 'leaf') { c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, -7); c.lineTo(0, 7); c.stroke(); }
+      c.restore();
+    }
+    c.restore();
+  }
+}
+const gameAmb = new Ambient(), menuAmb = new Ambient();
 function drawHero(c, x, y, s, t, o) {
   o = o || {};
   const lift = o.lift || 0;
@@ -851,6 +1060,7 @@ function drawHero(c, x, y, s, t, o) {
   c.fillStyle = 'rgba(38,54,74,.18)';
   c.beginPath(); c.ellipse(x, y + 2, 40 * s * (1 - Math.min(lift, 80) / 200), 8 * s, 0, 0, 7); c.fill();
   c.translate(x, y - lift); c.scale(s, s);
+  if (o.lean) c.rotate(o.lean);
   if (o.hurt > 0 && Math.floor(t * 14) % 2) c.globalAlpha = 0.45;
   const w = o.walk ? Math.sin(t * (o.walkSpeed || 12)) : 0;
   const hb = o.happy ? Math.sin(t * 10) * 2 : Math.abs(w) * 1.5;
@@ -908,8 +1118,15 @@ function drawHero(c, x, y, s, t, o) {
   c.stroke();
   c.restore();
 }
-function drawOwl(c, x, y, s, t) {
-  c.save(); c.translate(x, y); c.scale(s, s);
+function drawOwl(c, x, y, s, t, o) {
+  o = o || {};
+  c.save(); c.translate(x, y - (o.lift || 0)); c.scale(s, s);
+  if (o.flap) { // wings out, waving
+    const a = Math.sin(t * (o.flapSpeed || 14)) * 0.5;
+    c.fillStyle = '#7d5535';
+    c.save(); c.translate(-26, -46); c.rotate(-0.6 - a); c.beginPath(); c.ellipse(-10, 0, 20, 9, 0, 0, 7); c.fill(); c.restore();
+    c.save(); c.translate(26, -46); c.rotate(0.6 + a); c.beginPath(); c.ellipse(10, 0, 20, 9, 0, 0, 7); c.fill(); c.restore();
+  }
   const blink = (Math.floor(t * 0.7) % 5 === 0 && (t * 0.7 % 1) < 0.12);
   c.fillStyle = '#9a6b45'; c.beginPath(); c.ellipse(0, -40, 30, 40, 0, 0, 7); c.fill();
   c.beginPath(); c.moveTo(-24, -70); c.lineTo(-18, -88); c.lineTo(-8, -74); c.fill();
@@ -992,16 +1209,39 @@ class FX {
     c.globalAlpha = 1;
   }
 }
+const chainName = () => save.lang === 'vi' ? 'Chuỗi' : 'Combo';
 const CONFETTI = ['#ff6b5e', '#ffd166', '#2f9e5b', '#5ab2ff', '#c08bff', '#ff8fc8'];
 const PRAISE = ['Giỏi quá!', 'Tuyệt!', 'Hay lắm!', 'Đúng rồi!', 'Siêu!'];
+const CHEERS = ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Tiếp tục nào!', 'Siêu đỉnh!', 'Nhanh quá!', 'Bé giỏi lắm!', 'Hay quá đi!'];
+const COMBO_STEPS = [5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200];
 
 /* ---------------- Game modes ---------------- */
 class Base {
   constructor(mode, idx) {
-    this.mode = mode; this.idx = idx; this.cfg = MODES[mode].levels[idx];
+    this.mode = mode; this.idx = idx; this.dk = (save.diff && save.diff[mode]) || 'n';
+    const D = DIFF[this.dk], c = Object.assign({}, MODES[mode].levels[idx]);
+    if (c.travel) { c.travel *= D.speed; c.gap = c.gap.map(x => x * D.speed); }
+    if (c.fall) { c.fall *= D.speed; c.spawn *= D.speed; }
+    if (c.goal) c.goal = c.goal.map(x => Math.max(1, Math.round(x * D.goal)));
+    this.cfg = c;
     this.correct = 0; this.errors = 0; this.score = 0; this.t = 0; this.elapsed = 0;
-    this.countdown = 0; this.done = false; this.fx = new FX(); this.streak = 0;
+    this.countdown = 0; this.done = false; this.fx = new FX(); this.streak = 0; this.maxStreak = 0;
+    this.keyTimes = []; this.cheer = null; this.lastGood = -9; this.spd = 0; this.dustT = 0;
   }
+  mult() { return this.streak >= 25 ? 3 : this.streak >= 10 ? 2 : 1; }
+  addScore(n) { this.score += Math.round(n * this.mult()); }
+  wpmNow() {
+    const win = 6; while (this.keyTimes.length && this.keyTimes[0] < this.t - win) this.keyTimes.shift();
+    const span = Math.min(win, Math.max(2, this.elapsed));
+    return (this.keyTimes.length / 5) / (span / 60);
+  }
+  tier() { const w = this.spd; return w < 6 ? 0 : w < 15 ? 1 : w < 28 ? 2 : 3; }
+  heroMotion(moving) {
+    const k = this.tier(), on = moving !== false && !this.done && this.countdown <= 0;
+    return { walk: on, walkSpeed: [9, 13, 18, 22][k], lean: on && k >= 2 ? 0.1 + (k - 2) * 0.05 : 0, hop: on && k === 3 ? Math.abs(Math.sin(this.t * 9)) * 16 : 0 };
+  }
+  say(text) { this.cheer = { text, t: 0 }; }
+  speedLabel() { return ['Đi bộ', 'Đi nhanh', 'Chạy', 'Chạy và nhảy'][this.tier()]; }
   get acc() { const n = this.correct + this.errors; return n ? this.correct / n : 1; }
   get wpm() { return this.elapsed > 2 ? (this.correct / 5) / (this.elapsed / 60) : 0; }
   startCountdown() { this.countdown = 3; sfx.count(); }
@@ -1012,10 +1252,17 @@ class Base {
       if (a !== b) { if (a > 0) sfx.count(); else sfx.go(); }
       return false;
     }
+    if (this.cheer) { this.cheer.t += dt; if (this.cheer.t > 2.6) this.cheer = null; }
+    this.spd += (this.wpmNow() - this.spd) * Math.min(1, dt * 1.5);
     return !this.done;
   }
-  good() { this.correct++; this.streak++; sfx.key(); music.setTarget(THEMES[this.mode].base + Math.min(this.streak, 30) / 28); }
+  good() {
+    this.correct++; this.streak++; this.maxStreak = Math.max(this.maxStreak, this.streak); this.keyTimes.push(this.t); this.lastGood = this.t;
+    sfx.key(); music.setTarget(THEMES[this.mode].base + Math.min(this.streak, 30) / 28);
+    if (COMBO_STEPS.includes(this.streak)) { this.say(pick(CHEERS)); sfx.combo(this.streak); }
+  }
   bad(ch, exp) {
+    if (this.streak >= 10) this.say(pick(['Không sao, cố lên nhé!', 'Thử lại nào, bé làm được!', 'Bình tĩnh nào, cố lên!']));
     this.errors++; this.streak = 0; sfx.wrong(); flashKey(ch, 'wrong'); music.setTarget(music.intensity - 0.2);
     if (exp != null && this.usesPanel) {
       const hint = exp === ' ' ? 'phím cách' : 'phím ' + (exp >= 'A' && exp <= 'Z' ? 'Shift + ' + exp : exp.toUpperCase());
@@ -1031,6 +1278,40 @@ class Base {
     c.fillStyle = '#ff8a3d'; c.fillText(String(n), W / 2, H / 2 - 20);
     c.restore();
   }
+  drawCombo(c, v) {
+    if (this.streak < 3) return;
+    const word = save.lang === 'vi' ? 'Chuỗi' : 'Combo', m = this.mult();
+    const pulse = 1 + Math.max(0, 0.18 - (this.t - this.lastGood)) * 1.6;
+    const x = v.x0 + 24, y = Math.min(v.y1 - 18, GROUND + 66);
+    c.save(); c.translate(x, y); c.scale(pulse, pulse);
+    c.font = 'bold 30px "Segoe UI", Arial'; c.textAlign = 'left'; c.textBaseline = 'middle';
+    const txt = `${word} x${this.streak}`, w = c.measureText(txt).width;
+    c.fillStyle = m === 3 ? '#e2574c' : m === 2 ? '#ff8a3d' : '#2f9e5b';
+    rr(c, -12, -24, w + 24 + (m > 1 ? 92 : 0), 48, 18); c.fill();
+    c.fillStyle = '#fff'; c.fillText(txt, 0, 1);
+    if (m > 1) { c.font = 'bold 20px "Segoe UI", Arial'; c.fillText('điểm x' + m, w + 14, 2); }
+    c.restore();
+  }
+  drawSpeed(c, x) {
+    if (this.countdown > 0 || this.done || this.t - this.lastGood > 8) return;
+    c.font = 'bold 16px "Segoe UI", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = 'rgba(38,54,74,.55)'; c.fillText('🐾 ' + this.speedLabel(), x, GROUND + 32);
+  }
+  drawCheer(c, v, owlAt) {
+    const ch = this.cheer; if (!ch) return;
+    const k = Math.min(1, ch.t * 5), out = Math.max(0, ch.t - 2.2) * 4;
+    let ox, oy, s = 0.8;
+    if (owlAt) { ox = owlAt[0]; oy = owlAt[1]; }
+    else { ox = v.x1 - 64 + (1 - k + out) * 130; oy = Math.min(v.y1, H) - 4; }
+    if (!owlAt) drawOwl(c, ox, oy, s, this.t, { flap: true });
+    c.save(); c.globalAlpha = clamp(1 - out, 0, 1) * k;
+    c.font = 'bold 24px "Segoe UI", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const w = c.measureText(ch.text).width + 30, bx = ox - (owlAt ? 0 : w / 2 + 34), by = oy - (owlAt ? 128 : 96);
+    c.fillStyle = '#fff'; rr(c, bx - w / 2, by - 22, w, 44, 16); c.fill();
+    c.strokeStyle = '#ffd166'; c.lineWidth = 3; c.stroke();
+    c.fillStyle = '#26364a'; c.fillText(ch.text, bx, by + 1);
+    c.restore();
+  }
   finish() {
     if (this.done) return;
     this.done = true; highlightChar(null); sfx.win();
@@ -1042,7 +1323,7 @@ class Base {
 class LessonGame extends Base {
   constructor(i) {
     super('lesson', i); this.usesPanel = true;
-    this.lines = genLesson(i); this.total = this.lines.join('').length; this.doneChars = 0;
+    this.lines = genLesson(i, this.dk); this.total = this.lines.join('').length; this.doneChars = 0;
     TT.setup(this.lines, '🦉 Cô Cú: ' + this.cfg.tip);
     this.tx = 130; this.hop = 0; this.started = false;
     highlightChar(TT.expected());
@@ -1052,8 +1333,7 @@ class LessonGame extends Base {
     const exp = TT.expected(); if (exp == null) return;
     this.started = true;
     if (ch === exp) {
-      this.good(); this.doneChars++; this.score += 5; this.hop = 1; flashKey(ch, 'press');
-      if (this.streak > 0 && this.streak % 15 === 0) this.fx.text(this.tx, GROUND - 120, pick(PRAISE));
+      this.good(); this.doneChars++; this.addScore(5); this.hop = 1; flashKey(ch, 'press');
       const r = TT.advance();
       if (r === 'done') this.finish(); else highlightChar(TT.expected());
       if (r === 'line') this.fx.burst(this.tx, GROUND - 60, 12, CONFETTI, true);
@@ -1067,27 +1347,29 @@ class LessonGame extends Base {
     this.hop = Math.max(0, this.hop - dt * 4);
   }
   draw(c, v) {
-    drawWorld(c, v, this.tx * 0.4, this.t);
-    c.fillStyle = '#c98e57';
+    drawWorld(c, v, this.tx * 0.4, this.t, { amb: gameAmb });
+    c.fillStyle = 'rgba(120,80,40,.25)';
     for (let x = 130; x <= 790; x += 30) { c.beginPath(); c.ellipse(x, GROUND + 9, 7, 3, 0, 0, 7); c.fill(); }
     // flag
     c.fillStyle = '#7a5a3a'; c.fillRect(812, GROUND - 120, 7, 120);
     c.fillStyle = '#ff6b5e'; c.beginPath(); c.moveTo(819, GROUND - 120); c.lineTo(870, GROUND - 104 + Math.sin(this.t * 4) * 3); c.lineTo(819, GROUND - 88); c.fill();
-    drawOwl(c, 880, GROUND, 0.95, this.t);
-    const moving = Math.abs(130 + (this.doneChars / this.total) * 640 - this.tx) > 2;
-    drawHero(c, this.tx, GROUND, 0.95, this.t, { lift: Math.sin(this.hop * Math.PI) * 16, walk: moving, happy: this.done });
-    this.fx.draw(c);
+    drawOwl(c, 880, GROUND, 0.95, this.t, { flap: !!this.cheer || this.done, lift: this.done ? Math.abs(Math.sin(this.t * 6)) * 10 : 0 });
+    const moving = Math.abs(130 + (this.doneChars / this.total) * 640 - this.tx) > 2 || this.t - this.lastGood < 0.6;
+    const m = this.heroMotion(moving);
+    drawHero(c, this.tx, GROUND, 0.95, this.t, { lift: Math.sin(this.hop * Math.PI) * 16 + m.hop, walk: m.walk, walkSpeed: m.walkSpeed, lean: m.lean, happy: this.done });
+    this.drawSpeed(c, this.tx);
+    this.fx.draw(c); this.drawCombo(c, v); this.drawCheer(c, v, [880, GROUND]);
   }
   hud() { return [['Tiến độ', pct(this.doneChars / this.total)], ['Chính xác', pct(this.acc)], ['Tốc độ', Math.round(this.wpm) + ' từ/phút']]; }
   stars() { return this.acc >= 0.95 ? 3 : this.acc >= 0.85 ? 2 : 1; }
-  stats() { return [['Chính xác', pct(this.acc)], ['Tốc độ', Math.round(this.wpm) + ' từ/phút'], ['Phím đúng', this.correct], ['Gõ nhầm', this.errors]]; }
+  stats() { return [['Chính xác', pct(this.acc)], ['Tốc độ', Math.round(this.wpm) + ' từ/phút'], [chainName() + ' dài nhất', this.maxStreak], ['Gõ nhầm', this.errors]]; }
 }
 
 class RunnerGame extends Base {
   constructor(i) {
     super('runner', i); TT.hide();
     this.obs = []; this.spawned = 0; this.cleared = 0; this.missed = 0; this.spawnT = 0.6;
-    this.tx = 170; this.lift = 0; this.vy = 0; this.hurt = 0; this.scroll = 0; this.lastTok = '';
+    this.tx = 160; this.lift = 0; this.vy = 0; this.hurt = 0; this.scroll = 0; this.lastTok = ''; this.goal = null;
     this.startCountdown();
   }
   token() {
@@ -1103,9 +1385,9 @@ class RunnerGame extends Base {
     if (ch === exp) {
       this.good(); o.typed++; flashKey(ch, 'press');
       if (o.typed >= o.text.length) {
-        o.state = 'cleared'; o.anim = 0; this.cleared++; this.score += 10 * o.text.length + Math.min(this.streak, 20);
+        o.state = 'cleared'; o.anim = 0; this.cleared++; this.addScore(10 * o.text.length);
         this.vy = 520; sfx.jump(); this.fx.burst(o.x, GROUND - 40, 18, CONFETTI, true);
-        this.fx.text(o.x, GROUND - 130, this.streak >= 8 ? pick(PRAISE) : '+' + (10 * o.text.length));
+        this.fx.text(o.x, GROUND - 130, '+' + Math.round(10 * o.text.length * this.mult()));
       }
     } else { this.bad(ch, exp); o.shake = 0.3; }
   }
@@ -1121,8 +1403,12 @@ class RunnerGame extends Base {
       if (!last || last.x < spawnX - 180) {
         this.obs.push({ x: spawnX, text: this.token(), typed: 0, state: 'live', shake: 0, anim: 0, kind: randi(0, 2), col: pick(['#ff7eb6', '#ffd166', '#c08bff', '#ff8a5c']) });
         this.spawned++; this.spawnT = rand(this.cfg.gap[0], this.cfg.gap[1]);
+        if (this.spawned >= this.cfg.count) this.goal = { x: spawnX + 280, reached: false };
       } else this.spawnT = 0.2;
     }
+    // Sóc Con moves a little further forward when typing fast
+    this.tx += (160 + this.tier() * 22 - this.tx) * Math.min(1, dt * 2);
+    if (this.goal) this.goal.x -= speed * dt;
     for (const o of this.obs) {
       o.x -= speed * dt; o.shake = Math.max(0, o.shake - dt); o.anim += dt;
       if (o.state === 'live' && o.x <= this.tx + 44) {
@@ -1134,11 +1420,20 @@ class RunnerGame extends Base {
     this.vy -= 1500 * dt; this.lift = Math.max(0, this.lift + this.vy * dt); if (this.lift === 0) this.vy = 0;
     this.hurt = Math.max(0, this.hurt - dt);
     this.highlight();
-    if (this.spawned >= this.cfg.count && !this.obs.some(o => o.state === 'live')) this.finish();
+    if (this.goal && !this.obs.some(o => o.state === 'live') && this.goal.x <= this.tx + 90) {
+      this.goal.x = this.tx + 90; this.say('Về đích rồi! Giỏi quá!'); this.finish();
+    }
+    if (this.m && this.tier() >= 2 && this.lift === 0 && (this.dustT -= dt) <= 0) { this.dustT = 0.12; this.fx.p.push({ x: this.tx - 30, y: GROUND - 4, vx: -60, vy: -40, life: 0.4, r: 4, col: 'rgba(160,130,90,.5)' }); }
   }
   highlight() { highlightChar(this.countdown > 0 ? null : this.expectedChar()); }
   draw(c, v) {
-    drawWorld(c, v, this.scroll, this.t);
+    drawWorld(c, v, this.scroll, this.t, { amb: gameAmb });
+    if (this.goal) { // finish flag with Cô Cú waiting
+      const gx = this.goal.x;
+      c.fillStyle = '#7a5a3a'; c.fillRect(gx - 40, GROUND - 130, 7, 130);
+      c.fillStyle = '#ff6b5e'; c.beginPath(); c.moveTo(gx - 33, GROUND - 130); c.lineTo(gx + 14, GROUND - 114 + Math.sin(this.t * 4) * 3); c.lineTo(gx - 33, GROUND - 98); c.fill();
+      drawOwl(c, gx + 30, GROUND, 0.9, this.t, { flap: this.done || gx - this.tx < 300, lift: this.done ? Math.abs(Math.sin(this.t * 6)) * 10 : 0 });
+    }
     const tgt = this.target();
     for (const o of this.obs) {
       if (o.state === 'cleared') { drawFlower(c, o.x, GROUND + 2, Math.min(1, o.anim * 3) * 1.1, o.col); continue; }
@@ -1159,12 +1454,14 @@ class RunnerGame extends Base {
       if (isT) { c.fillStyle = '#ffd166'; drawStar(c, o.x, GROUND - 62 - 56 - Math.sin(this.t * 6) * 3, 9, this.t); }
       c.restore();
     }
-    drawHero(c, this.tx, GROUND, 1, this.t, { lift: this.lift, walk: this.countdown <= 0 && !this.done, walkSpeed: 14, hurt: this.hurt, happy: this.done });
-    this.fx.draw(c); this.drawCountdown(c);
+    const m = this.heroMotion(); this.m = m.walk;
+    drawHero(c, this.tx, GROUND, 1, this.t, { lift: this.lift + m.hop, walk: m.walk, walkSpeed: m.walkSpeed, lean: m.lean, hurt: this.hurt, happy: this.done });
+    this.drawSpeed(c, this.tx);
+    this.fx.draw(c); this.drawCombo(c, v); this.drawCheer(c, v, this.goal && this.done ? [this.goal.x + 30, GROUND] : null); this.drawCountdown(c);
   }
   hud() { return [['Vượt qua', this.cleared + '/' + this.cfg.count], ['Chính xác', pct(this.acc)], ['Điểm', this.score]]; }
   stars() { const r = this.cleared / this.cfg.count; return (r >= 0.9 && this.acc >= 0.9) ? 3 : r >= 0.7 ? 2 : 1; }
-  stats() { return [['Vượt qua', this.cleared + '/' + this.cfg.count], ['Chính xác', pct(this.acc)], ['Điểm', this.score], ['Tốc độ', Math.round(this.wpm) + ' từ/phút']]; }
+  stats() { return [['Vượt qua', this.cleared + '/' + this.cfg.count], ['Chính xác', pct(this.acc)], ['Điểm', this.score], [chainName() + ' dài nhất', this.maxStreak]]; }
 }
 
 const FRUIT_KINDS = [
@@ -1199,9 +1496,8 @@ class FruitGame extends Base {
       this.good(); f.typed++; flashKey(ch, 'press');
       if (f.typed >= f.text.length) {
         f.state = 'caught'; f.anim = 0; f.sx = f.x; f.sy = f.y; this.caught++; this.tgt = null;
-        this.score += 10 * f.text.length + Math.min(this.streak, 20); sfx.pop();
+        this.addScore(10 * f.text.length); sfx.pop();
         this.fx.burst(f.x, f.y, 14, CONFETTI, true);
-        if (this.streak >= 10 && this.streak % 10 === 0) this.fx.text(f.x, f.y - 50, pick(PRAISE));
       }
     } else { this.bad(ch, exp); f.shake = 0.3; }
   }
@@ -1223,7 +1519,7 @@ class FruitGame extends Base {
       if (f.state === 'live') {
         f.y += f.vy * dt;
         if (f.y >= GROUND - 26) {
-          f.state = 'dropped'; f.anim = 0; this.missed++; this.streak = 0; sfx.bump();
+          f.state = 'dropped'; f.anim = 0; this.missed++; if (this.streak >= 10) this.say('Không sao, cố lên nhé!'); this.streak = 0; sfx.bump();
           if (this.tgt === f) this.tgt = null;
         }
       } else if (f.state === 'caught') {
@@ -1238,17 +1534,23 @@ class FruitGame extends Base {
     if (this.spawned >= this.cfg.count && this.fruits.length === 0) this.finish();
   }
   drawTreeTop(c, v) {
+    const P = SEASONS[season];
     c.fillStyle = '#7a5a3a'; c.fillRect(v.x0 + 20, 40, 40, GROUND - 40); c.fillRect(v.x1 - 60, 40, 40, GROUND - 40);
-    c.fillStyle = '#4fae55';
+    c.fillStyle = P.canopy[0];
     repeatX(v, 110, 0, 0, (x, k) => { c.beginPath(); c.arc(x + 55, 10 + (k % 2) * 16, 62, 0, 7); c.fill(); });
-    c.fillStyle = '#62c068';
+    c.fillStyle = P.canopy[1];
     repeatX(v, 140, 0, 0, (x, k) => { c.beginPath(); c.arc(x + 20, -6 + (k % 3) * 10, 50, 0, 7); c.fill(); });
   }
   draw(c, v) {
-    drawWorld(c, v, 0, this.t);
+    drawWorld(c, v, this.t * 4, this.t, { amb: gameAmb });
     this.drawTreeTop(c, v);
-    // squirrel next to basket
-    drawHero(c, this.basketX - 150, GROUND, 0.9, this.t, { happy: this.basketBounce > 0 || this.done, lift: this.basketBounce * 10 });
+    // Cô Cú watches from a branch of the left tree
+    c.fillStyle = '#7a5a3a'; c.fillRect(v.x0 + 50, 150, 70, 8);
+    drawOwl(c, v.x0 + 92, 152, 0.6, this.t, { flap: !!this.cheer || this.done });
+    // squirrel next to basket: hops and dances faster when typing fast
+    const m = this.heroMotion(this.t - this.lastGood < 1.2);
+    drawHero(c, this.basketX - 150, GROUND, 0.9, this.t, { happy: this.basketBounce > 0 || this.done, lift: this.basketBounce * 10 + m.hop, walk: m.walk && this.tier() > 0, walkSpeed: m.walkSpeed });
+    this.drawSpeed(c, this.basketX - 150);
     for (const f of this.fruits) {
       c.save();
       if (f.state === 'dropped') { c.globalAlpha = Math.max(0, 1 - f.anim / 1.2); }
@@ -1275,34 +1577,33 @@ class FruitGame extends Base {
     c.fillStyle = '#a5714a'; rr(c, bx - 76, by - 58, 152, 12, 6); c.fill();
     c.font = 'bold 22px "Segoe UI", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff';
     c.fillText(String(this.caught), bx, by - 24);
-    this.fx.draw(c); this.drawCountdown(c);
+    this.fx.draw(c); this.drawCombo(c, v); this.drawCheer(c, v); this.drawCountdown(c);
   }
   hud() { return [['Hứng được', this.caught + '/' + this.cfg.count], ['Chính xác', pct(this.acc)], ['Điểm', this.score]]; }
   stars() { const r = this.caught / this.cfg.count; return (r >= 0.9 && this.acc >= 0.9) ? 3 : r >= 0.7 ? 2 : 1; }
-  stats() { return [['Hứng được', this.caught + '/' + this.cfg.count], ['Chính xác', pct(this.acc)], ['Điểm', this.score], ['Tốc độ', Math.round(this.wpm) + ' từ/phút']]; }
+  stats() { return [['Hứng được', this.caught + '/' + this.cfg.count], ['Chính xác', pct(this.acc)], ['Điểm', this.score], [chainName() + ' dài nhất', this.maxStreak]]; }
 }
 
 class TimedGame extends Base {
   constructor(i) {
     super('timed', i); this.usesPanel = true;
     this.left = this.cfg.time; this.scroll = 0; this.runSpeed = 0;
-    const lines = []; for (let n = 0; n < 4; n++) lines.push(timedLine(this.cfg.src));
-    TT.setup(lines, 'Gõ thật nhiều và thật đúng trước khi hết giờ nhé!', tt => { for (let n = 0; n < 3; n++) tt.lines.push(timedLine(this.cfg.src)); });
+    const lines = []; for (let n = 0; n < 4; n++) lines.push(...timedLine(this.cfg.src).split('\n'));
+    TT.setup(lines, 'Gõ thật nhiều và thật đúng trước khi hết giờ nhé!', tt => { for (let n = 0; n < 3; n++) tt.lines.push(...timedLine(this.cfg.src).split('\n')); });
     this.startCountdown();
   }
   expectedChar() { return (this.done || this.countdown > 0) ? null : TT.expected(); }
   onChar(ch) {
     const exp = TT.expected(); if (exp == null) return;
     if (ch === exp) {
-      this.good(); this.score += 2; flashKey(ch, 'press');
-      if (TT.advance() === 'line') { this.fx.burst(200, GROUND - 60, 10, CONFETTI, true); this.score += 10; }
-      if (this.streak > 0 && this.streak % 25 === 0) this.fx.text(200, GROUND - 130, pick(PRAISE));
+      this.good(); this.addScore(2); flashKey(ch, 'press');
+      if (TT.advance() === 'line') { this.fx.burst(this.hx || 200, GROUND - 60, 10, CONFETTI, true); this.addScore(10); }
     } else { this.bad(ch, exp); TT.bad(); }
   }
   update(dt) {
     if (!this.tick(dt)) { highlightChar(this.expectedChar()); return; }
     this.elapsed += dt; this.left -= dt;
-    const target = 40 + this.wpm * 14;
+    const target = 40 + this.spd * 14;
     this.runSpeed += (target - this.runSpeed) * Math.min(1, dt * 2);
     this.scroll += this.runSpeed * dt;
     highlightChar(this.expectedChar());
@@ -1310,16 +1611,24 @@ class TimedGame extends Base {
     if (this.left <= 0) { this.left = 0; this.finish(); }
   }
   draw(c, v) {
-    drawWorld(c, v, this.scroll, this.t);
-    drawHero(c, 200, GROUND, 1, this.t, { walk: !this.done && this.countdown <= 0, walkSpeed: 8 + this.runSpeed / 20, happy: this.done });
+    drawWorld(c, v, this.scroll, this.t, { amb: gameAmb });
+    // Sóc Con travels toward Cô Cú as time passes and reaches her when the time is up
+    const endX = v.x1 - 260, startX = Math.max(v.x0 + 90, 120), prog = clamp(1 - this.left / this.cfg.time, 0, 1);
+    this.hx = startX + (endX - startX) * prog;
+    c.fillStyle = '#7a5a3a'; c.fillRect(endX + 50, GROUND - 120, 7, 120);
+    c.fillStyle = '#ff6b5e'; c.beginPath(); c.moveTo(endX + 57, GROUND - 120); c.lineTo(endX + 100, GROUND - 105 + Math.sin(this.t * 4) * 3); c.lineTo(endX + 57, GROUND - 90); c.fill();
+    drawOwl(c, endX + 115, GROUND, 0.85, this.t, { flap: !!this.cheer || this.done, lift: this.done ? Math.abs(Math.sin(this.t * 6)) * 10 : 0 });
+    const m = this.heroMotion();
+    drawHero(c, this.hx, GROUND, 1, this.t, { walk: m.walk, walkSpeed: m.walkSpeed, lean: m.lean, lift: m.hop, happy: this.done });
+    this.drawSpeed(c, this.hx);
     // clock
-    const cx = v.x1 - 90, cy = GROUND - 70, frac = this.left / this.cfg.time;
+    const cx = v.x1 - 90, cy = GROUND - 200, frac = this.left / this.cfg.time;
     c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, 50, 0, 7); c.fill();
     c.fillStyle = frac > 0.25 ? '#5cbf6a' : '#ff8a3d';
     c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, 44, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); c.closePath(); c.fill();
     c.fillStyle = '#26364a'; c.font = 'bold 26px "Segoe UI", Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(String(Math.ceil(this.left)), cx, cy);
-    this.fx.draw(c); this.drawCountdown(c);
+    this.fx.draw(c); this.drawCombo(c, v); this.drawCheer(c, v, [endX + 115, GROUND]); this.drawCountdown(c);
   }
   hud() { const s = Math.ceil(this.left); return [['Thời gian', Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0')], ['Tốc độ', Math.round(this.wpm) + ' từ/phút'], ['Chính xác', pct(this.acc)]]; }
   finalWpm() { return this.elapsed > 0 ? (this.correct / 5) / (this.elapsed / 60) : 0; }
@@ -1329,7 +1638,7 @@ class TimedGame extends Base {
     if (a < 0.85) s = Math.min(s, 2); if (a < 0.7) s = 1;
     return s;
   }
-  stats() { return [['Tốc độ', Math.round(this.finalWpm()) + ' từ/phút'], ['Chính xác', pct(this.acc)], ['Phím đúng', this.correct], ['Mục tiêu 3 sao', this.cfg.goal[2] + ' từ/phút']]; }
+  stats() { return [['Tốc độ', Math.round(this.finalWpm()) + ' từ/phút'], ['Chính xác', pct(this.acc)], [chainName() + ' dài nhất', this.maxStreak], ['Mục tiêu 3 sao', this.cfg.goal[2] + ' từ/phút']]; }
 }
 
 const MODES = {
@@ -1349,29 +1658,36 @@ function show(id) {
   if (id === 'menu') { renderMenu(); resizeMenu(); }
 }
 function starsOf(mode) { return Object.values(save.stars[mode] || {}).reduce((a, b) => a + b, 0); }
+function lvStars(mode, i, dk) { return save.stars[mode][starKey(i, dk)] || 0; }
 function updateTotal() { $('#totalStars').textContent = Object.keys(MODES).reduce((a, m) => a + starsOf(m), 0); }
 function renderMenu() {
   const el = $('#modes'); el.innerHTML = '';
   Object.entries(MODES).forEach(([k, m]) => {
     const b = document.createElement('button'); b.className = 'mode'; b.dataset.mode = k;
     b.innerHTML = `<div class="ic">${m.icon}</div><h3>${m.title}</h3><p>${m.desc}</p>
-      <div class="meta"><span class="tag ${m.diff[1]}">${m.diff[0]}</span><span>⭐ ${starsOf(k)}/${m.levels.length * 3}</span></div>`;
+      <div class="meta"><span class="tag ${m.diff[1]}">${m.diff[0]}</span><span>⭐ ${starsOf(k)}/${m.levels.length * 9} · ${m.levels.length} màn</span></div>`;
     b.onclick = () => { sfx.click(); openLevels(k); };
     el.appendChild(b);
   });
   updateTotal();
 }
-function unlocked(mode, i) { return save.unlockAll || i === 0 || (save.stars[mode][i - 1] || 0) > 0; }
+function unlocked(mode, i) { return save.unlockAll || i === 0 || ['e', 'n', 'h'].some(dk => lvStars(mode, i - 1, dk) > 0); }
 function openLevels(mode) {
   curMode = mode; const m = MODES[mode];
   $('#lvTitle').textContent = m.icon + ' ' + m.title;
   $('#unlockAll').checked = !!save.unlockAll;
+  const dk = save.diff[mode] || 'n', ds = $('#dsel'); ds.innerHTML = '<span class="hint">Độ khó:</span>';
+  ['e', 'n', 'h'].forEach(k => {
+    const b = document.createElement('button'); b.textContent = DIFF[k].name; if (k === dk) b.className = 'primary';
+    b.onclick = () => { save.diff[mode] = k; persist(); sfx.click(); openLevels(mode); };
+    ds.appendChild(b);
+  });
   const el = $('#levels'); el.innerHTML = '';
   m.levels.forEach((L, i) => {
-    const st = save.stars[mode][i] || 0, ok = unlocked(mode, i);
+    const st = lvStars(mode, i, dk), ok = unlocked(mode, i), tn = TIER_NAME[L.tier || 1];
     const b = document.createElement('button'); b.className = 'lv' + (ok ? '' : ' locked'); b.dataset.level = i;
     let stars = ''; for (let s = 0; s < 3; s++) stars += `<span class="${s < st ? '' : 'off'}">★</span>`;
-    b.innerHTML = `<div class="n">${ok ? i + 1 : '🔒'}</div><div class="nm">${m.unit} ${i + 1}: ${L.name}</div><div class="st">${stars}</div>`;
+    b.innerHTML = `<div class="n">${ok ? i + 1 : '🔒'}</div><div class="nm">${m.unit} ${i + 1}: ${L.name}</div><span class="tag ${tn[1]}">${tn[0]}</span><div class="st">${stars}</div>`;
     b.onclick = () => { if (!ok) { toast('Hãy hoàn thành màn trước để mở khóa nhé!'); return; } sfx.click(); startGame(mode, i); };
     el.appendChild(b);
   });
@@ -1383,7 +1699,9 @@ function startGame(mode, i) {
   curMode = mode; paused = false; $('#pause').classList.remove('on');
   hlChar = undefined; highlightChar(null);
   const m = MODES[mode];
-  $('#hudTitle').textContent = `${m.icon} ${m.unit} ${i + 1}: ${m.levels[i].name}`;
+  $('#hudTitle').textContent = `${m.icon} ${m.unit} ${i + 1}: ${m.levels[i].name} · ${DIFF[save.diff[mode] || 'n'].name}`;
+  season = save.season && save.season !== 'auto' ? save.season : SEASON_KEYS[(i + Object.keys(MODES).indexOf(mode)) % 4];
+  gameAmb.items = []; gameAmb.lastT = null; gameAmb.lastS = null; gameAmb.snail = null; gameAmb.flies = [];
   $('#kbWrap').hidden = !save.kb;
   show('game');
   game = new m.cls(i);
@@ -1401,9 +1719,9 @@ function updateHud(force) {
 const MSG = { 3: ['Tuyệt vời! 🎉', 'Bé gõ giỏi như một siêu sao!'], 2: ['Giỏi lắm! 👏', 'Chỉ còn một chút nữa là được 3 sao rồi.'], 1: ['Hoàn thành rồi! 🌱', 'Chậm mà chắc là giỏi rồi. Chơi lại để được thêm sao nhé!'] };
 function showResult(g) {
   const st = g.stars(), mode = g.mode, i = g.idx;
-  const prev = save.stars[mode][i] || 0;
-  save.stars[mode][i] = Math.max(prev, st);
-  const bk = mode + i, w = Math.round(g.finalWpm ? g.finalWpm() : g.wpm);
+  const sk = starKey(i, g.dk), prev = save.stars[mode][sk] || 0;
+  save.stars[mode][sk] = Math.max(prev, st);
+  const bk = mode + sk, w = Math.round(g.finalWpm ? g.finalWpm() : g.wpm);
   if (!save.best[bk] || w > save.best[bk]) save.best[bk] = w;
   persist();
   $('#resTitle').textContent = MSG[st][0];
@@ -1458,9 +1776,10 @@ function frame(ts) {
     const f = menuTf, v = { x0: f.v.x0, x1: f.v.x1, y0: f.v.y0, y1: f.v.y1 };
     mctx.setTransform(f.dpr * f.s, 0, 0, f.dpr * f.s, f.dpr * f.ox, f.dpr * f.oy);
     mctx.save(); mctx.translate(0, -200); // show lower part of world in a short banner
-    drawWorld(mctx, { x0: v.x0, x1: v.x1, y0: v.y0 + 200, y1: v.y1 + 200 }, menuT * 60, menuT);
+    const ms = save.season && save.season !== 'auto' ? save.season : SEASON_KEYS[Math.floor(menuT / 20) % 4];
+    drawWorld(mctx, { x0: v.x0, x1: v.x1, y0: v.y0 + 200, y1: v.y1 + 200 }, menuT * 60, menuT, { season: ms, amb: menuAmb });
     drawHero(mctx, 380, GROUND, 1.1, menuT, { walk: true, lift: Math.abs(Math.sin(menuT * 2.2)) * 10 });
-    drawOwl(mctx, 600, GROUND, 1, menuT);
+    drawOwl(mctx, 600, GROUND, 1, menuT, { flap: Math.sin(menuT * 0.8) > 0.6 });
     mctx.restore();
   }
   const work = performance.now() - t0;
@@ -1518,7 +1837,10 @@ $('#btnMute').onclick = () => { save.muted = !save.muted; persist(); muteLabel()
 function syncSnd() {
   document.querySelectorAll('#snd input[type=range]').forEach(r => { r.value = Math.round(save.audio[r.dataset.k] * 100); r.nextElementSibling.textContent = r.value; });
   $('#vMute').checked = !!save.muted;
+  $('#vSeason').value = save.season || 'auto'; $('#vDecor').checked = save.decor !== false;
 }
+$('#vSeason').onchange = e => { save.season = e.target.value; persist(); if (screen === 'game' && save.season !== 'auto') season = save.season; };
+$('#vDecor').onchange = e => { save.decor = e.target.checked; persist(); };
 $('#btnSnd').onclick = () => { audio(); syncSnd(); $('#snd').classList.add('on'); };
 $('#sndClose').onclick = () => $('#snd').classList.remove('on');
 $('#snd').addEventListener('click', e => { if (e.target.id === 'snd') $('#snd').classList.remove('on'); });
