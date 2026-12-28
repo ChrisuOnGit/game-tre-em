@@ -45,6 +45,14 @@ svg{display:block}
 #btnPlay svg{width:56%;height:56%}
 #btnBook{width:84px;height:84px}
 #btnBook svg{width:44px;height:44px}
+#homeStk{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:min(92vw,560px);background:rgba(255,255,255,.75);border-radius:999px;padding:4px 14px;box-shadow:var(--shadow);font-size:clamp(26px,5vmin,38px);line-height:1.2}
+#homeStk[hidden]{display:none}
+#homeStk span{animation:pop2 .4s both}
+#homeStk b{font-size:16px;color:var(--muted);margin-left:4px}
+@keyframes pop2{from{transform:scale(0)}}
+#btnBook{position:relative}
+#bookCount{position:absolute;right:-4px;top:-4px;min-width:28px;height:28px;border-radius:14px;background:var(--accent);color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;padding:0 6px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+#bookCount[hidden]{display:none}
 #homeNote{position:absolute;left:12px;right:12px;bottom:10px;margin:auto;max-width:560px;background:rgba(255,255,255,.92);border-radius:14px;padding:8px 14px;font-size:14px;color:var(--muted);text-align:center;box-shadow:var(--shadow)}
 /* top bars */
 .bar{display:flex;align-items:center;gap:12px;padding:10px 12px;flex:none}
@@ -178,6 +186,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
     </div>
     <canvas id="homeHero"></canvas>
     <h1 id="homeTitle">Sóc Con Đếm Quả</h1>
+    <button id="homeStk" hidden aria-label="Hình dán của bé"></button>
     <div id="homeBtns">
       <button id="btnBook" class="rbtn" aria-label="Sổ hình dán"></button>
       <button id="btnPlay" class="rbtn go" aria-label="Chơi"></button>
@@ -297,7 +306,7 @@ const ICON = {
   speak: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z" fill="currentColor"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L20 7"/></svg>',
-  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z" fill="#ffd24a"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z" fill="#ff8a3d"/><path d="M7 9l1 1.6 1.8.3-1.3 1.3.3 1.8L7 13.1l-1.6.9.3-1.8-1.3-1.3 1.8-.3z" fill="#fff" stroke="none"/></svg>',
+  book: '<svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 6.6C9.4 4.8 5.9 4.4 2.3 5.1v13.4c3.6-.7 7.1-.3 9.7 1.5z" fill="#ffd24a" stroke="#c8642a" stroke-width="1.3"/><path d="M12 6.6c2.6-1.8 6.1-2.2 9.7-1.5v13.4c-3.6-.7-7.1-.3-9.7 1.5z" fill="#fff3c4" stroke="#c8642a" stroke-width="1.3"/><path d="M16.8 8.6l1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z" fill="#ff8a3d"/><path d="M7.2 14.6c-2.4-1.6-3-2.8-2.6-3.9.4-1 1.9-1.3 2.6-.2.7-1.1 2.2-.8 2.6.2.4 1.1-.2 2.3-2.6 3.9z" fill="#e0559a"/></svg>',
   gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="5" cy="18" r="2.4" fill="currentColor"/><circle cx="12" cy="9" r="2.4" fill="currentColor"/><circle cx="19" cy="15" r="2.4" fill="currentColor"/><path d="M6.5 16.2l4-5.2M13.6 10.7l4 2.6" stroke-dasharray="2 2.4"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -307,7 +316,8 @@ const ICON = {
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'
 };
 const setIcon = (id, ic) => { $(id).innerHTML = ICON[ic]; };
-[['btnPlay', 'play'], ['btnBook', 'book'], ['gear', 'gear'], ['mapHome', 'home'], ['mapBook', 'book'], ['gHome', 'map'], ['gSay', 'speak'], ['rewMap', 'map'], ['rewNext', 'play'], ['bookBack', 'back']].forEach(([a, b]) => setIcon(a, b));
+$('btnBook').innerHTML = ICON.book + '<span id="bookCount" hidden></span>';
+[['btnPlay', 'play'], ['gear', 'gear'], ['mapHome', 'home'], ['mapBook', 'book'], ['gHome', 'map'], ['gSay', 'speak'], ['rewMap', 'map'], ['rewNext', 'play'], ['bookBack', 'back']].forEach(([a, b]) => setIcon(a, b));
 
 /* ================= content ================= */
 const STAGES = [
@@ -392,12 +402,13 @@ const persistProfiles = () => store.set(PKEY, JSON.stringify(profiles));
 const curKid = () => profiles.list.find(p => p.id === profiles.active);
 const saveKey = id => 'socdem-save-' + (id || profiles.active);
 const faceKey = id => 'socdem-face-' + (id || profiles.active);
-function defaultSave() { return { done: {}, stickers: {}, lang: 'vi', voice: 'auto', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
+function defaultSave() { return { done: {}, stickers: {}, order: [], lang: 'vi', voice: 'auto', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
 function cleanSave(s) {
   const d = defaultSave();
   if (!s || typeof s !== 'object') return d;
   if (s.done && typeof s.done === 'object') for (const k of Object.keys(s.done)) if (/^\d{1,2}$/.test(k) && +k < STAGES.length) { const v = Math.round(+s.done[k]); if (v > 0 && v < 1e5) d.done[k] = v; }
   if (s.stickers && typeof s.stickers === 'object') for (const k of Object.keys(s.stickers)) if (STICKERS.includes(k)) { const v = Math.round(+s.stickers[k]); if (v > 0 && v < 1e5) d.stickers[k] = v; }
+  if (Array.isArray(s.order)) d.order = s.order.filter((k, i, a) => STICKERS.includes(k) && d.stickers[k] && a.lastIndexOf(k) === i).slice(-60);
   d.lang = s.lang === 'en' ? 'en' : 'vi';
   d.voice = s.voice === 'off' ? 'off' : 'auto';
   d.voiceName = typeof s.voiceName === 'string' ? s.voiceName.slice(0, 120) : '';
@@ -755,8 +766,9 @@ function paintHero(cv, t) {
   if (!cv || !cv.offsetParent) return;
   const [w, h] = sizeCanvas(cv); const c = cv.getContext('2d');
   c.setTransform(DPR, 0, 0, DPR, 0, 0); c.clearRect(0, 0, w, h);
-  const s = h / 128;
-  drawHero(c, w * 0.56, h - 10 * s, s, t, { talk: hero.talk, happy: t * 1000 < hero.happyUntil, munch: t * 1000 < hero.munchUntil, munchKind: hero.munchKind, face: faceImg });
+  // whole squirrel (tail tip, ear, happy hop) spans x -92..52 and y -150..10 in drawing units
+  const s = Math.min(w / 150, h / 164);
+  drawHero(c, w / 2 + 20 * s, h - 11 * s, s, t, { talk: hero.talk, happy: t * 1000 < hero.happyUntil, munch: t * 1000 < hero.munchUntil, munchKind: hero.munchKind, face: faceImg });
 }
 function drawBG() {
   const cv = $('bg'); const [w, h] = sizeCanvas(cv); const c = cv.getContext('2d');
@@ -868,8 +880,16 @@ function renderHomeNote() {
     ? 'Dành cho phụ huynh: game đang dùng giọng đọc của máy, có thể đọc chưa chuẩn. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn.'
     : 'Dành cho phụ huynh: máy này chưa có giọng đọc phù hợp. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn cho bé nghe.';
 }
+function renderHomeStickers() {
+  const box = $('homeStk'), keys = Object.keys(save.stickers).filter(k => save.stickers[k] > 0);
+  const total = keys.reduce((a, k) => a + save.stickers[k], 0);
+  box.hidden = !keys.length;
+  const recent = (Array.isArray(save.order) ? save.order.filter(k => save.stickers[k]) : keys).slice(-8).reverse();
+  box.innerHTML = recent.map((k, i) => `<span style="animation-delay:${i * 60}ms">${k}</span>`).join('') + (keys.length > recent.length ? `<b>+${keys.length - recent.length}</b>` : '');
+  const bc = $('bookCount'); bc.hidden = !total; bc.textContent = total;
+}
 function renderKids() {
-  renderHomeNote();
+  renderHomeNote(); renderHomeStickers();
   const box = $('kids'); box.innerHTML = '';
   if (profiles.list.length < 2) return;
   profiles.list.forEach(p => {
@@ -1260,6 +1280,7 @@ async function stageDone() {
   const missing = STICKERS.filter(s => !save.stickers[s]);
   const st = pick(missing.length ? missing : STICKERS);
   save.stickers[st] = (save.stickers[st] || 0) + 1;
+  save.order = (save.order || []).filter(k => k !== st).concat(st).slice(-60);
   persist();
   endGame();
   $('stickerBig').textContent = st;
@@ -1275,6 +1296,7 @@ async function stageDone() {
 let greeted = false;
 $('btnPlay').onclick = () => { firstGesture(); sfx.tap(); show('scrMap'); musicOn(save.audio.music > 0); if (!greeted) { greeted = true; say(['hello']); } };
 $('btnBook').onclick = () => { sfx.tap(); show('scrBook'); };
+$('homeStk').onclick = () => { sfx.tap(); lastNonBook = 'scrHome'; show('scrBook'); };
 $('mapBook').onclick = () => { sfx.tap(); show('scrBook'); };
 $('mapHome').onclick = () => { sfx.tap(); show('scrHome'); };
 $('gHome').onclick = () => { sfx.tap(); show('scrMap'); };
@@ -1374,7 +1396,7 @@ $('selDevVoice').onchange = e => { save.voiceName = String(e.target.value || '')
 document.querySelectorAll('#pb-sound input').forEach(i => i.oninput = () => { save.audio[i.dataset.a] = clamp(+i.value, 0, 1); applyVolumes(); persist(); });
 document.querySelectorAll('#pb-sound input').forEach(i => i.onchange = () => { audio(); if (i.dataset.a === 'voice') say(['good1']); else sfx.good(); });
 $('chkUnlock').onchange = e => { save.unlockAll = e.target.checked; persist(); };
-$('resetProg').onclick = () => askInline($('resetAsk'), `Xoá tiến độ và hình dán của ${curKid().name}? Ảnh và cài đặt vẫn giữ.`, 'Chơi lại', () => { save.done = {}; save.stickers = {}; persist(); renderProg(); });
+$('resetProg').onclick = () => askInline($('resetAsk'), `Xoá tiến độ và hình dán của ${curKid().name}? Ảnh và cài đặt vẫn giữ.`, 'Chơi lại', () => { save.done = {}; save.stickers = {}; save.order = []; persist(); renderProg(); });
 
 function renderVoiceInfo() {
   const box = $('voiceInfo'); if (!box) return;

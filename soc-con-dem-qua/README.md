@@ -12,7 +12,7 @@ Game đếm số cho bé 3 đến 5 tuổi (chưa cần biết đọc). Chơi b�
 
 - 20 chặng, mỗi chặng 4 lượt ngắn: chạm để đếm từ 1 đến 10, chọn số đúng, hái đủ quả cho Sóc, so bên nhiều hơn và ít hơn, tìm đĩa có đúng số quả, thêm một và bớt một.
 - Không có đồng hồ đếm giờ và không bị thua. Sai thì Sóc đếm cùng bé rồi cho thử lại.
-- Hết mỗi chặng bé được một hình dán trong sổ hình dán.
+- Hết mỗi chặng bé được một hình dán. Các hình dán mới nhất hiện ngay ở màn hình đầu; bấm vào đó hoặc nút quyển sách để xem cả sổ hình dán.
 - Góc phụ huynh (giữ nút bánh răng 2 giây): nhiều hồ sơ cho nhiều bé, ghép ảnh mặt bé vào Sóc Con, chỉnh âm lượng nhạc, hiệu ứng và giọng đọc, chọn tiếng Việt hoặc tiếng Anh, mở sẵn mọi chặng.
 
 ## Giọng đọc
