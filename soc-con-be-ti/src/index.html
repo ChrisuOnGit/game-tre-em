@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Sóc Con Bé Tí</title>
+<meta name="claude:search" content="Trò chơi chạm và nghe cho bé 2 đến 3 tuổi, tiếng Việt và tiếng Anh: màu sắc, con vật, các hình và đếm từ 1 đến 3. Mỗi màn một hình thật to, giọng đọc to rõ tên màu, tên con vật, rồi bé chọn giữa hai hình lớn. Không chấm điểm, không đếm giờ, không có âm báo sai; cuối lượt bé chạm bóng bay. Toddler tap and listen game with a cartoon squirrel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b3a55;--muted:#5f6f88;--accent:#ff8a3d;--green:#2fa86b;--red:#e2574c;--yellow:#ffd24a;
+  --shadow:0 6px 0 rgba(43,58,85,.16),0 12px 26px rgba(43,58,85,.14);--font:"Baloo 2","Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe8ff;color:var(--ink);font:17px/1.35 var(--font);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;padding:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}
+svg{display:block}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:50;pointer-events:none}
+.cloud{position:fixed;z-index:0;top:var(--y);left:-30vw;width:var(--w);height:calc(var(--w)*.42);pointer-events:none;opacity:.9;animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{left:10%;top:30%;width:80%;height:70%}
+.cloud::after{left:32%;top:0;width:44%;height:100%}
+@keyframes drift{to{transform:translateX(160vw)}}
+#app{position:fixed;inset:0;z-index:1;display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{flex:1;display:none;flex-direction:column;position:relative;min-height:0}
+.screen.on{display:flex}
+.rbtn{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .1s;flex:none;position:relative}
+.rbtn:active{transform:translateY(3px) scale(.96)}
+.rbtn svg{width:34px;height:34px}
+.rbtn.go{background:var(--green);color:#fff}
+.rbtn.orange{background:var(--accent);color:#fff}
+.hold{position:relative;border-radius:50%;flex:none}
+.hold .ring{position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p,0)*1turn),transparent 0);pointer-events:none}
+.hint{position:absolute;top:70px;background:#fff;border-radius:10px;padding:4px 10px;font-size:14px;white-space:nowrap;box-shadow:var(--shadow);display:none;z-index:9}
+/* home */
+#scrHome{align-items:center;justify-content:center;gap:6px;padding:12px}
+#homeTop{position:absolute;top:10px;left:10px;right:10px;display:flex;align-items:center;gap:10px;z-index:4}
+#kids{display:flex;gap:8px;flex-wrap:wrap;margin-right:auto}
+.kid{width:54px;height:54px;border-radius:50%;border:4px solid #fff;box-shadow:var(--shadow);display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;overflow:hidden;background-size:cover;background-position:center;transition:transform .15s}
+.kid.on{transform:scale(1.12);border-color:var(--yellow)}
+#gear{background:rgba(255,255,255,.9);color:var(--muted);width:56px;height:56px}
+#gearHint{right:0}
+#homeHero{width:min(34vmin,220px);height:min(34vmin,220px);cursor:pointer}
+#homeTitle{margin:0;font-size:clamp(30px,6vmin,50px);line-height:1;font-weight:800;color:#fff;text-shadow:0 3px 0 #c8642a,0 6px 14px rgba(0,0,0,.18);text-align:center}
+#topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vmin,24px);width:min(92vw,640px,max(260px,calc((100vh - 34vmin - 150px)*1.3)));margin-top:8px}
+.topic{aspect-ratio:1.25;border-radius:34px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .12s;padding:6%}
+.topic:active{transform:scale(.95)}
+.topic svg{width:100%;height:100%}
+@media (min-aspect-ratio:3/2){#topics{grid-template-columns:repeat(4,minmax(0,1fr));width:min(94vw,980px,max(320px,calc((100vh - 34vmin - 120px)*4)))}.topic{aspect-ratio:1}}
+/* game */
+.bar{display:flex;align-items:center;gap:12px;padding:10px 12px;flex:none;z-index:4}
+.bar .mid{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pdot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.7)}
+.pdot.on{background:var(--yellow)}
+#homeHint{left:0}
+#play{flex:1;position:relative;min-height:0;display:flex;align-items:center;justify-content:center;gap:clamp(16px,5vmin,60px);padding:0 12px 12px}
+.card{position:relative;border-radius:40px;background:#fff;box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .2s,box-shadow .2s,opacity .3s;cursor:pointer;animation:enter .45s cubic-bezier(.3,1.4,.5,1) both}
+.card.one{width:min(66vmin,440px);height:min(66vmin,440px)}
+.card.two{width:min(42vmin,46vw,340px);height:min(42vmin,46vw,340px)}
+@media (orientation:portrait){#play.pair{flex-direction:column}.card.two{width:min(32vh,80vw,340px);height:min(32vh,80vw,340px)}#label{top:2px;bottom:auto;padding:0 12px}}
+.card svg,.card .emo{width:84%;height:84%;pointer-events:none}
+.card .emo{display:grid;place-items:center;font-size:calc(var(--s,300px)*.62);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.card .fruits{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4%;width:90%;height:90%}
+.fr{font-size:calc(var(--s,300px)*.27);line-height:1.1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;position:relative;transition:transform .2s;cursor:pointer;display:grid;place-items:center;width:1.25em;height:1.25em;border-radius:50%}
+.fr.done{background:#fff6c9}
+.fr .badge{position:absolute;left:50%;top:-18%;transform:translateX(-50%);font-size:.42em;min-width:1.5em;height:1.5em;border-radius:1em;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-family:var(--font);box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.card.bounce,.fr.bounce{animation:bounce .5s}
+.card.soft{animation:soft .5s}
+.card.yes{box-shadow:0 0 0 12px var(--yellow),var(--shadow);transform:scale(1.06)}
+.card.dim{opacity:.35}
+.card.glow{animation:glow 1s ease-in-out 3}
+@keyframes enter{from{transform:scale(.3);opacity:0}}
+@keyframes bounce{40%{transform:translateY(-10%) scale(1.08)}70%{transform:translateY(2%) scale(.97)}}
+@keyframes soft{30%{transform:rotate(-4deg)}60%{transform:rotate(4deg)}}
+@keyframes glow{50%{box-shadow:0 0 0 16px #9fd8ff,var(--shadow);transform:scale(1.06)}}
+#label{position:absolute;left:0;right:0;bottom:max(8px,1.5vh);text-align:center;font-weight:800;font-size:clamp(26px,6vmin,54px);color:#fff;text-shadow:0 3px 0 rgba(43,58,85,.35);pointer-events:none;opacity:0;transition:opacity .2s;z-index:3;line-height:1.05;padding:0 120px}
+#label.on{opacity:1}
+#next{position:absolute;right:max(14px,3vw);top:50%;margin-top:-50px;width:100px;height:100px;z-index:5;opacity:0;pointer-events:none;transition:opacity .3s}
+#next.on{opacity:1;pointer-events:auto}
+#next.pulse{animation:glowBtn 1.4s ease-in-out infinite}
+@keyframes glowBtn{50%{transform:scale(1.1)}}
+#next svg{width:56px;height:56px}
+@media (orientation:portrait){#next{top:auto;bottom:max(14px,3vh);margin:0}}
+#gameHero{position:absolute;left:4px;bottom:0;width:min(22vmin,150px);height:min(22vmin,150px);z-index:4;pointer-events:none}
+#friend{position:absolute;right:8px;bottom:-200px;z-index:6;font-size:min(22vmin,140px);line-height:1;transition:bottom .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#friend.on{bottom:8px}
+#friend b{position:absolute;right:70%;bottom:85%;background:#fff;color:var(--ink);font-family:var(--font);font-size:20px;border-radius:16px;padding:4px 12px;white-space:nowrap;box-shadow:var(--shadow)}
+/* reward */
+#scrReward{overflow:hidden}
+.bal{position:absolute;bottom:-30vh;width:min(22vmin,140px);height:calc(min(22vmin,140px)*1.35);cursor:pointer;animation:rise var(--d) linear forwards;z-index:3}
+.bal svg{width:100%;height:100%;pointer-events:none}
+.bal.pop{animation:popb .25s forwards}
+@keyframes rise{to{transform:translateY(-140vh)}}
+@keyframes popb{to{transform:var(--t) scale(1.6);opacity:0}}
+#rewBtns{position:absolute;left:0;right:0;bottom:max(16px,3vh);display:flex;gap:22px;justify-content:center;z-index:5}
+#rewBtns .rbtn{width:96px;height:96px}
+#rewBtns .rbtn svg{width:48px;height:48px}
+#rewHero{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:min(30vmin,200px);height:min(30vmin,200px);pointer-events:none;z-index:2}
+/* parent area */
+#parent{position:fixed;inset:0;z-index:60;background:rgba(30,40,60,.45);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+#parent[hidden]{display:none}
+#pBox{background:#fff;border-radius:22px;width:min(720px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3);user-select:text;-webkit-user-select:text;font-size:16px;line-height:1.45}
+#pHead{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+#pHead h2{margin:0;font-size:22px;flex:1}
+#pTabs{display:flex;gap:6px;padding:0 12px 8px;overflow-x:auto;flex:none}
+#pTabs button{padding:8px 14px;border-radius:999px;background:#eef3f8;font-weight:700;white-space:nowrap;min-height:44px}
+#pTabs button.on{background:var(--ink);color:#fff}
+#pBody{overflow-y:auto;padding:4px 16px 18px}
+.pb{display:none}.pb.on{display:block}
+.pb h3{margin:14px 0 6px;font-size:18px}
+.pb p{margin:6px 0;color:var(--muted)}
+.btn{min-height:44px;padding:8px 16px;border-radius:14px;background:#eef3f8;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.btn.pri{background:var(--green);color:#fff}
+.btn.red{background:#fde4e1;color:#b23a2f}
+.btn.sm{min-height:40px;padding:6px 12px}
+.btn svg{width:20px;height:20px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #edf1f5}
+.row .grow{flex:1;min-width:140px}
+.row input[type=text]{font:inherit;font-size:16px;padding:8px 10px;border:2px solid #dbe3ec;border-radius:10px;width:100%}
+.row label{display:flex;gap:8px;align-items:center;min-height:44px}
+.row input[type=checkbox],.row input[type=radio]{width:22px;height:22px;accent-color:var(--green)}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;background-size:cover;background-position:center}
+.tagOn{font-size:13px;background:#e3f6ec;color:#1d7a4b;border-radius:999px;padding:2px 10px;font-weight:700}
+.vrow{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #edf1f5}
+.vrow .t{flex:1;font-size:15px}
+.vrow .t small{display:block;color:var(--muted);font-size:12px}
+.vrow .st{width:12px;height:12px;border-radius:50%;background:#dbe3ec;flex:none}
+.vrow .st.ok{background:var(--green)}
+.vrow .st.bundle{background:#4c8dff}
+.vrow .btn{min-height:42px;min-width:44px;justify-content:center;padding:6px 10px}
+.vrow .btn.rec{background:#fde4e1;color:#b23a2f}
+.vrow .btn.recing{background:var(--red);color:#fff}
+label.sl{display:flex;align-items:center;gap:10px;padding:8px 0}
+label.sl span{width:120px}
+label.sl input{flex:1;accent-color:var(--green);height:32px}
+select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2px solid #dbe3ec;background:#fff;min-height:44px}
+.info{background:#f3f7fb;border-radius:12px;padding:8px 12px;margin:8px 0;font-size:15px}
+#faceCv{width:min(280px,80vw);height:min(280px,80vw);border-radius:16px;background:#e9eef3;touch-action:none;display:block;margin:8px 0}
+.ask{background:#fff7e0;border-radius:12px;padding:8px 12px;margin:6px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.guide{background:#fff7e0;border-radius:16px;padding:12px 14px;margin:8px 0}
+.guide .gtext{font-size:24px;font-weight:800;line-height:1.2;color:var(--ink)}
+.guide small{display:block;color:var(--muted);font-size:13px;min-height:1em}
+.guide .gbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.guide .btn.big{min-height:56px;padding:8px 22px;font-size:18px}
+.guide .btn.rec{background:var(--red);color:#fff}
+.guide .btn.recing{background:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){
+  .cloud,#next.pulse{animation:none!important}
+  *{animation-iteration-count:1!important;animation-duration:.01s!important;transition-duration:.01s!important}
+  .bal{animation:rise var(--d) linear forwards!important;animation-duration:var(--d)!important}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="cloud" style="--y:6%;--w:180px;--d:90s;--dl:-20s"></div>
+<div class="cloud" style="--y:16%;--w:120px;--d:120s;--dl:-70s"></div>
+<div id="app">
+  <section id="scrHome" class="screen on">
+    <div id="homeTop">
+      <div id="kids"></div>
+      <div class="hold" id="gearWrap"><div class="ring"></div><button id="gear" class="rbtn" aria-label="Góc phụ huynh (giữ 2 giây để mở)"></button><div class="hint" id="gearHint">Giữ 2 giây để mở góc phụ huynh</div></div>
+    </div>
+    <canvas id="homeHero" aria-label="Sóc Con"></canvas>
+    <h1 id="homeTitle">Sóc Con Bé Tí</h1>
+    <div id="topics">
+      <button class="topic" data-topic="colors" aria-label="Màu sắc"></button>
+      <button class="topic" data-topic="animals" aria-label="Con vật"></button>
+      <button class="topic" data-topic="shapes" aria-label="Các hình"></button>
+      <button class="topic" data-topic="count" aria-label="Đếm số"></button>
+    </div>
+  </section>
+
+  <section id="scrGame" class="screen">
+    <div class="bar">
+      <div class="hold" id="homeWrap"><div class="ring"></div><button id="gHome" class="rbtn" aria-label="Về trang đầu (giữ 1 giây)"></button><div class="hint" id="homeHint">Giữ 1 giây để về</div></div>
+      <div class="mid" id="gDots"></div>
+      <button id="gSay" class="rbtn orange" aria-label="Nghe lại"></button>
+    </div>
+    <div id="play"></div>
+    <div id="label"></div>
+    <button id="next" class="rbtn go" aria-label="Tiếp"></button>
+    <canvas id="gameHero"></canvas>
+    <div id="friend"></div>
+  </section>
+
+  <section id="scrReward" class="screen">
+    <canvas id="rewHero"></canvas>
+    <div id="rewBtns"><button id="rewHome" class="rbtn" aria-label="Về trang đầu"></button><button id="rewAgain" class="rbtn go" aria-label="Chơi tiếp"></button></div>
+  </section>
+</div>
+<canvas id="fx"></canvas>
+
+<div id="parent" hidden>
+  <div id="pBox" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div id="pHead"><h2 id="pTitle">Góc phụ huynh</h2><button id="pClose" class="btn">Đóng</button></div>
+    <div id="pTabs">
+      <button data-t="game" class="on">Trò chơi</button>
+      <button data-t="voice">Giọng nói</button>
+      <button data-t="kids">Các bé</button>
+      <button data-t="face">Ảnh của bé</button>
+      <button data-t="sound">Âm thanh</button>
+    </div>
+    <div id="pBody">
+      <div class="pb on" id="pb-game">
+        <h3>Ngôn ngữ</h3>
+        <div class="row"><select id="selLang"><option value="vi">Tiếng Việt</option><option value="en">English</option><option value="both">Song ngữ: tiếng Việt rồi tiếng Anh</option></select></div>
+        <h3>Cách chơi</h3>
+        <div class="row"><label><input type="radio" name="mode" value="look"> Chỉ xem và nghe (bé mới 2 tuổi): mỗi màn một hình, chạm để nghe lại</label></div>
+        <div class="row"><label><input type="radio" name="mode" value="find"> Xem, nghe rồi tìm: thêm câu hỏi chọn 1 trong 2 hình</label></div>
+        <h3>Số màn mỗi lượt</h3>
+        <div class="row"><select id="selRounds"><option value="4">4 màn (khoảng 1 phút)</option><option value="6">6 màn</option><option value="8">8 màn</option><option value="12">12 màn</option></select></div>
+        <h3>Chủ đề bật</h3>
+        <div class="row" id="topicChecks"></div>
+        <h3>Về trò chơi</h3>
+        <p>Dành cho bé 2 đến 3 tuổi. Mỗi màn một hình thật to; tên màu, con vật, hình hay số được đọc to và rõ (ví dụ "Màu vàng!"). Chạm vào hình là được nghe lại. Ở câu hỏi, chạm nhầm thì hình đó tự đọc tên mình và Sóc Con chỉ hình đúng, không có âm báo sai, không điểm, không đếm giờ. Hết lượt, bé chạm bóng bay và nghe tên màu.</p>
+        <p>Nút về trang đầu phải giữ 1 giây để bé khỏi bấm nhầm. Góc phụ huynh giữ 2 giây.</p>
+        <p>Mọi dữ liệu (ảnh, giọng thu, cài đặt) chỉ nằm trong trình duyệt này, không gửi đi đâu.</p>
+      </div>
+      <div class="pb" id="pb-voice">
+        <div class="info" id="voiceInfo"></div>
+        <h3>Thu giọng của bạn (không bắt buộc)</h3>
+        <p>Bé thích nghe giọng bố mẹ nhất. Chạm nút đỏ, đọc câu thật to và chậm, chạm lại để dừng (tự dừng sau 5 giây); game chuyển sang câu tiếp. Giọng thu được ưu tiên dùng trước, chỉ lưu trên trình duyệt này và dùng chung cho mọi bé. Thu tên màu, con vật, hình, số là quan trọng nhất.</p>
+        <div class="info" id="micInfo" hidden></div>
+        <div class="guide" id="guide">
+          <small id="gPos"></small>
+          <div class="gtext" id="gText"></div>
+          <small id="gNote"></small>
+          <div class="gbtns"><button id="gRec" class="btn big rec"></button><button id="gPlay" class="btn">Nghe lại</button><button id="gPrev" class="btn">Câu trước</button><button id="gNext" class="btn">Câu sau</button></div>
+        </div>
+        <h3>Câu chưa có giọng thì dùng</h3>
+        <div class="row"><select id="selVoice"><option value="auto">Giọng đọc có sẵn của máy</option><option value="off">Không đọc, chỉ hiện chữ</option></select><select id="selDevVoice" aria-label="Chọn giọng của máy"></select></div>
+        <h3>Tất cả các câu</h3>
+        <p>Chấm xanh lá: giọng bạn thu. Chấm xanh dương: giọng có sẵn trong game.</p>
+        <div class="row"><select id="selRecLang"><option value="vi">Câu tiếng Việt</option><option value="en">Câu tiếng Anh</option></select></div>
+        <div id="voiceList"></div>
+        <div style="margin-top:10px"><button id="voiceClear" class="btn red">Xoá hết giọng đã thu (ngôn ngữ này)</button></div>
+        <div id="voiceAsk"></div>
+      </div>
+      <div class="pb" id="pb-kids">
+        <p>Mỗi bé có ảnh và cài đặt riêng. Ngoài màn hình đầu, chạm vào hình tròn của bé để đổi.</p>
+        <div id="kidList"></div>
+        <div style="margin-top:10px"><button id="kidAdd" class="btn pri">+ Thêm bé</button></div>
+      </div>
+      <div class="pb" id="pb-face">
+        <p>Chọn một tấm ảnh rõ mặt của bé. Kéo ảnh để mặt bé nằm giữa vòng tròn, phóng to hoặc thu nhỏ cho vừa, rồi lưu. Sóc Con sẽ mang mặt của bé. Ảnh chỉ lưu trên trình duyệt này.</p>
+        <div class="row"><label class="btn pri" for="faceFile">Chọn ảnh</label><input id="faceFile" type="file" accept="image/*" hidden></div>
+        <canvas id="faceCv" width="560" height="560"></canvas>
+        <label class="sl"><span>Phóng to</span><input id="faceZoom" type="range" min="0.2" max="4" step="0.01" value="1"></label>
+        <div class="row"><button id="faceSave" class="btn pri" disabled>Lưu ảnh</button><button id="faceDel" class="btn red">Xoá ảnh</button><span id="faceMsg"></span></div>
+      </div>
+      <div class="pb" id="pb-sound">
+        <label class="sl"><span>Âm lượng chung</span><input type="range" min="0" max="1" step="0.05" data-a="master"></label>
+        <label class="sl"><span>Nhạc nền</span><input type="range" min="0" max="1" step="0.05" data-a="music"></label>
+        <label class="sl"><span>Hiệu ứng</span><input type="range" min="0" max="1" step="0.05" data-a="sfx"></label>
+        <label class="sl"><span>Giọng đọc</span><input type="range" min="0" max="1" step="0.05" data-a="voice"></label>
+        <p id="musicInfo">Nhạc nền nhỏ lại mỗi khi có giọng đọc. Cài đặt này lưu riêng cho từng bé.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="lines.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
