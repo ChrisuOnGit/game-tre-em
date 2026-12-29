@@ -109,6 +109,18 @@ svg{display:block}
 #chk{position:absolute;z-index:6}
 #chk svg{width:58%;height:58%}
 #chk.pulse{animation:pulse 1s ease-in-out 3}
+#cheer{position:absolute;right:10px;bottom:10px;z-index:9;display:flex;align-items:flex-end;gap:4px;pointer-events:none;opacity:0;transform:translateY(50px) scale(.5);transform-origin:bottom right;transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+#cheer.on{opacity:1;transform:none}
+#cheer .ani{font-size:clamp(56px,15vmin,112px);line-height:1;filter:drop-shadow(0 6px 4px rgba(0,0,0,.2))}
+#cheer.on .ani{animation:hop .5s ease-out 2}
+#cheer .txt{background:#fff;border-radius:18px 18px 4px 18px;padding:8px 14px;font-size:clamp(18px,3.6vmin,26px);font-weight:800;color:var(--green);box-shadow:var(--shadow);margin-bottom:58%;white-space:nowrap}
+@keyframes hop{40%{transform:translateY(-28%) rotate(-8deg)}70%{transform:translateY(0) rotate(6deg)}}
+.num.sel{outline:5px solid #4c8dff;transform:scale(1.08)}
+.num.done{background:var(--green);pointer-events:none}
+.num.done span{color:#fff}
+.panel.sel{box-shadow:inset 0 0 0 10px #f1f5f9,0 0 0 6px #4c8dff,0 8px 0 rgba(43,58,85,.14)}
+.panel.done{box-shadow:inset 0 0 0 10px #e3f6ec,0 0 0 6px var(--green),0 8px 0 rgba(43,58,85,.14);pointer-events:none}
+.panel .tag{position:absolute;right:8px;top:6px;min-width:44px;height:44px;border-radius:22px;background:var(--green);color:#fff;font-weight:800;font-size:28px;display:grid;place-items:center;z-index:5}
 #gameHero,#rewHero{position:absolute;z-index:5;pointer-events:none}
 .cap{position:absolute;z-index:7;background:#fff;border-radius:18px;padding:6px 12px;font-size:14px;color:var(--muted);box-shadow:var(--shadow);max-width:min(70vw,340px);pointer-events:none;opacity:0;transition:opacity .2s}
 .cap.on{opacity:.95}
@@ -227,6 +239,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
   <section id="scrGame" class="screen">
     <div class="bar"><button id="gHome" class="rbtn" aria-label="Về bản đồ"></button><div class="mid" id="gDots"></div><button id="gSay" class="rbtn orange" aria-label="Nghe lại"></button></div>
     <div id="play"></div>
+    <div id="cheer" aria-hidden="true"><b class="txt"></b><span class="ani"></span></div>
   </section>
 
   <section id="scrReward" class="screen">
@@ -297,11 +310,11 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
         <p>Nhạc nền tự nhỏ lại mỗi khi có giọng đọc. Cài đặt này lưu riêng cho từng bé.</p>
       </div>
       <div class="pb" id="pb-more">
-        <div class="row"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="chkUnlock" type="checkbox" style="width:24px;height:24px"> Mở sẵn tất cả 20 chặng cho bé này</label></div>
+        <div class="row"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input id="chkUnlock" type="checkbox" style="width:24px;height:24px"> Mở sẵn tất cả các chặng cho bé này</label></div>
         <div class="row"><span class="grow" id="progText"></span><button id="resetProg" class="btn red">Chơi lại từ đầu</button></div>
         <div id="resetAsk"></div>
         <h3>Về trò chơi</h3>
-        <p>20 chặng, mỗi chặng 4 lượt ngắn: đếm 1 đến 10, chọn số đúng, hái đủ quả, so nhiều hơn và ít hơn, tìm đĩa đúng số, thêm một và bớt một. Không có đồng hồ đếm giờ, không bị thua; sai thì Sóc đếm cùng bé rồi cho thử lại. Hết mỗi chặng bé được một hình dán.</p>
+        <p>24 chặng, mỗi chặng 4 lượt ngắn: đếm 1 đến 10, chọn số đúng, hái đủ quả, so nhiều hơn và ít hơn, tìm đĩa đúng số, thêm một và bớt một, nối số với đĩa quả. Không có đồng hồ đếm giờ, không bị thua; sai thì Sóc đếm cùng bé rồi cho thử lại. Hết mỗi chặng bé được một hình dán.</p>
         <p>Mọi dữ liệu (tiến độ, ảnh, giọng thu) chỉ nằm trong trình duyệt này, không gửi đi đâu. Xoá dữ liệu trang web của trình duyệt sẽ xoá hết.</p>
       </div>
     </div>
@@ -370,7 +383,11 @@ const STAGES = [
   { m: 'find', min: 3, max: 10, diff: 2 },
   { m: 'compare', min: 2, max: 10, diff: 1, ask: 'both' },
   { m: 'give', min: 5, max: 10 },
-  { m: 'pm', min: 2, max: 9, op: '±' }
+  { m: 'pm', min: 2, max: 9, op: '±' },
+  { m: 'match', min: 1, max: 4, diff: 1 },
+  { m: 'match', min: 1, max: 6, diff: 2 },
+  { m: 'match', min: 2, max: 8, diff: 2 },
+  { m: 'match', min: 3, max: 10, diff: 2 }
 ];
 const ROUNDS = 4;
 const FRUITS = ['nut', 'apple', 'orange', 'straw', 'pear', 'peach'];
@@ -395,6 +412,7 @@ const PH = {
     thereA: 'Có', thereB: 'quả.',
     good1: 'Giỏi quá!', good2: 'Đúng rồi!', good3: 'Hoan hô!',
     try: 'Thử lại nhé!', letcount: 'Mình cùng đếm nhé.',
+    match: 'Chạm vào một số, rồi chạm vào đĩa có chừng ấy quả nhé!',
     sticker: 'Bé được một hình dán mới!',
     albumFull: 'Bé đã dán đủ cả bộ rồi! Đổi lấy phiếu bé ngoan nhé!',
     ticket: 'Hoan hô! Bé có thêm một phiếu bé ngoan!'
@@ -412,6 +430,7 @@ const PH = {
     thereA: "That's", thereB: '',
     good1: 'Great job!', good2: "That's right!", good3: 'Hooray!',
     try: "Let's try again!", letcount: "Let's count together.",
+    match: 'Tap a number, then tap the plate with that many!',
     sticker: 'You got a new sticker!',
     albumFull: 'The album is full! Swap it for a good kid ticket!',
     ticket: 'Hooray! You got a good kid ticket!'
@@ -1041,7 +1060,7 @@ $('tkUse').onclick = () => {
 
 /* ================= game ================= */
 const G = { tok: 0, stage: 0, round: 0, cfg: null, play: $('play'), heroCv: null, prompt: [], idle: null, busy: false, lastN: 0 };
-function endGame() { G.tok++; clearTimeout(G.idle); hush(); sayTok++; hero.talk = false; G.heroCv = null; }
+function endGame() { const ch = $('cheer'); if (ch) ch.classList.remove('on'); G.tok++; clearTimeout(G.idle); hush(); sayTok++; hero.talk = false; G.heroCv = null; }
 function layout() {
   const r = G.play.getBoundingClientRect();
   const W = r.width || window.innerWidth, H = r.height || Math.max(300, window.innerHeight - 90);
@@ -1108,7 +1127,26 @@ async function startRound() {
   else if (m === 'give') roundGive(L, cfg, kind, tok);
   else if (m === 'compare') roundCompare(L, cfg, kind, tok);
   else if (m === 'find') roundFind(L, cfg, kind, tok);
+  else if (m === 'match') roundMatch(L, cfg, kind, tok);
   else roundPM(L, cfg, kind, tok);
+}
+/* a friendly animal pops up to cheer after each right answer (picture + words; a spoken line can be attached by key) */
+const CHEER_ANIMALS = [
+  { k: 'rabbit', e: '🐰' }, { k: 'frog', e: '🐸' }, { k: 'bear', e: '🐻' }, { k: 'panda', e: '🐼' }, { k: 'fox', e: '🦊' },
+  { k: 'penguin', e: '🐧' }, { k: 'chick', e: '🐥' }, { k: 'turtle', e: '🐢' }, { k: 'lion', e: '🦁' }, { k: 'owl', e: '🦉' },
+  { k: 'cat', e: '🐱' }, { k: 'dog', e: '🐶' }
+];
+let lastCheer = -1, cheerT = 0;
+function showCheer(praiseId) {
+  let i; do { i = randi(0, CHEER_ANIMALS.length - 1); } while (i === lastCheer && CHEER_ANIMALS.length > 1);
+  lastCheer = i;
+  const a = CHEER_ANIMALS[i], box = $('cheer');
+  box.querySelector('.ani').textContent = a.e;
+  box.querySelector('.txt').textContent = phr(praiseId);
+  box.dataset.animal = a.k; box.dataset.praise = praiseId;
+  box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
+  clearTimeout(cheerT); cheerT = setTimeout(() => box.classList.remove('on'), 2200 * SPEED);
+  return a.k;
 }
 async function roundDone(tok, extra) {
   if (tok !== G.tok) return;
@@ -1116,7 +1154,8 @@ async function roundDone(tok, extra) {
   hero.happyUntil = performance.now() + 1600;
   sfx.good();
   G.play.querySelectorAll('.it').forEach((e, i) => setTimeout(() => { e.classList.remove('jump'); void e.offsetWidth; e.classList.add('jump'); }, i * 50 * SPEED));
-  await say(extra ? extra.concat([praise()]) : [praise()]);
+  const pr = praise(); showCheer(pr);
+  await say(extra ? extra.concat([pr]) : [pr]);
   await sleep(400);
   if (tok !== G.tok) return;
   G.round++;
@@ -1379,6 +1418,55 @@ async function roundPM(L, cfg, kind, tok) {
   const cc = countable(items, tok, () => { G.busy = false; });
   const ch = numChoices(L, ans, 1, 10, false, () => roundDone(tok, ['thereA', 'n' + ans, 'thereB']), tok);
   ch.onTwice(async () => { cc.reset(); await countAloud(items, tok); if (tok === G.tok) { G.busy = false; say(G.prompt); } });
+  say(G.prompt).then(() => { if (tok === G.tok) poke(); });
+}
+
+/* --- mode: match each number to the plate with that many --- */
+function roundMatch(L, cfg, kind, tok) {
+  const counts = distinctCounts(cfg, 3);
+  const pls = plates(L, 3, L.ch + 20);
+  pls.forEach((pl, i) => fillPlate(pl, kind, counts[i]));
+  const row = el('div', 'choices', G.play);
+  const left = L.hs * 0.8;
+  row.style.left = left + 'px'; row.style.right = '8px'; row.style.bottom = '8px';
+  const bw = clamp(Math.min((L.W - left - 8 - 24) / 3, L.ch), 64, 132);
+  let selN = null, selP = null, left3 = 3;
+  const wrongs = {};
+  const nums = shuffle(counts).map(n => {
+    const b = el('button', 'num', row);
+    b.style.width = b.style.height = bw + 'px';
+    b.innerHTML = `<span style="font-size:${bw * 0.62}px">${n}</span>`;
+    b.setAttribute('aria-label', String(n)); b.dataset.n = n;
+    b.onclick = () => { if (tok !== G.tok || G.busy) return; sfx.tap(); selN = selN === b ? null : b; mark(); say(['n' + n]); check(); };
+    return b;
+  });
+  pls.forEach(pl => pl.el.addEventListener('click', () => {
+    if (tok !== G.tok || G.busy) return;
+    sfx.tap(); selP = selP === pl ? null : pl; mark(); check();
+  }));
+  function mark() { nums.forEach(b => b.classList.toggle('sel', b === selN)); pls.forEach(p => p.el.classList.toggle('sel', p === selP)); }
+  async function check() {
+    if (!selN || !selP) return;
+    const b = selN, pl = selP, n = +b.dataset.n; selN = selP = null; mark();
+    if (pl.n === n) {
+      b.classList.add('done'); pl.el.classList.add('done');
+      const tg = el('b', 'tag', pl.el); tg.textContent = n;
+      pl.items.forEach(it => { it.classList.remove('jump'); void it.offsetWidth; it.classList.add('jump'); });
+      sfx.count(n); burstAt(pl.el, 16);
+      if (--left3 === 0) return roundDone(tok);
+      say(['thereA', 'n' + n, 'thereB']);
+      return;
+    }
+    pl.el.classList.remove('no'); void pl.el.offsetWidth; pl.el.classList.add('no'); sfx.soft();
+    wrongs[n] = (wrongs[n] || 0) + 1;
+    if (wrongs[n] < 2) { await say(['try']); return; }
+    G.busy = true;
+    pl.el.classList.add('hl'); await countAloud(pl.items, tok); if (tok !== G.tok) return;
+    await say(['thereA', 'n' + pl.n, 'thereB', 'try']); pl.el.classList.remove('hl');
+    pl.items.forEach(it => { it.classList.remove('counted'); const x = it.querySelector('.badge'); if (x) x.remove(); });
+    G.busy = false;
+  }
+  G.prompt = ['match'];
   say(G.prompt).then(() => { if (tok === G.tok) poke(); });
 }
 
