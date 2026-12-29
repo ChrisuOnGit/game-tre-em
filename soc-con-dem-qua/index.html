@@ -123,10 +123,35 @@ svg{display:block}
 #rewBtns{display:flex;gap:18px}
 #rewBtns .rbtn{width:92px;height:92px}
 #rewBtns .rbtn svg{width:46px;height:46px}
-#bookGrid{flex:1;overflow-y:auto;padding:8px 14px 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px;align-content:start;max-width:860px;width:100%;margin:0 auto}
-.slot{aspect-ratio:1;border-radius:22px;background:rgba(255,255,255,.85);box-shadow:var(--shadow);display:grid;place-items:center;font-size:46px;position:relative}
-.slot.empty{background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
-.slot b{position:absolute;right:6px;bottom:2px;font-size:15px;color:var(--muted)}
+#bookGrid{flex:1;overflow-y:auto;padding:8px 14px 24px;max-width:860px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+#tkCard{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#tkCard .tkimg{width:96px;flex:none}
+#tkCard .tkt{flex:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:150px}
+#tkCard .tkt span{font-weight:800;font-size:20px}
+#tkCard .tkt b{font-size:40px;line-height:1;color:var(--accent)}
+#tkCard #tkAsk{width:100%}
+#tkCard.pop{animation:pulse .5s 2}
+.btn:disabled{opacity:.45;cursor:default}
+.album{background:rgba(255,255,255,.88);border-radius:22px;box-shadow:var(--shadow);padding:12px 14px}
+.album.full{outline:5px solid var(--yellow)}
+.ahead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:20px}
+.acount{font-weight:800;color:var(--accent)}
+.abar{height:12px;border-radius:6px;background:#e6edf3;overflow:hidden;margin:6px 0 10px}
+.abar i{display:block;height:100%;background:var(--green);border-radius:6px;transition:width .5s}
+.swap{display:flex;align-items:center;gap:12px;width:100%;background:var(--accent);color:#fff;border-radius:18px;padding:10px 14px;font-weight:800;font-size:18px;margin-bottom:10px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.swap svg{width:64px;flex:none}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.slot{aspect-ratio:1;border-radius:16px;background:#fff;box-shadow:0 3px 0 rgba(43,58,85,.12);display:grid;place-items:center;font-size:clamp(26px,6vw,36px);position:relative}
+#rewProg{display:flex;align-items:center;gap:10px;width:min(320px,80vw);background:rgba(255,255,255,.85);border-radius:999px;padding:6px 14px;box-shadow:var(--shadow)}
+#rewProg .abar{flex:1;margin:0}
+#rewProg b{font-size:20px;color:var(--accent)}
+#rewFull{background:#fff;border-radius:16px;padding:8px 16px;font-weight:700;box-shadow:var(--shadow);text-align:center;max-width:90vw}
+#rewFull[hidden],#rewBook[hidden]{display:none}
+#homeStk .tk{display:inline-flex;align-items:center;gap:4px;font-style:normal;margin-left:6px}
+#homeStk .tk svg{width:44px}
+#homeStk .tk b{margin:0;font-size:18px;color:var(--accent)}
+#bookCount.full{background:var(--green)}
+.slot.empty{background:#f1f5f9;box-shadow:inset 0 0 0 2px #e2e8f0}
 .slot:active{transform:scale(1.15)}
 /* parent area */
 #parent{position:fixed;inset:0;z-index:60;background:rgba(30,40,60,.45);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
@@ -206,12 +231,17 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
 
   <section id="scrReward" class="screen">
     <div id="stickerBig"></div>
-    <div id="rewBtns"><button id="rewMap" class="rbtn" aria-label="Bản đồ"></button><button id="rewNext" class="rbtn go" aria-label="Chặng tiếp"></button></div>
+    <div id="rewProg"><div class="abar"><i id="rewBar"></i></div><b id="rewCount"></b></div>
+    <div id="rewFull" hidden>Đủ bộ 30 hình rồi! Vào sổ hình dán để đổi phiếu bé ngoan.</div>
+    <div id="rewBtns"><button id="rewMap" class="rbtn" aria-label="Bản đồ"></button><button id="rewBook" class="rbtn orange" aria-label="Sổ hình dán" hidden></button><button id="rewNext" class="rbtn go" aria-label="Chặng tiếp"></button></div>
   </section>
 
   <section id="scrBook" class="screen">
     <div class="bar"><button id="bookBack" class="rbtn" aria-label="Quay lại"></button><div class="mid"></div></div>
-    <div id="bookGrid"></div>
+    <div id="bookGrid">
+      <div id="tkCard"><div class="tkimg"></div><div class="tkt"><span>Phiếu bé ngoan</span><b id="tkNum">×0</b></div><button id="tkUse" class="btn pri">Dùng 1 phiếu</button><div id="tkAsk"></div></div>
+      <div id="albums"></div>
+    </div>
   </section>
 </div>
 <canvas id="fx"></canvas>
@@ -317,7 +347,7 @@ const ICON = {
 };
 const setIcon = (id, ic) => { $(id).innerHTML = ICON[ic]; };
 $('btnBook').innerHTML = ICON.book + '<span id="bookCount" hidden></span>';
-[['btnPlay', 'play'], ['gear', 'gear'], ['mapHome', 'home'], ['mapBook', 'book'], ['gHome', 'map'], ['gSay', 'speak'], ['rewMap', 'map'], ['rewNext', 'play'], ['bookBack', 'back']].forEach(([a, b]) => setIcon(a, b));
+[['btnPlay', 'play'], ['rewBook', 'book'], ['gear', 'gear'], ['mapHome', 'home'], ['mapBook', 'book'], ['gHome', 'map'], ['gSay', 'speak'], ['rewMap', 'map'], ['rewNext', 'play'], ['bookBack', 'back']].forEach(([a, b]) => setIcon(a, b));
 
 /* ================= content ================= */
 const STAGES = [
@@ -344,7 +374,13 @@ const STAGES = [
 ];
 const ROUNDS = 4;
 const FRUITS = ['nut', 'apple', 'orange', 'straw', 'pear', 'peach'];
-const STICKERS = ['🐻', '🐼', '🐨', '🦊', '🐰', '🐸', '🐵', '🦁', '🐯', '🐮', '🐷', '🐔', '🐧', '🐢', '🐙', '🦋', '🐝', '🐞', '🦄', '🐬', '🐳', '🦒', '🐘', '🦓', '🦔', '🐳', '🌈', '⭐', '🌻', '🍉', '🚂', '🎈'].filter((v, i, a) => a.indexOf(v) === i);
+const THEMES = [
+  { name: 'Bạn thú', list: ['🐻', '🐼', '🐨', '🦊', '🐰', '🐸', '🐵', '🦁', '🐯', '🐮', '🐷', '🐔', '🐧', '🐢', '🐙', '🦋', '🐝', '🐞', '🦄', '🐬', '🐳', '🦒', '🐘', '🦓', '🦔', '🐶', '🐱', '🐹', '🦉', '🐊'] },
+  { name: 'Vườn trái cây', list: ['🍎', '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🥑', '🍒', '🍑', '🥭', '🍍', '🥥', '🥝', '🍅', '🥕', '🌽', '🥦', '🍄', '🌻', '🌷', '🌹', '🌸', '🌼', '🌺', '🍀', '🌵', '🌳', '🌈'] },
+  { name: 'Xe và bầu trời', list: ['🚗', '🚕', '🚙', '🚌', '🚎', '🚓', '🚑', '🚒', '🚐', '🚚', '🚜', '🛵', '🚲', '🚂', '🚆', '🚇', '🚁', '🚀', '🛸', '⛵', '🚤', '⚓', '🎈', '🌙', '⭐', '🌟', '🪐', '🌍', '☔', '⛄'] }
+];
+const ALBUM = 30; // stickers per collection
+const STICKERS = [...new Set(THEMES.flatMap(t => t.list))];
 const PH = {
   vi: {
     n1: 'một', n2: 'hai', n3: 'ba', n4: 'bốn', n5: 'năm', n6: 'sáu', n7: 'bảy', n8: 'tám', n9: 'chín', n10: 'mười',
@@ -359,7 +395,9 @@ const PH = {
     thereA: 'Có', thereB: 'quả.',
     good1: 'Giỏi quá!', good2: 'Đúng rồi!', good3: 'Hoan hô!',
     try: 'Thử lại nhé!', letcount: 'Mình cùng đếm nhé.',
-    sticker: 'Bé được một hình dán mới!'
+    sticker: 'Bé được một hình dán mới!',
+    albumFull: 'Bé đã dán đủ cả bộ rồi! Đổi lấy phiếu bé ngoan nhé!',
+    ticket: 'Hoan hô! Bé có thêm một phiếu bé ngoan!'
   },
   en: {
     n1: 'one', n2: 'two', n3: 'three', n4: 'four', n5: 'five', n6: 'six', n7: 'seven', n8: 'eight', n9: 'nine', n10: 'ten',
@@ -374,7 +412,9 @@ const PH = {
     thereA: "That's", thereB: '',
     good1: 'Great job!', good2: "That's right!", good3: 'Hooray!',
     try: "Let's try again!", letcount: "Let's count together.",
-    sticker: 'You got a new sticker!'
+    sticker: 'You got a new sticker!',
+    albumFull: 'The album is full! Swap it for a good kid ticket!',
+    ticket: 'Hooray! You got a good kid ticket!'
   }
 };
 const CLIP_IDS = Object.keys(PH.vi);
@@ -402,13 +442,25 @@ const persistProfiles = () => store.set(PKEY, JSON.stringify(profiles));
 const curKid = () => profiles.list.find(p => p.id === profiles.active);
 const saveKey = id => 'socdem-save-' + (id || profiles.active);
 const faceKey = id => 'socdem-face-' + (id || profiles.active);
-function defaultSave() { return { done: {}, stickers: {}, order: [], lang: 'vi', voice: 'auto', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
+function defaultSave() { return { done: {}, albums: [], tickets: 0, redeemed: 0, order: [], lang: 'vi', voice: 'auto', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
 function cleanSave(s) {
   const d = defaultSave();
   if (!s || typeof s !== 'object') return d;
   if (s.done && typeof s.done === 'object') for (const k of Object.keys(s.done)) if (/^\d{1,2}$/.test(k) && +k < STAGES.length) { const v = Math.round(+s.done[k]); if (v > 0 && v < 1e5) d.done[k] = v; }
-  if (s.stickers && typeof s.stickers === 'object') for (const k of Object.keys(s.stickers)) if (STICKERS.includes(k)) { const v = Math.round(+s.stickers[k]); if (v > 0 && v < 1e5) d.stickers[k] = v; }
-  if (Array.isArray(s.order)) d.order = s.order.filter((k, i, a) => STICKERS.includes(k) && d.stickers[k] && a.lastIndexOf(k) === i).slice(-60);
+  if (Array.isArray(s.albums)) {
+    d.albums = s.albums.slice(0, 50).filter(a => a && typeof a === 'object').map(a => {
+      const t = Math.abs(a.t | 0) % THEMES.length, ok = THEMES[t].list;
+      const st = Array.isArray(a.s) ? a.s.filter((k, i, arr) => ok.includes(k) && arr.indexOf(k) === i).slice(0, ALBUM) : [];
+      return { t, s: st };
+    });
+  } else if (s.stickers && typeof s.stickers === 'object') { // saves from before collections existed
+    const st = Object.keys(s.stickers).filter(k => THEMES[0].list.includes(k) && +s.stickers[k] > 0).slice(0, ALBUM);
+    if (st.length) d.albums = [{ t: 0, s: st }];
+  }
+  d.tickets = clamp(Math.floor(+s.tickets) || 0, 0, 9999);
+  d.redeemed = clamp(Math.floor(+s.redeemed) || 0, 0, 99999);
+  const have = new Set(d.albums.flatMap(a => a.s));
+  if (Array.isArray(s.order)) d.order = s.order.filter((k, i, a) => have.has(k) && a.lastIndexOf(k) === i).slice(-60);
   d.lang = s.lang === 'en' ? 'en' : 'vi';
   d.voice = s.voice === 'off' ? 'off' : 'auto';
   d.voiceName = typeof s.voiceName === 'string' ? s.voiceName.slice(0, 120) : '';
@@ -880,13 +932,40 @@ function renderHomeNote() {
     ? 'Dành cho phụ huynh: game đang dùng giọng đọc của máy, có thể đọc chưa chuẩn. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn.'
     : 'Dành cho phụ huynh: máy này chưa có giọng đọc phù hợp. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn cho bé nghe.';
 }
+/* sticker collections: 30 per album; a full album can be swapped for one good-kid ticket */
+const nextTheme = () => (save.redeemed + save.albums.length) % THEMES.length;
+function awardSticker() {
+  let a = save.albums.find(x => x.s.length < ALBUM);
+  if (!a) { a = { t: nextTheme(), s: [] }; save.albums.push(a); }
+  const st = pick(THEMES[a.t].list.filter(k => !a.s.includes(k)));
+  a.s.push(st);
+  save.order = (save.order || []).filter(k => k !== st).concat(st).slice(-60);
+  return { st, album: a, full: a.s.length >= ALBUM };
+}
+function redeemAlbum(idx) {
+  const a = save.albums[idx];
+  if (!a || a.s.length < ALBUM) return false;
+  save.albums.splice(idx, 1);
+  save.tickets = clamp(save.tickets + 1, 0, 9999); save.redeemed++;
+  const have = new Set(save.albums.flatMap(x => x.s));
+  save.order = save.order.filter(k => have.has(k));
+  persist(); return true;
+}
+function useTicket() {
+  if (!(save.tickets > 0)) { save.tickets = 0; return false; }
+  save.tickets = Math.max(0, save.tickets - 1); persist(); return true;
+}
+const TICKET_SVG = '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 2h52a4 4 0 014 4v8a6 6 0 000 12v8a4 4 0 01-4 4H6a4 4 0 01-4-4v-8a6 6 0 000-12V6a4 4 0 014-4z" fill="#ff8a3d"/><path d="M44 4v32" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><path d="M23 10l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="#fff"/><circle cx="53" cy="20" r="4" fill="#ffd24a"/></svg>';
+document.querySelector('#tkCard .tkimg').innerHTML = TICKET_SVG;
 function renderHomeStickers() {
-  const box = $('homeStk'), keys = Object.keys(save.stickers).filter(k => save.stickers[k] > 0);
-  const total = keys.reduce((a, k) => a + save.stickers[k], 0);
-  box.hidden = !keys.length;
-  const recent = (Array.isArray(save.order) ? save.order.filter(k => save.stickers[k]) : keys).slice(-8).reverse();
-  box.innerHTML = recent.map((k, i) => `<span style="animation-delay:${i * 60}ms">${k}</span>`).join('') + (keys.length > recent.length ? `<b>+${keys.length - recent.length}</b>` : '');
-  const bc = $('bookCount'); bc.hidden = !total; bc.textContent = total;
+  const box = $('homeStk'), have = new Set(save.albums.flatMap(a => a.s));
+  const total = save.albums.reduce((n, a) => n + a.s.length, 0);
+  const recent = save.order.filter(k => have.has(k)).slice(-8).reverse();
+  box.hidden = !recent.length && !save.tickets;
+  box.innerHTML = recent.map((k, i) => `<span style="animation-delay:${i * 60}ms">${k}</span>`).join('') +
+    (save.tickets ? `<i class="tk">${TICKET_SVG}<b>×${save.tickets}</b></i>` : '');
+  const full = save.albums.some(a => a.s.length >= ALBUM);
+  const bc = $('bookCount'); bc.hidden = !total && !full; bc.textContent = full ? '!' : total; bc.classList.toggle('full', full);
 }
 function renderKids() {
   renderHomeNote(); renderHomeStickers();
@@ -922,13 +1001,43 @@ function renderMap() {
   const cur = g.querySelector('.next'); if (cur && cur.scrollIntoView) setTimeout(() => cur.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);
 }
 function renderBook() {
-  const g = $('bookGrid'); g.innerHTML = '';
-  STICKERS.forEach(s => {
-    const n = save.stickers[s] || 0;
-    const d = el('button', 'slot' + (n ? '' : ' empty'), g);
-    if (n) { d.textContent = s; if (n > 1) el('b', '', d).textContent = '×' + n; d.onclick = () => { sfx.count(randi(1, 8)); burstAt(d, 10); }; }
+  $('tkNum').textContent = '×' + save.tickets;
+  $('tkUse').disabled = !(save.tickets > 0);
+  $('tkAsk').innerHTML = '';
+  const box = $('albums'); box.innerHTML = '';
+  const list = save.albums.length ? save.albums.map((a, i) => ({ a, i })) : [{ a: { t: nextTheme(), s: [] }, i: -1 }];
+  list.sort((x, y) => (y.a.s.length >= ALBUM) - (x.a.s.length >= ALBUM));
+  list.forEach(({ a, i }) => {
+    const full = a.s.length >= ALBUM;
+    const sec = el('section', 'album' + (full ? ' full' : ''), box);
+    const h = el('div', 'ahead', sec);
+    el('b', '', h).textContent = THEMES[a.t].name;
+    el('span', 'acount', h).textContent = a.s.length + '/' + ALBUM;
+    const bar = el('div', 'abar', sec); el('i', '', bar).style.width = (a.s.length / ALBUM * 100) + '%';
+    if (full) {
+      const ex = el('button', 'swap', sec); ex.innerHTML = TICKET_SVG + '<span>Đổi bộ này lấy 1 phiếu bé ngoan</span>';
+      const ask = el('div', '', sec);
+      ex.onclick = () => askInline(ask, 'Đổi bộ hình dán này lấy 1 phiếu bé ngoan? Các hình trong bộ sẽ được cất đi để bé dán bộ mới.', 'Đổi', () => {
+        if (!redeemAlbum(i)) return;
+        sfx.star(); say(['ticket']); renderBook(); renderHomeStickers();
+        const c = $('tkCard'); burstAt(c, 50, true); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
+      });
+    }
+    const g = el('div', 'agrid', sec);
+    for (let k = 0; k < ALBUM; k++) {
+      const st = a.s[k];
+      const d = el('button', 'slot' + (st ? '' : ' empty'), g);
+      if (st) { d.textContent = st; d.onclick = () => { sfx.count(randi(1, 8)); burstAt(d, 10); }; }
+      else d.tabIndex = -1;
+    }
   });
 }
+$('tkUse').onclick = () => {
+  if (!(save.tickets > 0)) return;
+  askInline($('tkAsk'), `Dùng 1 phiếu bé ngoan? Sau khi dùng còn ${save.tickets - 1} phiếu.`, 'Dùng', () => {
+    if (useTicket()) { sfx.good(); renderBook(); renderHomeStickers(); }
+  });
+};
 
 /* ================= game ================= */
 const G = { tok: 0, stage: 0, round: 0, cfg: null, play: $('play'), heroCv: null, prompt: [], idle: null, busy: false, lastN: 0 };
@@ -1277,18 +1386,18 @@ async function roundPM(L, cfg, kind, tok) {
 async function stageDone() {
   const i = G.stage;
   save.done[i] = (save.done[i] || 0) + 1;
-  const missing = STICKERS.filter(s => !save.stickers[s]);
-  const st = pick(missing.length ? missing : STICKERS);
-  save.stickers[st] = (save.stickers[st] || 0) + 1;
-  save.order = (save.order || []).filter(k => k !== st).concat(st).slice(-60);
+  const aw = awardSticker(), st = aw.st;
   persist();
+  $('rewCount').textContent = aw.album.s.length + '/' + ALBUM;
+  $('rewBar').style.width = (aw.album.s.length / ALBUM * 100) + '%';
+  $('rewFull').hidden = !aw.full; $('rewBook').hidden = !aw.full;
   endGame();
   $('stickerBig').textContent = st;
   show('scrReward');
   const sb = $('stickerBig'); sb.style.animation = 'none'; void sb.offsetWidth; sb.style.animation = '';
   sfx.star();
   setTimeout(() => { burstAt(sb, 60, true); }, 200 * SPEED);
-  say(['sticker']);
+  say(aw.full ? ['sticker', 'albumFull'] : ['sticker']);
   $('rewNext').onclick = () => { sfx.tap(); startStage(i + 1 < STAGES.length ? i + 1 : 0); };
 }
 
@@ -1301,6 +1410,7 @@ $('mapBook').onclick = () => { sfx.tap(); show('scrBook'); };
 $('mapHome').onclick = () => { sfx.tap(); show('scrHome'); };
 $('gHome').onclick = () => { sfx.tap(); show('scrMap'); };
 $('rewMap').onclick = () => { sfx.tap(); show('scrMap'); };
+$('rewBook').onclick = () => { sfx.tap(); lastNonBook = 'scrMap'; show('scrBook'); };
 $('bookBack').onclick = () => { sfx.tap(); show(lastNonBook); };
 let lastNonBook = 'scrHome';
 ['btnBook', 'mapBook'].forEach(id => $(id).addEventListener('click', () => { lastNonBook = id === 'btnBook' ? 'scrHome' : 'scrMap'; }, true));
@@ -1347,8 +1457,8 @@ function renderParent() {
   renderProg(); faceEd.img = null; $('faceSave').disabled = true; $('faceMsg').textContent = ''; drawFaceEditor();
 }
 function renderProg() {
-  const n = Object.keys(save.done).length, s = Object.keys(save.stickers).length;
-  $('progText').textContent = `${curKid().name}: đã qua ${n}/${STAGES.length} chặng, có ${s}/${STICKERS.length} hình dán.`;
+  const n = Object.keys(save.done).length, cur = save.albums.find(a => a.s.length < ALBUM), full = save.albums.filter(a => a.s.length >= ALBUM).length;
+  $('progText').textContent = `${curKid().name}: đã qua ${n}/${STAGES.length} chặng; bộ hình dán đang dán ${cur ? cur.s.length : 0}/${ALBUM}` + (full ? `, ${full} bộ đầy chờ đổi` : '') + `; có ${save.tickets} phiếu bé ngoan.`;
   $('resetAsk').innerHTML = '';
 }
 function askInline(box, text, yesLabel, onYes) {
@@ -1396,7 +1506,7 @@ $('selDevVoice').onchange = e => { save.voiceName = String(e.target.value || '')
 document.querySelectorAll('#pb-sound input').forEach(i => i.oninput = () => { save.audio[i.dataset.a] = clamp(+i.value, 0, 1); applyVolumes(); persist(); });
 document.querySelectorAll('#pb-sound input').forEach(i => i.onchange = () => { audio(); if (i.dataset.a === 'voice') say(['good1']); else sfx.good(); });
 $('chkUnlock').onchange = e => { save.unlockAll = e.target.checked; persist(); };
-$('resetProg').onclick = () => askInline($('resetAsk'), `Xoá tiến độ và hình dán của ${curKid().name}? Ảnh và cài đặt vẫn giữ.`, 'Chơi lại', () => { save.done = {}; save.stickers = {}; save.order = []; persist(); renderProg(); });
+$('resetProg').onclick = () => askInline($('resetAsk'), `Xoá tiến độ và hình dán của ${curKid().name}? Phiếu bé ngoan, ảnh và cài đặt vẫn giữ.`, 'Chơi lại', () => { save.done = {}; save.albums = []; save.redeemed = 0; save.order = []; persist(); renderProg(); });
 
 function renderVoiceInfo() {
   const box = $('voiceInfo'); if (!box) return;
@@ -1600,7 +1710,7 @@ window.addEventListener('resize', () => {
 lastWH = [window.innerWidth, window.innerHeight];
 drawBG(); loadFace(); renderKids();
 requestAnimationFrame(frame);
-if (TEST) window.__soc = { G, STAGES, PH, profiles, get save() { return save; }, say, scatter, layout, startStage, show, switchKid, stageDone, recIndex, startRec, stopRec, openParent, closeParent, sfx, music, distinctCounts };
+if (TEST) window.__soc = { G, STAGES, useTicket, nextTheme, redeemAlbum, PH, profiles, get save() { return save; }, say, scatter, layout, startStage, show, switchKid, stageDone, recIndex, startRec, stopRec, openParent, closeParent, sfx, music, distinctCounts };
 }
 </script>
 </body>
