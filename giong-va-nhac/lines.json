@@ -1389,84 +1389,84 @@
 "game": "counting",
 "lang": "vi",
 "key": "p_rabbit",
-"text": "Thỏ con khen bé giỏi quá!",
+"text": "Hi hi! Bé giỏi quá đi thôi!",
 "out": "counting-game/assets/voice/vi/p_rabbit.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_frog",
-"text": "Ếch xanh vỗ tay: đúng rồi!",
+"text": "Ộp ộp! Đúng rồi, bé giỏi lắm!",
 "out": "counting-game/assets/voice/vi/p_frog.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_bear",
-"text": "Gấu con nói: bé giỏi lắm!",
+"text": "Gừ gừ! Bé làm giỏi lắm đó!",
 "out": "counting-game/assets/voice/vi/p_bear.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_panda",
-"text": "Gấu trúc khen: hoan hô bé!",
+"text": "Hoan hô! Bé đếm giỏi quá đi!",
 "out": "counting-game/assets/voice/vi/p_panda.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_fox",
-"text": "Cáo con nói: tuyệt vời!",
+"text": "Hí hí! Tuyệt vời quá bé ơi!",
 "out": "counting-game/assets/voice/vi/p_fox.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_penguin",
-"text": "Chim cánh cụt nói: giỏi quá đi!",
+"text": "Quác quác! Bé làm đúng rồi đó!",
 "out": "counting-game/assets/voice/vi/p_penguin.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_chick",
-"text": "Gà con khen: bé đếm đúng rồi!",
+"text": "Chíp chíp! Bé đếm đúng rồi đó!",
 "out": "counting-game/assets/voice/vi/p_chick.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_turtle",
-"text": "Rùa con nói: bé làm tốt lắm!",
+"text": "Chậm mà chắc! Bé làm tốt lắm!",
 "out": "counting-game/assets/voice/vi/p_turtle.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_lion",
-"text": "Sư tử khen: bé thật là giỏi!",
+"text": "Gừm gừm! Bé thật là giỏi quá!",
 "out": "counting-game/assets/voice/vi/p_lion.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_owl",
-"text": "Cô Cú khen: đúng rồi, giỏi quá!",
+"text": "Cú cú! Đúng rồi, bé giỏi quá!",
 "out": "counting-game/assets/voice/vi/p_owl.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_cat",
-"text": "Mèo con nói: hay quá!",
+"text": "Meo meo! Hay quá, bé giỏi lắm!",
 "out": "counting-game/assets/voice/vi/p_cat.mp3"
 },
 {
 "game": "counting",
 "lang": "vi",
 "key": "p_dog",
-"text": "Cún con khen: bé giỏi ghê!",
+"text": "Gâu gâu! Bé đếm giỏi ghê luôn!",
 "out": "counting-game/assets/voice/vi/p_dog.mp3"
 },
 {
@@ -1683,84 +1683,84 @@
 "game": "counting",
 "lang": "en",
 "key": "p_rabbit",
-"text": "Bunny says: great job!",
+"text": "Hee hee! You did a great job!",
 "out": "counting-game/assets/voice/en/p_rabbit.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_frog",
-"text": "Froggy says: that's right!",
+"text": "Ribbit ribbit! That is right, well done!",
 "out": "counting-game/assets/voice/en/p_frog.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_bear",
-"text": "Little Bear says: well done!",
+"text": "Grr grr! You did so well!",
 "out": "counting-game/assets/voice/en/p_bear.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_panda",
-"text": "Panda says: hooray!",
+"text": "Hooray! You are so good at counting!",
 "out": "counting-game/assets/voice/en/p_panda.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_fox",
-"text": "Little Fox says: awesome!",
+"text": "Yip yip! That was awesome, buddy!",
 "out": "counting-game/assets/voice/en/p_fox.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_penguin",
-"text": "Penguin says: super!",
+"text": "Squawk squawk! You got it right!",
 "out": "counting-game/assets/voice/en/p_penguin.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_chick",
-"text": "Little Chick says: you counted right!",
+"text": "Cheep cheep! You counted it right!",
 "out": "counting-game/assets/voice/en/p_chick.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_turtle",
-"text": "Turtle says: good work!",
+"text": "Slow and steady! Great work, buddy!",
 "out": "counting-game/assets/voice/en/p_turtle.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_lion",
-"text": "Lion says: you are so clever!",
+"text": "Roar! You are so clever, buddy!",
 "out": "counting-game/assets/voice/en/p_lion.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_owl",
-"text": "Owl says: yes, well done!",
+"text": "Hoo hoo! Yes, that is right!",
 "out": "counting-game/assets/voice/en/p_owl.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_cat",
-"text": "Kitty says: wonderful!",
+"text": "Meow meow! Wonderful, you did it!",
 "out": "counting-game/assets/voice/en/p_cat.mp3"
 },
 {
 "game": "counting",
 "lang": "en",
 "key": "p_dog",
-"text": "Puppy says: great counting!",
+"text": "Woof woof! Great counting, buddy!",
 "out": "counting-game/assets/voice/en/p_dog.mp3"
 },
 {
@@ -1850,16 +1850,16 @@
 {
 "game": "typing",
 "lang": "vi",
-"key": "cô cú khen bé gõ giỏi lắm!",
-"text": "Cô Cú khen bé gõ giỏi lắm!",
-"out": "typing-game/assets/voice/vi/h69bf9afabd.mp3"
+"key": "cú cú! bé gõ giỏi lắm đó nha!",
+"text": "Cú cú! Bé gõ giỏi lắm đó nha!",
+"out": "typing-game/assets/voice/vi/h1161bdd05f.mp3"
 },
 {
 "game": "typing",
 "lang": "vi",
-"key": "sóc con chạy nhanh quá!",
-"text": "Sóc Con chạy nhanh quá!",
-"out": "typing-game/assets/voice/vi/ha40dc5fd94.mp3"
+"key": "sóc con chạy nhanh quá đi thôi!",
+"text": "Sóc Con chạy nhanh quá đi thôi!",
+"out": "typing-game/assets/voice/vi/h7ce2c378c8.mp3"
 },
 {
 "game": "typing",
@@ -4139,9 +4139,9 @@
 {
 "game": "vocab",
 "lang": "vi",
-"key": "cô ong khen bé đấy!",
-"text": "Cô Ong khen bé đấy!",
-"out": "vocab-game/assets/voice/vi/hb8100095d1.mp3"
+"key": "vo ve! bé giỏi quá đi thôi!",
+"text": "Vo ve! Bé giỏi quá đi thôi!",
+"out": "vocab-game/assets/voice/vi/h862f8d3871.mp3"
 },
 {
 "game": "vocab",
@@ -5700,9 +5700,9 @@
 {
 "game": "vocab",
 "lang": "en",
-"key": "little bee says well done!",
-"text": "Little Bee says well done!",
-"out": "vocab-game/assets/voice/en/h8dd1124148.mp3"
+"key": "buzz buzz! well done, buddy!",
+"text": "Buzz buzz! Well done, buddy!",
+"out": "vocab-game/assets/voice/en/h52045ecf73.mp3"
 },
 {
 "game": "vocab",

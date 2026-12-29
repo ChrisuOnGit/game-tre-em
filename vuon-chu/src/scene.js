@@ -56,7 +56,7 @@
   VC.decorStop = () => { clearInterval(decorTimer); };
 
   // ---------- Chuỗi / combo và Cô Ong ----------
-  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!', 'Cô Ong khen bé đấy!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!', 'Little Bee says well done!'] };
+  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!', 'Vo ve! Bé giỏi quá đi thôi!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!', 'Buzz buzz! Well done, buddy!'] };
   let cheerT = 0;
   VC.cheer = (n, lang) => {
     const en = lang === 'en'; let el = document.querySelector('.cheer');

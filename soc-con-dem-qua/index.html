@@ -536,10 +536,10 @@ const PH = {
     sticker: 'Bé được một hình dán mới!',
     albumFull: 'Bé đã dán đủ cả bộ rồi! Đổi lấy phiếu bé ngoan nhé!',
     ticket: 'Hoan hô! Bé có thêm một phiếu bé ngoan!',
-    p_rabbit: 'Thỏ con khen bé giỏi quá!', p_frog: 'Ếch xanh vỗ tay: đúng rồi!', p_bear: 'Gấu con nói: bé giỏi lắm!',
-    p_panda: 'Gấu trúc khen: hoan hô bé!', p_fox: 'Cáo con nói: tuyệt vời!', p_penguin: 'Chim cánh cụt nói: giỏi quá đi!',
-    p_chick: 'Gà con khen: bé đếm đúng rồi!', p_turtle: 'Rùa con nói: bé làm tốt lắm!', p_lion: 'Sư tử khen: bé thật là giỏi!',
-    p_owl: 'Cô Cú khen: đúng rồi, giỏi quá!', p_cat: 'Mèo con nói: hay quá!', p_dog: 'Cún con khen: bé giỏi ghê!'
+    p_rabbit: 'Hi hi! Bé giỏi quá đi thôi!', p_frog: 'Ộp ộp! Đúng rồi, bé giỏi lắm!', p_bear: 'Gừ gừ! Bé làm giỏi lắm đó!',
+    p_panda: 'Hoan hô! Bé đếm giỏi quá đi!', p_fox: 'Hí hí! Tuyệt vời quá bé ơi!', p_penguin: 'Quác quác! Bé làm đúng rồi đó!',
+    p_chick: 'Chíp chíp! Bé đếm đúng rồi đó!', p_turtle: 'Chậm mà chắc! Bé làm tốt lắm!', p_lion: 'Gừm gừm! Bé thật là giỏi quá!',
+    p_owl: 'Cú cú! Đúng rồi, bé giỏi quá!', p_cat: 'Meo meo! Hay quá, bé giỏi lắm!', p_dog: 'Gâu gâu! Bé đếm giỏi ghê luôn!'
   },
   en: {
     n1: 'one', n2: 'two', n3: 'three', n4: 'four', n5: 'five', n6: 'six', n7: 'seven', n8: 'eight', n9: 'nine', n10: 'ten',
@@ -558,10 +558,10 @@ const PH = {
     sticker: 'You got a new sticker!',
     albumFull: 'The album is full! Swap it for a good kid ticket!',
     ticket: 'Hooray! You got a good kid ticket!',
-    p_rabbit: 'Bunny says: great job!', p_frog: "Froggy says: that's right!", p_bear: 'Little Bear says: well done!',
-    p_panda: 'Panda says: hooray!', p_fox: 'Little Fox says: awesome!', p_penguin: 'Penguin says: super!',
-    p_chick: 'Little Chick says: you counted right!', p_turtle: 'Turtle says: good work!', p_lion: 'Lion says: you are so clever!',
-    p_owl: 'Owl says: yes, well done!', p_cat: 'Kitty says: wonderful!', p_dog: 'Puppy says: great counting!'
+    p_rabbit: 'Hee hee! You did a great job!', p_frog: 'Ribbit ribbit! That is right, well done!', p_bear: 'Grr grr! You did so well!',
+    p_panda: 'Hooray! You are so good at counting!', p_fox: 'Yip yip! That was awesome, buddy!', p_penguin: 'Squawk squawk! You got it right!',
+    p_chick: 'Cheep cheep! You counted it right!', p_turtle: 'Slow and steady! Great work, buddy!', p_lion: 'Roar! You are so clever, buddy!',
+    p_owl: 'Hoo hoo! Yes, that is right!', p_cat: 'Meow meow! Wonderful, you did it!', p_dog: 'Woof woof! Great counting, buddy!'
   }
 };
 const CLIP_IDS = Object.keys(PH.vi).filter(k => !k.startsWith('p_')); // p_* animal lines come only from the bundled voice
@@ -811,7 +811,7 @@ function showCap(text) {
 async function say(ids) {
   const tok = ++sayTok;
   hush(); audio(); duck(true); hero.talk = true;
-  showCap(ids.map(phr).filter(Boolean).join(' '));
+  showCap(ids.filter(i => !/^p_/.test(i)).map(phr).filter(Boolean).join(' ')); // an animal's own line shows in its bubble, not Sóc's
   let i = 0;
   while (i < ids.length) {
     if (tok !== sayTok) return false;
@@ -1279,12 +1279,18 @@ const CHEER_ANIMALS = [
 let lastCheer = -1, cheerT = 0;
 // the animal speaks its own line when Chris's clip (or a parent recording) for it exists
 const animalLine = k => !!PH[save.lang]['p_' + k] && (hasRec('p_' + k) || hasPack('p_' + k));
+// the bubble is the animal talking, so drop a narrator's lead-in such as "Kitty says:" or "Mèo con nói:"
+function bubbleText(t) {
+  const i = t.indexOf(':');
+  const s = i >= 0 ? t.slice(i + 1).trim() : t;
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : t;
+}
 function showCheer(praiseId) {
   let i; do { i = randi(0, CHEER_ANIMALS.length - 1); } while (i === lastCheer && CHEER_ANIMALS.length > 1);
   lastCheer = i;
   const a = CHEER_ANIMALS[i], box = $('cheer');
   box.querySelector('.ani').textContent = a.e;
-  box.querySelector('.txt').textContent = animalLine(a.k) ? phr('p_' + a.k) : phr(praiseId);
+  box.querySelector('.txt').textContent = bubbleText(animalLine(a.k) ? phr('p_' + a.k) : phr(praiseId));
   box.dataset.animal = a.k; box.dataset.praise = praiseId;
   box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
   clearTimeout(cheerT); cheerT = setTimeout(() => box.classList.remove('on'), 2200 * SPEED);
