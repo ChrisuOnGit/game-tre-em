@@ -5,7 +5,9 @@
    Playback uses Web Audio when the page can fetch files (artifact, web server) and falls back to an
    <audio> element when it cannot (a file opened straight from the computer).
    VP.play(lang, text) resolves true when a clip played, false when there is none (the game then
-   uses its own fallback). */
+   uses its own fallback).
+   A game with many clips can ship them bundled: VOICE_PACK.bundle = { vi: 'assets/voice/vi.js', ... };
+   each bundle sets window.VOICE_DATA[lang] = { '<file id>': '<mp3 as base64>' } and is loaded on first use. */
 (function () {
   'use strict';
   const VP = (window.VP = window.VP || {});
@@ -19,6 +21,38 @@
   VP.setVolumes = (voiceFn, musicFn) => { if (voiceFn) voiceVol = voiceFn; if (musicFn) musicVol = musicFn; };
   VP.fileFor = (lang, text) => { const p = pack(); const f = p && p[lang] && p[lang][norm(text)]; return f ? (p.base || 'assets/voice/') + lang + '/' + f + '.' + (p.ext || 'mp3') : null; };
   VP.has = (lang, text) => !!VP.fileFor(lang, text);
+  const idFor = (lang, text) => { const p = pack(); return p && p[lang] ? p[lang][norm(text)] : null; };
+  const bundled = (lang) => { const p = pack(); return !!(p && p.bundle && p.bundle[lang]); };
+  const bundleLoads = {};
+  function loadBundle(lang) {
+    window.VOICE_DATA = window.VOICE_DATA || {};
+    if (window.VOICE_DATA[lang]) return Promise.resolve(true);
+    if (bundleLoads[lang]) return bundleLoads[lang];
+    bundleLoads[lang] = new Promise((res) => {
+      try {
+        const sc = document.createElement('script'); sc.src = pack().bundle[lang];
+        const to = setTimeout(() => { bundleLoads[lang] = null; res(false); }, 20000);
+        sc.onload = () => { clearTimeout(to); res(!!window.VOICE_DATA[lang]); }; sc.onerror = () => { clearTimeout(to); bundleLoads[lang] = null; res(false); };
+        document.head.appendChild(sc);
+      } catch (e) { bundleLoads[lang] = null; res(false); }
+    });
+    return bundleLoads[lang];
+  }
+  const b64ToBuf = (b64) => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+  // a clip as { buf } (decoded, Web Audio) or { src } (for an <audio> element), or null
+  async function getClip(lang, text) {
+    const url = VP.fileFor(lang, text); if (!url) return null;
+    if (!bundled(lang)) { const buf = await getBuf(url); return buf ? { buf } : { src: url }; }
+    if (!(await loadBundle(lang))) return null;
+    const id = idFor(lang, text), b64 = window.VOICE_DATA[lang][id];
+    if (!b64) return null;
+    const key = 'b:' + lang + ':' + id;
+    if (ctx) {
+      if (!bufCache.has(key)) { const pr = decode(b64ToBuf(b64)).catch(() => null); bufCache.set(key, pr); }
+      const buf = await bufCache.get(key); if (buf) return { buf };
+    }
+    return { src: 'data:audio/mpeg;base64,' + b64 };
+  }
   VP.count = (lang) => { const p = pack(); return p && p[lang] ? Object.keys(p[lang]).length : 0; };
 
   const bufCache = new Map();
@@ -33,7 +67,7 @@
     pr.then((b) => { if (!b) bufCache.delete(url); });
     return pr;
   }
-  VP.preload = (lang, texts) => { (texts || []).forEach((t) => { const u = VP.fileFor(lang, t); if (u) getBuf(u); }); };
+  VP.preload = (lang, texts) => { if (bundled(lang)) { loadBundle(lang); return; } (texts || []).forEach((t) => { const u = VP.fileFor(lang, t); if (u) getBuf(u); }); };
 
   // ---- one voice clip at a time ----
   let cur = null, tok = 0;
@@ -50,8 +84,10 @@
     if (vol < 0.01) return res(true);
     let done = false, to = 0;
     const fin = (ok) => { if (done) return; done = true; clearTimeout(to); if (my === tok) cur = null; res(ok); };
-    const buf = await getBuf(url);
+    const clip = await getClip(lang, text);
     if (my !== tok) return fin(true);
+    if (!clip) return fin(false);
+    const buf = clip.buf;
     if (buf && ctx) {
       try {
         if (ctx.state === 'suspended') ctx.resume();
@@ -62,7 +98,7 @@
       } catch (e) { /* fall back to <audio> */ }
     }
     try {
-      const a = new Audio(url); a.volume = vol; cur = a;
+      const a = new Audio(clip.src || url); a.volume = vol; cur = a;
       a.onended = () => fin(true); a.onerror = () => fin(false);
       to = setTimeout(() => fin(true), 9000);
       const p = a.play(); if (p && p.catch) p.catch(() => fin(false));

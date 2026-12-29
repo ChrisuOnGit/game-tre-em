@@ -6,6 +6,7 @@
 - `tools/qa_asr.py`, `tools/regen_best.py`: cho Whisper nghe lại từng câu, câu nghe chưa khớp thì tạo lại vài lần và giữ bản nghe rõ nhất.
 - `tools/make_index.py`: viết danh sách giọng (`assets/voice/index.js`, hoặc `assets/manifest.json` cho Sóc Con Bé Tí) và chép nhạc cho từng game.
 - `tools/compose.py`, `music/`: nhạc không lời tự sáng tác bằng code, phát bằng FluidSynth với bộ âm FluidR3_GM (giấy phép MIT). Có cả file MIDI.
+- `qa-report.json`: kết quả máy nhận dạng nghe lại từng câu (chữ cần đọc, chữ máy nghe được, điểm giống nhau từ 0 đến 1). Từ đơn tiếng Việt thường bị máy nghe nhầm dù đọc đúng, nên điểm thấp ở đây chỉ là gợi ý cần nghe lại.
 - `VOICE-NOTE.txt`: ghi chú về giọng nhân bản.
 
 File ghi âm gốc và mô hình giọng không được đưa lên kho này.

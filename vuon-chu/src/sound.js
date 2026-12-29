@@ -13,7 +13,7 @@
     const m = ctx.createGain(); const comp = ctx.createDynamicsCompressor(); m.connect(comp).connect(ctx.destination); bus.master = m;
     for (const k of ['music', 'fx', 'amb', 'voice']) { bus[k] = ctx.createGain(); bus[k].connect(m); }
     bus.duck = ctx.createGain(); bus.duck.connect(bus.music); // nhạc đi qua duck để nhỏ dần khi tạm dừng
-    if (window.VP) window.VP.attach(ctx, bus.voice, bus.duck);
+    if (window.VP) { window.VP.attach(ctx, bus.voice, bus.duck); const l = VC.me().lang === 'en' ? 'en' : 'vi'; window.VP.preload(l); }
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     VC.applyAudio(); return true;
   }
