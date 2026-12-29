@@ -286,7 +286,10 @@ button.danger{background:#e2574c;color:#fff}
   <h2>Cài đặt</h2>
   <h3>Âm thanh</h3>
   <label>Âm lượng chung <input type="range" min="0" max="100" data-k="master"><output></output></label>
+  <label>Giọng đọc và lời khen <input type="range" min="0" max="100" data-k="voice"><output></output></label>
   <label>Nhạc nền <input type="range" min="0" max="100" data-k="music"><output></output></label>
+  <label class="chk">Loại nhạc nền
+    <select id="vMusicMode"><option value="track">Bản nhạc có sẵn (nhạc không lời, tự sáng tác cho game)</option><option value="gen">Nhạc tự tạo theo nhịp gõ của bé</option></select></label>
   <label>Tiếng gõ phím <input type="range" min="0" max="100" data-k="keys"><output></output></label>
   <label>Hiệu ứng (đúng, sai, phần thưởng) <input type="range" min="0" max="100" data-k="sfx"><output></output></label>
   <label>Âm thanh thiên nhiên (gió, chim hót) <input type="range" min="0" max="100" data-k="amb"><output></output></label>
@@ -295,12 +298,131 @@ button.danger{background:#e2574c;color:#fff}
   <label class="chk">Mùa trong game
     <select id="vSeason"><option value="auto">Tự động đổi theo màn chơi</option><option value="spring">Mùa xuân</option><option value="summer">Mùa hạ</option><option value="autumn">Mùa thu</option><option value="winter">Mùa đông</option></select></label>
   <label class="chk"><input type="checkbox" id="vDecor"> Hiện cảnh vật chuyển động nhẹ (lá rơi, chim bay, ốc sên, gió)</label>
-  <p class="hint">Nhạc nền tự đổi theo từng chế độ chơi, rộn ràng hơn khi bé gõ đúng liên tục và nhẹ lại khi bé gõ nhầm hoặc tạm dừng. Cài đặt được lưu riêng cho từng hồ sơ.</p>
+  <p class="hint">Lời khen và lời cổ vũ được đọc bằng giọng của bố. Nhạc nền tự đổi theo từng chế độ chơi. Với "Nhạc tự tạo", nhạc rộn ràng hơn khi bé gõ đúng liên tục và nhẹ lại khi bé gõ nhầm hoặc tạm dừng. Cài đặt được lưu riêng cho từng hồ sơ.</p>
   <div class="btns"><button id="vTest">🔔 Nghe thử</button><button class="primary" id="sndClose">Xong</button></div>
 </div></div>
 <div class="dlg" id="dlg"><div class="box"><p id="dlgMsg"></p><input type="text" id="dlgIn" maxlength="30">
   <div class="btns"><button id="dlgNo">Huỷ</button><button class="primary" id="dlgYes">Đồng ý</button></div></div></div>
 
+<script src="assets/voice/index.js"></script>
+<script>
+/* Voice pack: plays the bundled clips (Chris's cloned voice) and background music.
+   Clips are listed in assets/voice/index.js, which sets window.VOICE_PACK:
+     { ext: 'mp3', base: 'assets/voice/', vi: { '<text, lower case>': '<file id>' }, en: {...},
+       music: { '<name>': 'assets/music/<file>.mp3' } }
+   Playback uses Web Audio when the page can fetch files (artifact, web server) and falls back to an
+   <audio> element when it cannot (a file opened straight from the computer).
+   VP.play(lang, text) resolves true when a clip played, false when there is none (the game then
+   uses its own fallback). */
+(function () {
+  'use strict';
+  const VP = (window.VP = window.VP || {});
+  const norm = (s) => String(s == null ? '' : s).normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+  const pack = () => window.VOICE_PACK || null;
+  const clamp01 = (v) => Math.max(0, Math.min(1, +v || 0));
+  let ctx = null, voiceOut = null, musicOut = null, canFetch = !/^file:/i.test(location.protocol);
+  let voiceVol = () => 1, musicVol = () => 1;
+  VP.norm = norm;
+  VP.attach = (audioCtx, voiceNode, musicNode) => { ctx = audioCtx; voiceOut = voiceNode || null; musicOut = musicNode || null; };
+  VP.setVolumes = (voiceFn, musicFn) => { if (voiceFn) voiceVol = voiceFn; if (musicFn) musicVol = musicFn; };
+  VP.fileFor = (lang, text) => { const p = pack(); const f = p && p[lang] && p[lang][norm(text)]; return f ? (p.base || 'assets/voice/') + lang + '/' + f + '.' + (p.ext || 'mp3') : null; };
+  VP.has = (lang, text) => !!VP.fileFor(lang, text);
+  VP.count = (lang) => { const p = pack(); return p && p[lang] ? Object.keys(p[lang]).length : 0; };
+
+  const bufCache = new Map();
+  function decode(ab) {
+    return new Promise((res, rej) => { try { const pr = ctx.decodeAudioData(ab, res, rej); if (pr && pr.then) pr.then(res, rej); } catch (e) { rej(e); } });
+  }
+  function getBuf(url) {
+    if (!ctx || !canFetch || typeof fetch !== 'function') return Promise.resolve(null);
+    if (bufCache.has(url)) return bufCache.get(url);
+    const pr = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((ab) => (ab ? decode(ab) : null)).catch(() => null);
+    bufCache.set(url, pr);
+    pr.then((b) => { if (!b) bufCache.delete(url); });
+    return pr;
+  }
+  VP.preload = (lang, texts) => { (texts || []).forEach((t) => { const u = VP.fileFor(lang, t); if (u) getBuf(u); }); };
+
+  // ---- one voice clip at a time ----
+  let cur = null, tok = 0;
+  VP.stop = () => {
+    tok++;
+    if (cur) { try { cur.stop ? cur.stop() : cur.pause(); } catch (e) { /* already stopped */ } cur = null; }
+  };
+  VP.speaking = () => !!cur;
+  VP.play = (lang, text) => new Promise(async (res) => {
+    const url = VP.fileFor(lang, text);
+    if (!url) return res(false);
+    VP.stop(); const my = tok;
+    const vol = clamp01(voiceVol());
+    if (vol < 0.01) return res(true);
+    let done = false, to = 0;
+    const fin = (ok) => { if (done) return; done = true; clearTimeout(to); if (my === tok) cur = null; res(ok); };
+    const buf = await getBuf(url);
+    if (my !== tok) return fin(true);
+    if (buf && ctx) {
+      try {
+        if (ctx.state === 'suspended') ctx.resume();
+        const s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = buf; g.gain.value = voiceOut ? 1 : vol; s.connect(g); g.connect(voiceOut || ctx.destination);
+        s.onended = () => fin(true); to = setTimeout(() => fin(true), (buf.duration + 0.5) * 1000);
+        cur = s; s.start(); return;
+      } catch (e) { /* fall back to <audio> */ }
+    }
+    try {
+      const a = new Audio(url); a.volume = vol; cur = a;
+      a.onended = () => fin(true); a.onerror = () => fin(false);
+      to = setTimeout(() => fin(true), 9000);
+      const p = a.play(); if (p && p.catch) p.catch(() => fin(false));
+    } catch (e) { fin(false); }
+  });
+  // play several texts one after another; returns false if any is missing (nothing is played then)
+  VP.playSeq = async (lang, texts) => {
+    if (!texts.every((t) => VP.has(lang, t))) return false;
+    for (const t of texts) { const my = tok; await VP.play(lang, t); if (tok !== my + 1) return true; }
+    return true;
+  };
+
+  // ---- background music (looping track) ----
+  const M = { name: null, src: null, el: null, gain: null, duck: 1 };
+  VP.musicNames = () => { const p = pack(); return p && p.music ? Object.keys(p.music) : []; };
+  VP.hasMusic = (name) => { const p = pack(); return !!(p && p.music && p.music[name]); };
+  VP.musicPlaying = () => M.name;
+  VP.stopMusic = () => {
+    if (M.src) { try { M.src.stop(); } catch (e) { /* stopped */ } }
+    if (M.el) { try { M.el.pause(); } catch (e) { /* stopped */ } }
+    M.src = M.el = M.gain = null; M.name = null;
+  };
+  const mVol = () => clamp01(musicVol()) * M.duck;
+  VP.updateMusicVolume = () => {
+    if (M.gain && ctx) M.gain.gain.setTargetAtTime(musicOut ? M.duck : mVol(), ctx.currentTime, 0.1);
+    if (M.el) M.el.volume = clamp01(mVol());
+  };
+  VP.duckMusic = (on) => { M.duck = on ? 0.3 : 1; VP.updateMusicVolume(); };
+  VP.playMusic = async (name) => {
+    if (M.name === name) return true;
+    VP.stopMusic();
+    const p = pack(); const url = p && p.music && p.music[name];
+    if (!url) return false;
+    M.name = name;
+    const buf = await getBuf(url);
+    if (M.name !== name) return true;
+    if (buf && ctx) {
+      try {
+        const s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = buf; s.loop = true; g.gain.value = musicOut ? M.duck : mVol();
+        s.connect(g); g.connect(musicOut || ctx.destination); s.start();
+        M.src = s; M.gain = g; return true;
+      } catch (e) { /* fall back */ }
+    }
+    try {
+      const a = new Audio(url); a.loop = true; a.volume = clamp01(mVol()); M.el = a;
+      const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+      return true;
+    } catch (e) { M.name = null; return false; }
+  };
+})();
+</script>
 <script>
 'use strict';
 (() => {
@@ -352,10 +474,11 @@ function cleanSave(s) {
   if (s.diff && typeof s.diff === 'object') for (const m of Object.keys(d.diff)) if (['e', 'n', 'h'].includes(s.diff[m])) d.diff[m] = s.diff[m];
   if (['auto', 'spring', 'summer', 'autumn', 'winter'].includes(s.season)) d.season = s.season;
   d.decor = s.decor !== false;
+  d.musicMode = s.musicMode === 'gen' ? 'gen' : 'track';
   d.lang = s.lang === 'en' ? 'en' : 'vi'; d.muted = !!s.muted; d.kb = s.kb !== false; d.unlockAll = !!s.unlockAll;
   return d;
 }
-function defaultSave() { return { stars: { lesson: {}, runner: {}, fruit: {}, timed: {} }, best: {}, lang: 'vi', muted: false, kb: true, unlockAll: false, audio: { master: 0.8, music: 0.5, keys: 0.7, sfx: 0.8, amb: 0.4 }, diff: { lesson: 'n', runner: 'n', fruit: 'n', timed: 'n' }, season: 'auto', decor: true }; }
+function defaultSave() { return { stars: { lesson: {}, runner: {}, fruit: {}, timed: {} }, best: {}, lang: 'vi', muted: false, kb: true, unlockAll: false, audio: { master: 0.8, music: 0.5, voice: 0.9, keys: 0.7, sfx: 0.8, amb: 0.4 }, musicMode: 'track', diff: { lesson: 'n', runner: 'n', fruit: 'n', timed: 'n' }, season: 'auto', decor: true }; }
 function loadSave(id) {
   try { return cleanSave(JSON.parse(localStorage.getItem(saveKey(id)) || 'null')); } catch (e) { return defaultSave(); }
 }
@@ -370,7 +493,7 @@ function audio() {
     try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
     if (actx) {
       AUD.master = actx.createGain(); AUD.master.connect(actx.destination);
-      ['keys', 'sfx', 'amb', 'music'].forEach(k => { const g = actx.createGain(); g.connect(AUD.master); AUD.bus[k] = g; });
+      ['keys', 'sfx', 'amb', 'music', 'voice'].forEach(k => { const g = actx.createGain(); g.connect(AUD.master); AUD.bus[k] = g; });
       // music goes through a filter so it can soften when the game is paused
       AUD.duck = actx.createBiquadFilter(); AUD.duck.type = 'lowpass'; AUD.duck.frequency.value = 12000;
       AUD.musicIn = actx.createGain(); AUD.musicIn.connect(AUD.duck); AUD.duck.connect(AUD.bus.music);
@@ -379,7 +502,9 @@ function audio() {
       AUD.noise = buf;
       startBreeze();
       applyVolumes();
+      VP.attach(actx, AUD.bus.voice, AUD.musicIn);
       music.next = actx.currentTime + 0.1;
+      setTimeout(() => music.syncTrack(), 0);
     }
   }
   if (actx && actx.state === 'suspended') actx.resume();
@@ -393,6 +518,7 @@ function applyVolumes() {
   AUD.bus.keys.gain.setTargetAtTime(a.keys, t, 0.05);
   AUD.bus.sfx.gain.setTargetAtTime(a.sfx, t, 0.05);
   AUD.bus.amb.gain.setTargetAtTime(a.amb, t, 0.05);
+  AUD.bus.voice.gain.setTargetAtTime(a.voice, t, 0.05);
 }
 function startBreeze() {
   const src = actx.createBufferSource(); src.buffer = AUD.noise; src.loop = true;
@@ -477,11 +603,13 @@ function makeMotif(song) {
   }
   return out;
 }
+const TRACK_FOR = { menu: 'hop-nhac-nho', lesson: 'vuon-sang', runner: 'nhay-nhot', fruit: 'tau-hoa-nho', timed: 'chu-ong-vui' };
 const music = {
   theme: null, song: null, songIdx: -1, next: 0, step: 0, bar: 0, prog: null, motifA: null, motifB: null,
   intensity: 0.4, target: 0.4, paused: false, birdAt: 0,
   setTheme(name) {
     if (this.theme === name) return;
+    this.syncTrack(name);
     this.theme = name; this.songIdx = -1; this.newSong();
     const th = THEMES[name]; this.target = th.base; this.intensity = Math.min(this.intensity, th.base);
     if (actx) {
@@ -494,6 +622,14 @@ const music = {
     do { i = randi(0, th.songs.length - 1); } while (th.songs.length > 1 && i === this.songIdx);
     this.songIdx = i; this.song = th.songs[i]; this.step = 0; this.bar = 0;
     this.prog = pick(this.song.progs); this.motifA = makeMotif(this.song); this.motifB = makeMotif(this.song);
+  },
+  useTrack() { return save.musicMode !== 'gen' && VP.musicNames().length > 0; },
+  syncTrack(name) {
+    name = name || this.theme;
+    if (!this.useTrack() || !name) { VP.stopMusic(); return; }
+    if (!actx) return;
+    const t = TRACK_FOR[name] || 'vuon-sang';
+    VP.playMusic(VP.hasMusic(t) ? t : VP.musicNames()[0]);
   },
   setTarget(v) { if (!this.theme) return; const th = THEMES[this.theme]; this.target = clamp(v, 0.15, th.cap); },
   setPaused(p) {
@@ -514,7 +650,7 @@ const music = {
     while (this.next < now + 0.18) {
       const spb = 30 / this.song.bpm;
       let swing = (this.song.swing && this.step % 2 === 1) ? spb * 0.18 : 0;
-      if (!silent && save.audio.music > 0.001) this.play(this.next + swing, this.song, spb);
+      if (!silent && save.audio.music > 0.001 && !this.useTrack()) this.play(this.next + swing, this.song, spb);
       this.next += spb; this.step++;
       if (this.step % 8 === 0) {
         this.bar++;
@@ -1212,7 +1348,8 @@ class FX {
 const chainName = () => save.lang === 'vi' ? 'Chuỗi' : 'Combo';
 const CONFETTI = ['#ff6b5e', '#ffd166', '#2f9e5b', '#5ab2ff', '#c08bff', '#ff8fc8'];
 const PRAISE = ['Giỏi quá!', 'Tuyệt!', 'Hay lắm!', 'Đúng rồi!', 'Siêu!'];
-const CHEERS = ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Tiếp tục nào!', 'Siêu đỉnh!', 'Nhanh quá!', 'Bé giỏi lắm!', 'Hay quá đi!'];
+const CHEERS = ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Tiếp tục nào!', 'Siêu đỉnh!', 'Nhanh quá!', 'Bé giỏi lắm!', 'Hay quá đi!', 'Cô Cú khen bé gõ giỏi lắm!', 'Sóc Con chạy nhanh quá!', 'Hoan hô! Bé gõ đúng hết rồi!'];
+function speak(text) { if (save.muted || !actx) return; VP.play('vi', text); }
 const COMBO_STEPS = [5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200];
 
 /* ---------------- Game modes ---------------- */
@@ -1240,11 +1377,11 @@ class Base {
     const k = this.tier(), on = moving !== false && !this.done && this.countdown <= 0;
     return { walk: on, walkSpeed: [9, 13, 18, 22][k], lean: on && k >= 2 ? 0.1 + (k - 2) * 0.05 : 0, hop: on && k === 3 ? Math.abs(Math.sin(this.t * 9)) * 16 : 0 };
   }
-  say(text) { this.cheer = { text, t: 0 }; }
+  say(text) { this.cheer = { text, t: 0 }; speak(text); }
   speedLabel() { return ['Đi bộ', 'Đi nhanh', 'Chạy', 'Chạy và nhảy'][this.tier()]; }
   get acc() { const n = this.correct + this.errors; return n ? this.correct / n : 1; }
   get wpm() { return this.elapsed > 2 ? (this.correct / 5) / (this.elapsed / 60) : 0; }
-  startCountdown() { this.countdown = 3; sfx.count(); }
+  startCountdown() { this.countdown = 3; sfx.count(); speak('Sẵn sàng chưa? Bắt đầu nào!'); }
   tick(dt) {
     this.t += dt; this.fx.update(dt);
     if (this.countdown > 0) {
@@ -1724,6 +1861,7 @@ function showResult(g) {
   const bk = mode + sk, w = Math.round(g.finalWpm ? g.finalWpm() : g.wpm);
   if (!save.best[bk] || w > save.best[bk]) save.best[bk] = w;
   persist();
+  setTimeout(() => speak(['Bé hoàn thành màn chơi rồi!', 'Một ngôi sao! Lần sau mình cố thêm nhé!', 'Hai ngôi sao! Làm tốt lắm!', 'Ba ngôi sao! Bé giỏi quá!'][st] || 'Bé hoàn thành màn chơi rồi!'), 500);
   $('#resTitle').textContent = MSG[st][0];
   $('#resMsg').textContent = MSG[st][1] + (save.best[bk] ? ` Kỷ lục tốc độ: ${save.best[bk]} từ/phút.` : '');
   $('#resStats').innerHTML = g.stats().map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join('');
@@ -1837,6 +1975,7 @@ $('#btnMute').onclick = () => { save.muted = !save.muted; persist(); muteLabel()
 function syncSnd() {
   document.querySelectorAll('#snd input[type=range]').forEach(r => { r.value = Math.round(save.audio[r.dataset.k] * 100); r.nextElementSibling.textContent = r.value; });
   $('#vMute').checked = !!save.muted;
+  $('#vMusicMode').value = save.musicMode;
   $('#vSeason').value = save.season || 'auto'; $('#vDecor').checked = save.decor !== false;
 }
 $('#vSeason').onchange = e => { save.season = e.target.value; persist(); if (screen === 'game' && save.season !== 'auto') season = save.season; };
@@ -1847,8 +1986,9 @@ $('#snd').addEventListener('click', e => { if (e.target.id === 'snd') $('#snd').
 document.querySelectorAll('#snd input[type=range]').forEach(r => r.addEventListener('input', () => {
   save.audio[r.dataset.k] = r.value / 100; r.nextElementSibling.textContent = r.value; applyVolumes(); persist();
 }));
+$('#vMusicMode').onchange = e => { save.musicMode = e.target.value === 'gen' ? 'gen' : 'track'; persist(); audio(); music.syncTrack(); };
 $('#vMute').onchange = e => { save.muted = e.target.checked; persist(); muteLabel(); applyVolumes(); };
-$('#vTest').onclick = () => { audio(); sfx.key(); setTimeout(() => sfx.key(), 150); setTimeout(() => sfx.pop(), 400); setTimeout(() => { if (actx && !save.muted) music.bird(actx.currentTime + 0.02); }, 700); };
+$('#vTest').onclick = () => { audio(); speak('Giỏi quá!'); sfx.key(); setTimeout(() => sfx.key(), 150); setTimeout(() => sfx.pop(), 400); setTimeout(() => { if (actx && !save.muted) music.bird(actx.currentTime + 0.02); }, 700); };
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#snd').classList.contains('on')) $('#snd').classList.remove('on'); });
 ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, function first() { audio(); window.removeEventListener(ev, first); }, { once: true }));
 $('#btnFull').onclick = () => {

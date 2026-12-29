@@ -4,7 +4,7 @@ Game chạm và nghe cho bé 2 đến 3 tuổi, tiếng Việt và tiếng Anh (
 
 ## Cách chơi
 
-1. Tải file `index.html` trong thư mục này về máy.
+1. Tải file `index.html` cùng thư mục `assets` trong thư mục này về máy.
 2. Mở file bằng Safari, Chrome hoặc Edge.
 3. Chạm một trong bốn ô ở màn hình đầu: Màu sắc, Con vật, Các hình, Đếm 1 đến 3.
 
@@ -20,11 +20,11 @@ Game chạm và nghe cho bé 2 đến 3 tuổi, tiếng Việt và tiếng Anh (
 
 ## Giọng đọc
 
-Thứ tự dùng: giọng bố mẹ tự thu trong Góc phụ huynh, rồi giọng có sẵn trong game (thư mục `assets/clips/`, đang chuẩn bị), rồi giọng đọc của máy. Câu chưa có giọng chỉ hiện chữ dưới hình. Game không dùng giọng Claude.
+Thứ tự dùng: giọng bố mẹ tự thu trong Góc phụ huynh, rồi giọng có sẵn của bố trong game (thư mục `assets/clips/`, đủ 83 câu tiếng Việt và 83 câu tiếng Anh, tạo bằng VieNeu-TTS), rồi giọng đọc của máy. Game không dùng giọng Claude.
 
-Danh sách đủ 83 câu (tiếng Việt và tiếng Anh) nằm ở `src/voice-lines.json`. Khi có file giọng, đặt chúng vào `assets/clips/vi/<id>.mp3`, `assets/clips/en/<id>.mp3`, nhạc nền vào `assets/music/<home|play|reward>.mp3`, và liệt kê trong `assets/manifest.json`. Giọng và nhạc có sẵn chỉ chạy khi game được mở qua một trang web (ví dụ bản trên claude.ai), không chạy khi mở file trực tiếp từ máy.
+Danh sách câu nằm ở `src/voice-lines.json`, các file giọng ở `assets/clips/<vi|en>/<id>.mp3`, nhạc nền ở `assets/music/<home|play|reward>.mp3`, tất cả được liệt kê trong `assets/manifest.json` và `assets/manifest.js`. Giọng và nhạc chạy cả khi mở file trực tiếp từ máy, miễn là thư mục `assets` nằm cạnh `index.html`.
 
-Nhạc nền hiện là nhạc tự tạo trong game, chỉ gồm nốt ngắn.
+Nhạc nền là nhạc không lời sáng tác riêng cho game (giấy phép ở `assets/music/LICENSES.txt`), chỉ gồm nốt ngắn.
 
 ## Mã nguồn
 

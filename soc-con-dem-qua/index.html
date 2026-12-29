@@ -288,7 +288,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
           <div class="gbtns"><button id="gRec" class="btn big rec"></button><button id="gPlay" class="btn">Nghe lại</button><button id="gPrev" class="btn">Câu trước</button><button id="gNext" class="btn">Câu sau</button></div>
         </div>
         <h3>Câu chưa thu thì dùng</h3>
-        <div class="row"><select id="selVoice"><option value="auto">Giọng đọc có sẵn của máy</option><option value="off">Không đọc, chỉ hiện chữ</option></select><select id="selDevVoice" aria-label="Chọn giọng của máy"></select></div>
+        <div class="row"><select id="selVoice"><option value="auto">Giọng của bố (câu nào thiếu thì dùng giọng máy)</option><option value="device">Giọng đọc có sẵn của máy</option><option value="off">Không đọc, chỉ hiện chữ</option></select><select id="selDevVoice" aria-label="Chọn giọng của máy"></select></div>
         <div class="info" id="voiceInfo"></div>
         <h3>Tất cả các câu</h3>
         <div id="voiceList"></div>
@@ -307,6 +307,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
         <label class="sl"><span>Nhạc nền</span><input type="range" min="0" max="1" step="0.05" data-a="music"></label>
         <label class="sl"><span>Hiệu ứng</span><input type="range" min="0" max="1" step="0.05" data-a="sfx"></label>
         <label class="sl"><span>Giọng đọc</span><input type="range" min="0" max="1" step="0.05" data-a="voice"></label>
+        <label class="sl"><span>Loại nhạc nền</span><select id="selMusic"><option value="track">Bản nhạc có sẵn</option><option value="gen">Nhạc tự tạo</option></select></label>
         <p>Nhạc nền tự nhỏ lại mỗi khi có giọng đọc. Cài đặt này lưu riêng cho từng bé.</p>
       </div>
       <div class="pb" id="pb-more">
@@ -321,6 +322,125 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
   </div>
 </div>
 
+<script src="assets/voice/index.js"></script>
+<script>
+/* Voice pack: plays the bundled clips (Chris's cloned voice) and background music.
+   Clips are listed in assets/voice/index.js, which sets window.VOICE_PACK:
+     { ext: 'mp3', base: 'assets/voice/', vi: { '<text, lower case>': '<file id>' }, en: {...},
+       music: { '<name>': 'assets/music/<file>.mp3' } }
+   Playback uses Web Audio when the page can fetch files (artifact, web server) and falls back to an
+   <audio> element when it cannot (a file opened straight from the computer).
+   VP.play(lang, text) resolves true when a clip played, false when there is none (the game then
+   uses its own fallback). */
+(function () {
+  'use strict';
+  const VP = (window.VP = window.VP || {});
+  const norm = (s) => String(s == null ? '' : s).normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+  const pack = () => window.VOICE_PACK || null;
+  const clamp01 = (v) => Math.max(0, Math.min(1, +v || 0));
+  let ctx = null, voiceOut = null, musicOut = null, canFetch = !/^file:/i.test(location.protocol);
+  let voiceVol = () => 1, musicVol = () => 1;
+  VP.norm = norm;
+  VP.attach = (audioCtx, voiceNode, musicNode) => { ctx = audioCtx; voiceOut = voiceNode || null; musicOut = musicNode || null; };
+  VP.setVolumes = (voiceFn, musicFn) => { if (voiceFn) voiceVol = voiceFn; if (musicFn) musicVol = musicFn; };
+  VP.fileFor = (lang, text) => { const p = pack(); const f = p && p[lang] && p[lang][norm(text)]; return f ? (p.base || 'assets/voice/') + lang + '/' + f + '.' + (p.ext || 'mp3') : null; };
+  VP.has = (lang, text) => !!VP.fileFor(lang, text);
+  VP.count = (lang) => { const p = pack(); return p && p[lang] ? Object.keys(p[lang]).length : 0; };
+
+  const bufCache = new Map();
+  function decode(ab) {
+    return new Promise((res, rej) => { try { const pr = ctx.decodeAudioData(ab, res, rej); if (pr && pr.then) pr.then(res, rej); } catch (e) { rej(e); } });
+  }
+  function getBuf(url) {
+    if (!ctx || !canFetch || typeof fetch !== 'function') return Promise.resolve(null);
+    if (bufCache.has(url)) return bufCache.get(url);
+    const pr = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((ab) => (ab ? decode(ab) : null)).catch(() => null);
+    bufCache.set(url, pr);
+    pr.then((b) => { if (!b) bufCache.delete(url); });
+    return pr;
+  }
+  VP.preload = (lang, texts) => { (texts || []).forEach((t) => { const u = VP.fileFor(lang, t); if (u) getBuf(u); }); };
+
+  // ---- one voice clip at a time ----
+  let cur = null, tok = 0;
+  VP.stop = () => {
+    tok++;
+    if (cur) { try { cur.stop ? cur.stop() : cur.pause(); } catch (e) { /* already stopped */ } cur = null; }
+  };
+  VP.speaking = () => !!cur;
+  VP.play = (lang, text) => new Promise(async (res) => {
+    const url = VP.fileFor(lang, text);
+    if (!url) return res(false);
+    VP.stop(); const my = tok;
+    const vol = clamp01(voiceVol());
+    if (vol < 0.01) return res(true);
+    let done = false, to = 0;
+    const fin = (ok) => { if (done) return; done = true; clearTimeout(to); if (my === tok) cur = null; res(ok); };
+    const buf = await getBuf(url);
+    if (my !== tok) return fin(true);
+    if (buf && ctx) {
+      try {
+        if (ctx.state === 'suspended') ctx.resume();
+        const s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = buf; g.gain.value = voiceOut ? 1 : vol; s.connect(g); g.connect(voiceOut || ctx.destination);
+        s.onended = () => fin(true); to = setTimeout(() => fin(true), (buf.duration + 0.5) * 1000);
+        cur = s; s.start(); return;
+      } catch (e) { /* fall back to <audio> */ }
+    }
+    try {
+      const a = new Audio(url); a.volume = vol; cur = a;
+      a.onended = () => fin(true); a.onerror = () => fin(false);
+      to = setTimeout(() => fin(true), 9000);
+      const p = a.play(); if (p && p.catch) p.catch(() => fin(false));
+    } catch (e) { fin(false); }
+  });
+  // play several texts one after another; returns false if any is missing (nothing is played then)
+  VP.playSeq = async (lang, texts) => {
+    if (!texts.every((t) => VP.has(lang, t))) return false;
+    for (const t of texts) { const my = tok; await VP.play(lang, t); if (tok !== my + 1) return true; }
+    return true;
+  };
+
+  // ---- background music (looping track) ----
+  const M = { name: null, src: null, el: null, gain: null, duck: 1 };
+  VP.musicNames = () => { const p = pack(); return p && p.music ? Object.keys(p.music) : []; };
+  VP.hasMusic = (name) => { const p = pack(); return !!(p && p.music && p.music[name]); };
+  VP.musicPlaying = () => M.name;
+  VP.stopMusic = () => {
+    if (M.src) { try { M.src.stop(); } catch (e) { /* stopped */ } }
+    if (M.el) { try { M.el.pause(); } catch (e) { /* stopped */ } }
+    M.src = M.el = M.gain = null; M.name = null;
+  };
+  const mVol = () => clamp01(musicVol()) * M.duck;
+  VP.updateMusicVolume = () => {
+    if (M.gain && ctx) M.gain.gain.setTargetAtTime(musicOut ? M.duck : mVol(), ctx.currentTime, 0.1);
+    if (M.el) M.el.volume = clamp01(mVol());
+  };
+  VP.duckMusic = (on) => { M.duck = on ? 0.3 : 1; VP.updateMusicVolume(); };
+  VP.playMusic = async (name) => {
+    if (M.name === name) return true;
+    VP.stopMusic();
+    const p = pack(); const url = p && p.music && p.music[name];
+    if (!url) return false;
+    M.name = name;
+    const buf = await getBuf(url);
+    if (M.name !== name) return true;
+    if (buf && ctx) {
+      try {
+        const s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = buf; s.loop = true; g.gain.value = musicOut ? M.duck : mVol();
+        s.connect(g); g.connect(musicOut || ctx.destination); s.start();
+        M.src = s; M.gain = g; return true;
+      } catch (e) { /* fall back */ }
+    }
+    try {
+      const a = new Audio(url); a.loop = true; a.volume = clamp01(mVol()); M.el = a;
+      const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+      return true;
+    } catch (e) { M.name = null; return false; }
+  };
+})();
+</script>
 <script>
 {
 'use strict';
@@ -415,7 +535,11 @@ const PH = {
     match: 'Chạm vào một số, rồi chạm vào đĩa có chừng ấy quả nhé!',
     sticker: 'Bé được một hình dán mới!',
     albumFull: 'Bé đã dán đủ cả bộ rồi! Đổi lấy phiếu bé ngoan nhé!',
-    ticket: 'Hoan hô! Bé có thêm một phiếu bé ngoan!'
+    ticket: 'Hoan hô! Bé có thêm một phiếu bé ngoan!',
+    p_rabbit: 'Thỏ con khen bé giỏi quá!', p_frog: 'Ếch xanh vỗ tay: đúng rồi!', p_bear: 'Gấu con nói: bé giỏi lắm!',
+    p_panda: 'Gấu trúc khen: hoan hô bé!', p_fox: 'Cáo con nói: tuyệt vời!', p_penguin: 'Chim cánh cụt nói: giỏi quá đi!',
+    p_chick: 'Gà con khen: bé đếm đúng rồi!', p_turtle: 'Rùa con nói: bé làm tốt lắm!', p_lion: 'Sư tử khen: bé thật là giỏi!',
+    p_owl: 'Cô Cú khen: đúng rồi, giỏi quá!', p_cat: 'Mèo con nói: hay quá!', p_dog: 'Cún con khen: bé giỏi ghê!'
   },
   en: {
     n1: 'one', n2: 'two', n3: 'three', n4: 'four', n5: 'five', n6: 'six', n7: 'seven', n8: 'eight', n9: 'nine', n10: 'ten',
@@ -433,10 +557,15 @@ const PH = {
     match: 'Tap a number, then tap the plate with that many!',
     sticker: 'You got a new sticker!',
     albumFull: 'The album is full! Swap it for a good kid ticket!',
-    ticket: 'Hooray! You got a good kid ticket!'
+    ticket: 'Hooray! You got a good kid ticket!',
+    p_rabbit: 'Bunny says: great job!', p_frog: "Froggy says: that's right!", p_bear: 'Little Bear says: well done!',
+    p_panda: 'Panda says: hooray!', p_fox: 'Little Fox says: awesome!', p_penguin: 'Penguin says: super!',
+    p_chick: 'Little Chick says: you counted right!', p_turtle: 'Turtle says: good work!', p_lion: 'Lion says: you are so clever!',
+    p_owl: 'Owl says: yes, well done!', p_cat: 'Kitty says: wonderful!', p_dog: 'Puppy says: great counting!'
   }
 };
-const CLIP_IDS = Object.keys(PH.vi);
+const CLIP_IDS = Object.keys(PH.vi).filter(k => !k.startsWith('p_')); // p_* animal lines come only from the bundled voice
+const hasPack = id => save.voice === 'auto' && !!PH[save.lang][id] && VP.has(save.lang, id);
 const CLIP_NOTE = {
   giveA: 'Đầu câu, ngay sau là con số', giveB: 'Cuối câu, ngay sau con số',
   findA: 'Đầu câu, ngay sau là con số', findB: 'Cuối câu, ngay sau con số',
@@ -461,7 +590,7 @@ const persistProfiles = () => store.set(PKEY, JSON.stringify(profiles));
 const curKid = () => profiles.list.find(p => p.id === profiles.active);
 const saveKey = id => 'socdem-save-' + (id || profiles.active);
 const faceKey = id => 'socdem-face-' + (id || profiles.active);
-function defaultSave() { return { done: {}, albums: [], tickets: 0, redeemed: 0, order: [], lang: 'vi', voice: 'auto', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
+function defaultSave() { return { done: {}, albums: [], tickets: 0, redeemed: 0, order: [], lang: 'vi', voice: 'auto', musicMode: 'track', voiceName: '', unlockAll: false, audio: { master: 0.9, music: 0.35, sfx: 0.7, voice: 1 } }; }
 function cleanSave(s) {
   const d = defaultSave();
   if (!s || typeof s !== 'object') return d;
@@ -481,7 +610,8 @@ function cleanSave(s) {
   const have = new Set(d.albums.flatMap(a => a.s));
   if (Array.isArray(s.order)) d.order = s.order.filter((k, i, a) => have.has(k) && a.lastIndexOf(k) === i).slice(-60);
   d.lang = s.lang === 'en' ? 'en' : 'vi';
-  d.voice = s.voice === 'off' ? 'off' : 'auto';
+  d.voice = s.voice === 'off' || s.voice === 'device' ? s.voice : 'auto';
+  d.musicMode = s.musicMode === 'gen' ? 'gen' : 'track';
   d.voiceName = typeof s.voiceName === 'string' ? s.voiceName.slice(0, 120) : '';
   d.unlockAll = !!s.unlockAll;
   if (s.audio && typeof s.audio === 'object') for (const k of Object.keys(d.audio)) { const v = +s.audio[k]; if (isFinite(v)) d.audio[k] = clamp(v, 0, 1); }
@@ -510,6 +640,7 @@ function audio() {
       ['music', 'sfx', 'voice'].forEach(k => { const g = actx.createGain(); g.connect(AUD.master); AUD.bus[k] = g; });
       AUD.musicDuck = actx.createGain(); AUD.musicDuck.connect(AUD.bus.music);
       applyVolumes();
+      VP.attach(actx, AUD.bus.voice, AUD.musicDuck);
     }
   }
   if (actx && actx.state === 'suspended') { try { actx.resume(); } catch (e) {} }
@@ -577,8 +708,11 @@ function musicTick() {
     music.step++; music.next += e;
   }
 }
+const useTrack = () => save.musicMode !== 'gen' && VP.musicNames().length > 0;
 function musicOn(on) {
   music.on = on;
+  if (on && useTrack() && audio()) { if (music.timer) { clearInterval(music.timer); music.timer = null; } VP.playMusic(VP.hasMusic('play') ? 'play' : VP.musicNames()[0]); return; }
+  VP.stopMusic();
   if (on && !music.timer && audio()) { music.next = actx.currentTime + 0.1; music.timer = setInterval(musicTick, 60); }
   if (!on && music.timer) { clearInterval(music.timer); music.timer = null; }
 }
@@ -636,6 +770,7 @@ async function getClip(id) {
 }
 let curSrc = null, sayTok = 0;
 function hush() {
+  VP.stop();
   if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
@@ -684,8 +819,12 @@ async function say(ids) {
       const c = await getClip(ids[i]);
       if (c && tok === sayTok) { await playClip(c, tok); i++; continue; }
     }
+    if (hasPack(ids[i])) {
+      if (await VP.play(save.lang, ids[i])) { i++; continue; }
+      if (tok !== sayTok) return false;
+    }
     let j = i; const parts = [];
-    while (j < ids.length && (j === i || !hasRec(ids[j]))) { parts.push(phr(ids[j])); j++; }
+    while (j < ids.length && (j === i || (!hasRec(ids[j]) && !hasPack(ids[j])))) { parts.push(phr(ids[j])); j++; }
     await speakText(parts.filter(Boolean).join(' '), tok);
     i = j;
   }
@@ -945,7 +1084,8 @@ function renderHomeNote() {
   const n = $('homeNote'); if (!n) return;
   const ids = CLIP_IDS.filter(id => PH[save.lang][id]), got = ids.filter(hasRec).length;
   const v = window.speechSynthesis && devVoice(save.lang);
-  const show = got < ids.length && (!v || got === 0) && save.voice !== 'off';
+  const packed = ids.filter(id => hasRec(id) || hasPack(id)).length;
+  const show = packed < ids.length && got < ids.length && (!v || got === 0) && save.voice !== 'off';
   n.hidden = !show;
   if (show) n.textContent = v
     ? 'Dành cho phụ huynh: game đang dùng giọng đọc của máy, có thể đọc chưa chuẩn. Giữ nút bánh răng 2 giây, vào Giọng nói để thu giọng của bạn.'
@@ -1137,12 +1277,14 @@ const CHEER_ANIMALS = [
   { k: 'cat', e: '🐱' }, { k: 'dog', e: '🐶' }
 ];
 let lastCheer = -1, cheerT = 0;
+// the animal speaks its own line when Chris's clip (or a parent recording) for it exists
+const animalLine = k => !!PH[save.lang]['p_' + k] && (hasRec('p_' + k) || hasPack('p_' + k));
 function showCheer(praiseId) {
   let i; do { i = randi(0, CHEER_ANIMALS.length - 1); } while (i === lastCheer && CHEER_ANIMALS.length > 1);
   lastCheer = i;
   const a = CHEER_ANIMALS[i], box = $('cheer');
   box.querySelector('.ani').textContent = a.e;
-  box.querySelector('.txt').textContent = phr(praiseId);
+  box.querySelector('.txt').textContent = animalLine(a.k) ? phr('p_' + a.k) : phr(praiseId);
   box.dataset.animal = a.k; box.dataset.praise = praiseId;
   box.classList.remove('on'); void box.offsetWidth; box.classList.add('on');
   clearTimeout(cheerT); cheerT = setTimeout(() => box.classList.remove('on'), 2200 * SPEED);
@@ -1154,7 +1296,7 @@ async function roundDone(tok, extra) {
   hero.happyUntil = performance.now() + 1600;
   sfx.good();
   G.play.querySelectorAll('.it').forEach((e, i) => setTimeout(() => { e.classList.remove('jump'); void e.offsetWidth; e.classList.add('jump'); }, i * 50 * SPEED));
-  const pr = praise(); showCheer(pr);
+  let pr = praise(); const ak = showCheer(pr); if (animalLine(ak)) pr = 'p_' + ak;
   await say(extra ? extra.concat([pr]) : [pr]);
   await sleep(400);
   if (tok !== G.tok) return;
@@ -1539,7 +1681,7 @@ document.querySelectorAll('#pTabs button').forEach(b => b.onclick = () => {
 });
 function renderParent() {
   renderKidList(); renderVoiceInfo(); renderVoiceList();
-  $('selLang').value = save.lang; $('selVoice').value = save.voice; guide.i = -1; renderGuide();
+  $('selLang').value = save.lang; $('selVoice').value = save.voice; $('selMusic').value = save.musicMode; guide.i = -1; renderGuide();
   document.querySelectorAll('#pb-sound input').forEach(i => { i.value = save.audio[i.dataset.a]; });
   $('chkUnlock').checked = save.unlockAll;
   renderProg(); faceEd.img = null; $('faceSave').disabled = true; $('faceMsg').textContent = ''; drawFaceEditor();
@@ -1589,7 +1731,8 @@ $('kidAdd').onclick = () => {
   const inp = $('kidname-' + p.id); if (inp) { inp.focus(); inp.select(); }
 };
 $('selLang').onchange = e => { stopRec(true); save.lang = e.target.value === 'en' ? 'en' : 'vi'; save.voiceName = ''; persist(); renderVoiceInfo(); renderVoiceList(); guide.i = -1; renderGuide(); };
-$('selVoice').onchange = e => { save.voice = e.target.value === 'off' ? 'off' : 'auto'; persist(); renderVoiceInfo(); };
+$('selMusic').onchange = e => { save.musicMode = e.target.value === 'gen' ? 'gen' : 'track'; persist(); };
+$('selVoice').onchange = e => { save.voice = ['off', 'device'].includes(e.target.value) ? e.target.value : 'auto'; persist(); renderVoiceInfo(); };
 $('selDevVoice').onchange = e => { save.voiceName = String(e.target.value || '').slice(0, 120); persist(); renderVoiceInfo(); audio(); say(['hello']); };
 document.querySelectorAll('#pb-sound input').forEach(i => i.oninput = () => { save.audio[i.dataset.a] = clamp(+i.value, 0, 1); applyVolumes(); persist(); });
 document.querySelectorAll('#pb-sound input').forEach(i => i.onchange = () => { audio(); if (i.dataset.a === 'voice') say(['good1']); else sfx.good(); });
@@ -1603,6 +1746,8 @@ function renderVoiceInfo() {
   const lines = [];
   const n = CLIP_IDS.filter(id => PH[lang][id] && recIndex.has(recKey(lang, id))).length, tot = CLIP_IDS.filter(id => PH[lang][id]).length;
   lines.push(`Giọng bạn đã thu: ${n}/${tot} câu.`);
+  const pk = CLIP_IDS.filter(id => PH[lang][id] && VP.has(lang, id)).length;
+  if (pk) lines.push(`Giọng của bố có sẵn trong game: ${pk}/${tot} câu. Câu bạn tự thu sẽ được dùng trước.`);
   lines.push(v ? `Giọng ${ln} của máy đang dùng: ${esc(v.name)}.` : `Máy hoặc trình duyệt này chưa có giọng đọc ${ln}.`);
   if (lang === 'vi') lines.push('Giọng máy đọc tiếng Việt thường chưa chuẩn. Nếu muốn dùng giọng máy: trên Windows, mở trang game bằng Microsoft Edge, thường có giọng tiếng Việt tự nhiên (HoaiMy, NamMinh); trên iPhone, iPad, tải giọng tiếng Việt trong Cài đặt, Trợ năng, Nội dung được đọc.');
   box.innerHTML = lines.join('<br>');

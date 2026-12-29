@@ -263,6 +263,7 @@ select{font:inherit;font-size:16px;padding:8px 10px;border-radius:10px;border:2p
     </div>
   </div>
 </div>
+<script src="assets/manifest.js"></script>
 <script>
 /* Generated from voice-lines.json (same list). Do not rename ids: clips are keyed by id. */
 window.TT_DATA = {
@@ -917,6 +918,7 @@ window.TT_DATA = {
 }
 ]
 };
+
 </script>
 <script>
 /* Sóc Con Bé Tí: tap-and-listen game for 2-3 year olds (VI + EN). Original art and music. */
@@ -1099,6 +1101,7 @@ async function fetchBuf(url) {
   const b = await pr; if (!b) BUNDLE.cache.delete(url);
   return b;
 }
+const FILE_PAGE = /^file:/i.test(location.protocol);
 const clipUrl = (lang, id) => `assets/clips/${lang}/${id}.${BUNDLE.ext}`;
 
 /* ----- gentle generative music: short plucked notes only ----- */
@@ -1145,6 +1148,10 @@ async function setMusic(theme) {
       const s = actx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(AUD.musicDuck);
       try { s.start(); music.src = s; return; } catch (e) {}
     }
+    if (!buf && FILE_PAGE && music.theme === theme && music.on) {
+      const a = new Audio(`assets/music/${theme}.${BUNDLE.ext}`); a.loop = true; a.volume = clamp(save.audio.master * save.audio.music * 0.8, 0, 1);
+      music.el = a; try { const p = a.play(); if (p && p.catch) p.catch(() => {}); return; } catch (e) {}
+    }
     if (music.theme !== theme || !music.on) return;
   }
   music.next = actx.currentTime + 0.1; music.step = 0;
@@ -1154,6 +1161,7 @@ function stopMusic() {
   music.on = false;
   if (music.timer) { clearInterval(music.timer); music.timer = null; }
   if (music.src) { try { music.src.stop(); } catch (e) {} music.src = null; }
+  if (music.el) { try { music.el.pause(); } catch (e) {} music.el = null; }
 }
 function duck(on) { if (actx) AUD.musicDuck.gain.setTargetAtTime(on ? 0.22 : 1, actx.currentTime, 0.1); }
 document.addEventListener('visibilitychange', () => {
@@ -1173,7 +1181,7 @@ function devVoice(lang) {
   const pool = pref.length ? pref : vs;
   return pool.find(v => /natural|neural|online|premium|enhanced/i.test(v.name)) || pool.find(v => v.localService) || pool[0];
 }
-if (window.speechSynthesis) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} }
+if (window.speechSynthesis) { setTimeout(loadVoices, 0); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} } // deferred: the voice panel code below must load first
 const recKey = (lang, id) => 'beti-voice-' + lang + '-' + id;
 const recIndex = new Set(store.keys().filter(k => k && k.startsWith('beti-voice-')));
 const hasRec = (lang, id) => recIndex.has(recKey(lang, id));
@@ -1204,16 +1212,25 @@ function trimClip(buf) {
 async function getBundle(lang, id) {
   if (!hasBundle(lang, id)) return null;
   const buf = await fetchBuf(clipUrl(lang, id));
-  return buf ? { buf, start: 0, dur: buf.duration } : null;
+  if (buf) return { buf, start: 0, dur: buf.duration };
+  // a file opened straight from the computer cannot fetch: play through an <audio> element
+  return FILE_PAGE ? { url: clipUrl(lang, id) } : null;
 }
 let curSrc = null, sayTok = 0;
 function hush() {
-  if (curSrc) { try { curSrc.stop(); } catch (e) {} curSrc = null; }
+  if (curSrc) { try { curSrc.stop ? curSrc.stop() : curSrc.pause(); } catch (e) {} curSrc = null; }
   try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
 }
 function playClip(c, tok) {
   return new Promise(res => {
     if (tok !== sayTok) return res();
+    if (c.url) {
+      const a = new Audio(c.url); a.volume = clamp(save.audio.master * save.audio.voice, 0, 1);
+      let done = false; const fin = () => { if (!done) { done = true; clearTimeout(to); if (curSrc === a) curSrc = null; res(); } };
+      a.onended = fin; a.onerror = fin; const to = setTimeout(fin, 8000); curSrc = a;
+      try { const p = a.play(); if (p && p.catch) p.catch(fin); } catch (e) { fin(); }
+      return;
+    }
     const s = actx.createBufferSource(); s.buffer = c.buf; s.connect(AUD.bus.voice);
     let done = false; const fin = () => { if (!done) { done = true; clearTimeout(to); if (curSrc === s) curSrc = null; res(); } };
     s.onended = fin; const to = setTimeout(fin, (c.dur + 0.4) * 1000);
@@ -1818,7 +1835,7 @@ $('kidAdd').onclick = () => {
 };
 /* voice info, recording */
 let recLang = 'vi';
-const recIds = () => Object.keys(LINES).filter(id => LINES[id].parentRec);
+function recIds() { return Object.keys(LINES).filter(id => LINES[id].parentRec); }
 function renderVoiceInfo() {
   const box = $('voiceInfo'); if (!box) return;
   const lines = [];
@@ -2012,6 +2029,7 @@ drawBG(); loadFace(); renderKids(); renderTopics(); loadManifest();
 requestAnimationFrame(frame);
 if (TEST) window.__tt = { G, REW, BUNDLE, LINES, TRACE, profiles, get save() { return save; }, say, show, startTopic, startRound, buildPlan, switchKid, openParent, closeParent, startRec, stopRec, expand, music, setMusic, recIndex, renderVoiceInfo, loadManifest };
 }
+
 </script>
 </body>
 </html>

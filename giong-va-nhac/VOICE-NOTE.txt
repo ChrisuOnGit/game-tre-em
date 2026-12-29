@@ -1,0 +1,10 @@
+Giọng đọc / Voice clips
+
+Các đoạn giọng đọc trong thư mục assets/voice và assets/clips của mỗi game được tạo bằng
+VieNeu-TTS v3 Turbo (giấy phép Apache 2.0), nhân bản từ đoạn ghi âm giọng của Chris, với sự đồng ý
+của Chris, chỉ để dùng trong các game này. Mô hình chèn sẵn một dấu nhận biết không nghe thấy
+(watermark) vào âm thanh. File ghi âm gốc và mô hình không được đưa lên kho mã.
+
+Clips were generated with VieNeu-TTS v3 Turbo (Apache 2.0), cloned from Chris's own recording with
+his consent, for use in these games only. The model adds an inaudible watermark. The raw recording
+and the model are not stored in the repository.

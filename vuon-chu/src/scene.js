@@ -56,16 +56,17 @@
   VC.decorStop = () => { clearInterval(decorTimer); };
 
   // ---------- Chuỗi / combo và Cô Ong ----------
-  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!'] };
+  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!', 'Cô Ong khen bé đấy!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!', 'Little Bee says well done!'] };
   let cheerT = 0;
   VC.cheer = (n, lang) => {
     const en = lang === 'en'; let el = document.querySelector('.cheer');
     if (!el) { el = document.createElement('div'); el.className = 'cheer'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    const label = en ? `Combo x${n}!` : `Chuỗi ${n}!`; const msg = CHEER[en ? 'en' : 'vi'][Math.floor(Math.random() * 5)];
+    const label = en ? `Combo x${n}!` : `Chuỗi ${n}!`; const list = CHEER[en ? 'en' : 'vi'], msg = list[Math.floor(Math.random() * list.length)];
     el.innerHTML = `<div class="bubble"><b>${esc(label)}</b> ${esc(msg)}</div>${VC.bee(ED === 'phone' ? 64 : 84)}`;
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
     clearTimeout(cheerT); cheerT = setTimeout(() => el.classList.remove('on'), 2200);
     VC.fx('streak');
+    return msg;
   };
   VC.isCheerStep = (n) => n === 3 || n === 5 || n === 7 || (n >= 10 && n % 5 === 0);
 

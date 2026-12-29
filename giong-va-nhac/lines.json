@@ -1,0 +1,5721 @@
+[
+{
+"game": "toddler",
+"lang": "vi",
+"key": "hello",
+"text": "Chào bé! Mình chơi với Sóc Con nhé!",
+"out": "toddler-game/assets/clips/vi/hello.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "hello",
+"text": "Hi there! Let's play with Little Squirrel!",
+"out": "toddler-game/assets/clips/en/hello.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "t_colors",
+"text": "Màu sắc!",
+"out": "toddler-game/assets/clips/vi/t_colors.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "t_colors",
+"text": "Colors!",
+"out": "toddler-game/assets/clips/en/t_colors.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "t_animals",
+"text": "Con vật!",
+"out": "toddler-game/assets/clips/vi/t_animals.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "t_animals",
+"text": "Animals!",
+"out": "toddler-game/assets/clips/en/t_animals.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "t_shapes",
+"text": "Các hình!",
+"out": "toddler-game/assets/clips/vi/t_shapes.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "t_shapes",
+"text": "Shapes!",
+"out": "toddler-game/assets/clips/en/t_shapes.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "t_count",
+"text": "Đếm số!",
+"out": "toddler-game/assets/clips/vi/t_count.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "t_count",
+"text": "Counting!",
+"out": "toddler-game/assets/clips/en/t_count.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_red",
+"text": "Màu đỏ!",
+"out": "toddler-game/assets/clips/vi/c_red.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_red",
+"text": "Red!",
+"out": "toddler-game/assets/clips/en/c_red.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_yellow",
+"text": "Màu vàng!",
+"out": "toddler-game/assets/clips/vi/c_yellow.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_yellow",
+"text": "Yellow!",
+"out": "toddler-game/assets/clips/en/c_yellow.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_blue",
+"text": "Màu xanh dương!",
+"out": "toddler-game/assets/clips/vi/c_blue.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_blue",
+"text": "Blue!",
+"out": "toddler-game/assets/clips/en/c_blue.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_green",
+"text": "Màu xanh lá cây!",
+"out": "toddler-game/assets/clips/vi/c_green.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_green",
+"text": "Green!",
+"out": "toddler-game/assets/clips/en/c_green.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_orange",
+"text": "Màu cam!",
+"out": "toddler-game/assets/clips/vi/c_orange.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_orange",
+"text": "Orange!",
+"out": "toddler-game/assets/clips/en/c_orange.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_purple",
+"text": "Màu tím!",
+"out": "toddler-game/assets/clips/vi/c_purple.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_purple",
+"text": "Purple!",
+"out": "toddler-game/assets/clips/en/c_purple.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_pink",
+"text": "Màu hồng!",
+"out": "toddler-game/assets/clips/vi/c_pink.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_pink",
+"text": "Pink!",
+"out": "toddler-game/assets/clips/en/c_pink.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "c_brown",
+"text": "Màu nâu!",
+"out": "toddler-game/assets/clips/vi/c_brown.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "c_brown",
+"text": "Brown!",
+"out": "toddler-game/assets/clips/en/c_brown.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_red",
+"text": "Đâu là màu đỏ?",
+"out": "toddler-game/assets/clips/vi/f_c_red.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_red",
+"text": "Where is red?",
+"out": "toddler-game/assets/clips/en/f_c_red.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_yellow",
+"text": "Đâu là màu vàng?",
+"out": "toddler-game/assets/clips/vi/f_c_yellow.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_yellow",
+"text": "Where is yellow?",
+"out": "toddler-game/assets/clips/en/f_c_yellow.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_blue",
+"text": "Đâu là màu xanh dương?",
+"out": "toddler-game/assets/clips/vi/f_c_blue.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_blue",
+"text": "Where is blue?",
+"out": "toddler-game/assets/clips/en/f_c_blue.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_green",
+"text": "Đâu là màu xanh lá cây?",
+"out": "toddler-game/assets/clips/vi/f_c_green.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_green",
+"text": "Where is green?",
+"out": "toddler-game/assets/clips/en/f_c_green.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_orange",
+"text": "Đâu là màu cam?",
+"out": "toddler-game/assets/clips/vi/f_c_orange.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_orange",
+"text": "Where is orange?",
+"out": "toddler-game/assets/clips/en/f_c_orange.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_purple",
+"text": "Đâu là màu tím?",
+"out": "toddler-game/assets/clips/vi/f_c_purple.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_purple",
+"text": "Where is purple?",
+"out": "toddler-game/assets/clips/en/f_c_purple.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_pink",
+"text": "Đâu là màu hồng?",
+"out": "toddler-game/assets/clips/vi/f_c_pink.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_pink",
+"text": "Where is pink?",
+"out": "toddler-game/assets/clips/en/f_c_pink.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_c_brown",
+"text": "Đâu là màu nâu?",
+"out": "toddler-game/assets/clips/vi/f_c_brown.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_c_brown",
+"text": "Where is brown?",
+"out": "toddler-game/assets/clips/en/f_c_brown.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_cat",
+"text": "Con mèo!",
+"out": "toddler-game/assets/clips/vi/a_cat.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_cat",
+"text": "Cat!",
+"out": "toddler-game/assets/clips/en/a_cat.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_dog",
+"text": "Con chó!",
+"out": "toddler-game/assets/clips/vi/a_dog.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_dog",
+"text": "Dog!",
+"out": "toddler-game/assets/clips/en/a_dog.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_chicken",
+"text": "Con gà!",
+"out": "toddler-game/assets/clips/vi/a_chicken.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_chicken",
+"text": "Chicken!",
+"out": "toddler-game/assets/clips/en/a_chicken.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_duck",
+"text": "Con vịt!",
+"out": "toddler-game/assets/clips/vi/a_duck.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_duck",
+"text": "Duck!",
+"out": "toddler-game/assets/clips/en/a_duck.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_cow",
+"text": "Con bò!",
+"out": "toddler-game/assets/clips/vi/a_cow.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_cow",
+"text": "Cow!",
+"out": "toddler-game/assets/clips/en/a_cow.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_sheep",
+"text": "Con cừu!",
+"out": "toddler-game/assets/clips/vi/a_sheep.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_sheep",
+"text": "Sheep!",
+"out": "toddler-game/assets/clips/en/a_sheep.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_horse",
+"text": "Con ngựa!",
+"out": "toddler-game/assets/clips/vi/a_horse.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_horse",
+"text": "Horse!",
+"out": "toddler-game/assets/clips/en/a_horse.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_frog",
+"text": "Con ếch!",
+"out": "toddler-game/assets/clips/vi/a_frog.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_frog",
+"text": "Frog!",
+"out": "toddler-game/assets/clips/en/a_frog.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_monkey",
+"text": "Con khỉ!",
+"out": "toddler-game/assets/clips/vi/a_monkey.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_monkey",
+"text": "Monkey!",
+"out": "toddler-game/assets/clips/en/a_monkey.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "a_elephant",
+"text": "Con voi!",
+"out": "toddler-game/assets/clips/vi/a_elephant.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "a_elephant",
+"text": "Elephant!",
+"out": "toddler-game/assets/clips/en/a_elephant.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_cat",
+"text": "Meo meo!",
+"out": "toddler-game/assets/clips/vi/s_cat.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_cat",
+"text": "Meow meow!",
+"out": "toddler-game/assets/clips/en/s_cat.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_dog",
+"text": "Gâu gâu!",
+"out": "toddler-game/assets/clips/vi/s_dog.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_dog",
+"text": "Woof woof!",
+"out": "toddler-game/assets/clips/en/s_dog.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_chicken",
+"text": "Ò ó o!",
+"out": "toddler-game/assets/clips/vi/s_chicken.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_chicken",
+"text": "Cluck cluck!",
+"out": "toddler-game/assets/clips/en/s_chicken.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_duck",
+"text": "Cạp cạp!",
+"out": "toddler-game/assets/clips/vi/s_duck.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_duck",
+"text": "Quack quack!",
+"out": "toddler-game/assets/clips/en/s_duck.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_cow",
+"text": "Ụm bò!",
+"out": "toddler-game/assets/clips/vi/s_cow.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_cow",
+"text": "Moo!",
+"out": "toddler-game/assets/clips/en/s_cow.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_sheep",
+"text": "Be be!",
+"out": "toddler-game/assets/clips/vi/s_sheep.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_sheep",
+"text": "Baa baa!",
+"out": "toddler-game/assets/clips/en/s_sheep.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_horse",
+"text": "Hí hí!",
+"out": "toddler-game/assets/clips/vi/s_horse.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_horse",
+"text": "Neigh!",
+"out": "toddler-game/assets/clips/en/s_horse.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_frog",
+"text": "Ộp ộp!",
+"out": "toddler-game/assets/clips/vi/s_frog.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_frog",
+"text": "Ribbit!",
+"out": "toddler-game/assets/clips/en/s_frog.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_monkey",
+"text": "Khẹc khẹc!",
+"out": "toddler-game/assets/clips/vi/s_monkey.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_monkey",
+"text": "Ooh ooh ah ah!",
+"out": "toddler-game/assets/clips/en/s_monkey.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "s_elephant",
+"text": "Voi giơ vòi lên nè!",
+"out": "toddler-game/assets/clips/vi/s_elephant.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "s_elephant",
+"text": "Toot toot!",
+"out": "toddler-game/assets/clips/en/s_elephant.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_cat",
+"text": "Đâu là con mèo?",
+"out": "toddler-game/assets/clips/vi/f_a_cat.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_cat",
+"text": "Where is the cat?",
+"out": "toddler-game/assets/clips/en/f_a_cat.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_dog",
+"text": "Đâu là con chó?",
+"out": "toddler-game/assets/clips/vi/f_a_dog.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_dog",
+"text": "Where is the dog?",
+"out": "toddler-game/assets/clips/en/f_a_dog.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_chicken",
+"text": "Đâu là con gà?",
+"out": "toddler-game/assets/clips/vi/f_a_chicken.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_chicken",
+"text": "Where is the chicken?",
+"out": "toddler-game/assets/clips/en/f_a_chicken.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_duck",
+"text": "Đâu là con vịt?",
+"out": "toddler-game/assets/clips/vi/f_a_duck.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_duck",
+"text": "Where is the duck?",
+"out": "toddler-game/assets/clips/en/f_a_duck.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_cow",
+"text": "Đâu là con bò?",
+"out": "toddler-game/assets/clips/vi/f_a_cow.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_cow",
+"text": "Where is the cow?",
+"out": "toddler-game/assets/clips/en/f_a_cow.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_sheep",
+"text": "Đâu là con cừu?",
+"out": "toddler-game/assets/clips/vi/f_a_sheep.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_sheep",
+"text": "Where is the sheep?",
+"out": "toddler-game/assets/clips/en/f_a_sheep.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_horse",
+"text": "Đâu là con ngựa?",
+"out": "toddler-game/assets/clips/vi/f_a_horse.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_horse",
+"text": "Where is the horse?",
+"out": "toddler-game/assets/clips/en/f_a_horse.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_frog",
+"text": "Đâu là con ếch?",
+"out": "toddler-game/assets/clips/vi/f_a_frog.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_frog",
+"text": "Where is the frog?",
+"out": "toddler-game/assets/clips/en/f_a_frog.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_monkey",
+"text": "Đâu là con khỉ?",
+"out": "toddler-game/assets/clips/vi/f_a_monkey.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_monkey",
+"text": "Where is the monkey?",
+"out": "toddler-game/assets/clips/en/f_a_monkey.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_a_elephant",
+"text": "Đâu là con voi?",
+"out": "toddler-game/assets/clips/vi/f_a_elephant.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_a_elephant",
+"text": "Where is the elephant?",
+"out": "toddler-game/assets/clips/en/f_a_elephant.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "h_circle",
+"text": "Hình tròn!",
+"out": "toddler-game/assets/clips/vi/h_circle.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "h_circle",
+"text": "Circle!",
+"out": "toddler-game/assets/clips/en/h_circle.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "h_square",
+"text": "Hình vuông!",
+"out": "toddler-game/assets/clips/vi/h_square.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "h_square",
+"text": "Square!",
+"out": "toddler-game/assets/clips/en/h_square.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "h_triangle",
+"text": "Hình tam giác!",
+"out": "toddler-game/assets/clips/vi/h_triangle.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "h_triangle",
+"text": "Triangle!",
+"out": "toddler-game/assets/clips/en/h_triangle.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "h_star",
+"text": "Ngôi sao!",
+"out": "toddler-game/assets/clips/vi/h_star.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "h_star",
+"text": "Star!",
+"out": "toddler-game/assets/clips/en/h_star.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "h_heart",
+"text": "Trái tim!",
+"out": "toddler-game/assets/clips/vi/h_heart.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "h_heart",
+"text": "Heart!",
+"out": "toddler-game/assets/clips/en/h_heart.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_h_circle",
+"text": "Đâu là hình tròn?",
+"out": "toddler-game/assets/clips/vi/f_h_circle.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_h_circle",
+"text": "Where is the circle?",
+"out": "toddler-game/assets/clips/en/f_h_circle.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_h_square",
+"text": "Đâu là hình vuông?",
+"out": "toddler-game/assets/clips/vi/f_h_square.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_h_square",
+"text": "Where is the square?",
+"out": "toddler-game/assets/clips/en/f_h_square.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_h_triangle",
+"text": "Đâu là hình tam giác?",
+"out": "toddler-game/assets/clips/vi/f_h_triangle.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_h_triangle",
+"text": "Where is the triangle?",
+"out": "toddler-game/assets/clips/en/f_h_triangle.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_h_star",
+"text": "Đâu là ngôi sao?",
+"out": "toddler-game/assets/clips/vi/f_h_star.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_h_star",
+"text": "Where is the star?",
+"out": "toddler-game/assets/clips/en/f_h_star.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_h_heart",
+"text": "Đâu là trái tim?",
+"out": "toddler-game/assets/clips/vi/f_h_heart.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_h_heart",
+"text": "Where is the heart?",
+"out": "toddler-game/assets/clips/en/f_h_heart.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "n1",
+"text": "Một!",
+"out": "toddler-game/assets/clips/vi/n1.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "n1",
+"text": "One!",
+"out": "toddler-game/assets/clips/en/n1.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "n2",
+"text": "Hai!",
+"out": "toddler-game/assets/clips/vi/n2.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "n2",
+"text": "Two!",
+"out": "toddler-game/assets/clips/en/n2.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "n3",
+"text": "Ba!",
+"out": "toddler-game/assets/clips/vi/n3.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "n3",
+"text": "Three!",
+"out": "toddler-game/assets/clips/en/n3.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "tot1",
+"text": "Có một quả!",
+"out": "toddler-game/assets/clips/vi/tot1.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "tot1",
+"text": "That's one!",
+"out": "toddler-game/assets/clips/en/tot1.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "tot2",
+"text": "Có hai quả!",
+"out": "toddler-game/assets/clips/vi/tot2.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "tot2",
+"text": "That's two!",
+"out": "toddler-game/assets/clips/en/tot2.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "tot3",
+"text": "Có ba quả!",
+"out": "toddler-game/assets/clips/vi/tot3.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "tot3",
+"text": "That's three!",
+"out": "toddler-game/assets/clips/en/tot3.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_n1",
+"text": "Chỗ nào có một quả?",
+"out": "toddler-game/assets/clips/vi/f_n1.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_n1",
+"text": "Where is one?",
+"out": "toddler-game/assets/clips/en/f_n1.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_n2",
+"text": "Chỗ nào có hai quả?",
+"out": "toddler-game/assets/clips/vi/f_n2.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_n2",
+"text": "Where are two?",
+"out": "toddler-game/assets/clips/en/f_n2.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "f_n3",
+"text": "Chỗ nào có ba quả?",
+"out": "toddler-game/assets/clips/vi/f_n3.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "f_n3",
+"text": "Where are three?",
+"out": "toddler-game/assets/clips/en/f_n3.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "count_tap",
+"text": "Bé chạm vào để đếm nhé!",
+"out": "toddler-game/assets/clips/vi/count_tap.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "count_tap",
+"text": "Tap to count!",
+"out": "toddler-game/assets/clips/en/count_tap.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "q_where",
+"text": "Đâu là",
+"out": "toddler-game/assets/clips/vi/q_where.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "q_where",
+"text": "Where is",
+"out": "toddler-game/assets/clips/en/q_where.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "q_where_the",
+"text": "Đâu là",
+"out": "toddler-game/assets/clips/vi/q_where_the.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "q_where_the",
+"text": "Where is the",
+"out": "toddler-game/assets/clips/en/q_where_the.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "tap_me",
+"text": "Bé chạm vào đây nhé!",
+"out": "toddler-game/assets/clips/vi/tap_me.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "tap_me",
+"text": "Tap here!",
+"out": "toddler-game/assets/clips/en/tap_me.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "hint",
+"text": "Đây nè!",
+"out": "toddler-game/assets/clips/vi/hint.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "hint",
+"text": "Here it is!",
+"out": "toddler-game/assets/clips/en/hint.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "good1",
+"text": "Giỏi quá!",
+"out": "toddler-game/assets/clips/vi/good1.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "good1",
+"text": "Great job!",
+"out": "toddler-game/assets/clips/en/good1.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "good2",
+"text": "Đúng rồi!",
+"out": "toddler-game/assets/clips/vi/good2.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "good2",
+"text": "That's right!",
+"out": "toddler-game/assets/clips/en/good2.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "good3",
+"text": "Hoan hô!",
+"out": "toddler-game/assets/clips/vi/good3.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "good3",
+"text": "Hooray!",
+"out": "toddler-game/assets/clips/en/good3.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "good4",
+"text": "Bé giỏi lắm!",
+"out": "toddler-game/assets/clips/vi/good4.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "good4",
+"text": "Well done!",
+"out": "toddler-game/assets/clips/en/good4.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "good5",
+"text": "Tuyệt vời!",
+"out": "toddler-game/assets/clips/vi/good5.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "good5",
+"text": "Wonderful!",
+"out": "toddler-game/assets/clips/en/good5.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "good6",
+"text": "Đúng rồi, giỏi quá!",
+"out": "toddler-game/assets/clips/vi/good6.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "good6",
+"text": "Yes! Good job!",
+"out": "toddler-game/assets/clips/en/good6.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "balloons",
+"text": "Bóng bay nè! Bé chạm vào bóng nhé!",
+"out": "toddler-game/assets/clips/vi/balloons.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "balloons",
+"text": "Balloons! Tap the balloons!",
+"out": "toddler-game/assets/clips/en/balloons.mp3"
+},
+{
+"game": "toddler",
+"lang": "vi",
+"key": "bye",
+"text": "Hẹn gặp lại bé nhé!",
+"out": "toddler-game/assets/clips/vi/bye.mp3"
+},
+{
+"game": "toddler",
+"lang": "en",
+"key": "bye",
+"text": "See you soon!",
+"out": "toddler-game/assets/clips/en/bye.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n1",
+"text": "một",
+"out": "counting-game/assets/voice/vi/n1.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n2",
+"text": "hai",
+"out": "counting-game/assets/voice/vi/n2.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n3",
+"text": "ba",
+"out": "counting-game/assets/voice/vi/n3.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n4",
+"text": "bốn",
+"out": "counting-game/assets/voice/vi/n4.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n5",
+"text": "năm",
+"out": "counting-game/assets/voice/vi/n5.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n6",
+"text": "sáu",
+"out": "counting-game/assets/voice/vi/n6.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n7",
+"text": "bảy",
+"out": "counting-game/assets/voice/vi/n7.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n8",
+"text": "tám",
+"out": "counting-game/assets/voice/vi/n8.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n9",
+"text": "chín",
+"out": "counting-game/assets/voice/vi/n9.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "n10",
+"text": "mười",
+"out": "counting-game/assets/voice/vi/n10.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "hello",
+"text": "Chào bé! Cùng đếm quả với Sóc Con nhé!",
+"out": "counting-game/assets/voice/vi/hello.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "count",
+"text": "Chạm vào từng quả để đếm nhé!",
+"out": "counting-game/assets/voice/vi/count.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "howmany",
+"text": "Có bao nhiêu quả? Chạm vào số đúng nhé!",
+"out": "counting-game/assets/voice/vi/howmany.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "giveA",
+"text": "Bé hãy hái cho Sóc",
+"out": "counting-game/assets/voice/vi/giveA.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "giveB",
+"text": "quả nhé, rồi chạm vào dấu tích.",
+"out": "counting-game/assets/voice/vi/giveB.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "more",
+"text": "Bên nào nhiều quả hơn?",
+"out": "counting-game/assets/voice/vi/more.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "less",
+"text": "Bên nào ít quả hơn?",
+"out": "counting-game/assets/voice/vi/less.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "findA",
+"text": "Tìm đĩa có",
+"out": "counting-game/assets/voice/vi/findA.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "findB",
+"text": "quả nhé!",
+"out": "counting-game/assets/voice/vi/findB.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "addone",
+"text": "Thêm một quả nữa! Bây giờ có bao nhiêu quả?",
+"out": "counting-game/assets/voice/vi/addone.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "takeone",
+"text": "Sóc ăn mất một quả rồi! Còn lại bao nhiêu quả?",
+"out": "counting-game/assets/voice/vi/takeone.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "thereA",
+"text": "Có",
+"out": "counting-game/assets/voice/vi/thereA.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "thereB",
+"text": "quả.",
+"out": "counting-game/assets/voice/vi/thereB.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "good1",
+"text": "Giỏi quá!",
+"out": "counting-game/assets/voice/vi/good1.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "good2",
+"text": "Đúng rồi!",
+"out": "counting-game/assets/voice/vi/good2.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "good3",
+"text": "Hoan hô!",
+"out": "counting-game/assets/voice/vi/good3.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "try",
+"text": "Thử lại nhé!",
+"out": "counting-game/assets/voice/vi/try.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "letcount",
+"text": "Mình cùng đếm nhé.",
+"out": "counting-game/assets/voice/vi/letcount.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "match",
+"text": "Chạm vào một số, rồi chạm vào đĩa có chừng ấy quả nhé!",
+"out": "counting-game/assets/voice/vi/match.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "sticker",
+"text": "Bé được một hình dán mới!",
+"out": "counting-game/assets/voice/vi/sticker.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "albumFull",
+"text": "Bé đã dán đủ cả bộ rồi! Đổi lấy phiếu bé ngoan nhé!",
+"out": "counting-game/assets/voice/vi/albumFull.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "ticket",
+"text": "Hoan hô! Bé có thêm một phiếu bé ngoan!",
+"out": "counting-game/assets/voice/vi/ticket.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_rabbit",
+"text": "Thỏ con khen bé giỏi quá!",
+"out": "counting-game/assets/voice/vi/p_rabbit.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_frog",
+"text": "Ếch xanh vỗ tay: đúng rồi!",
+"out": "counting-game/assets/voice/vi/p_frog.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_bear",
+"text": "Gấu con nói: bé giỏi lắm!",
+"out": "counting-game/assets/voice/vi/p_bear.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_panda",
+"text": "Gấu trúc khen: hoan hô bé!",
+"out": "counting-game/assets/voice/vi/p_panda.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_fox",
+"text": "Cáo con nói: tuyệt vời!",
+"out": "counting-game/assets/voice/vi/p_fox.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_penguin",
+"text": "Chim cánh cụt nói: giỏi quá đi!",
+"out": "counting-game/assets/voice/vi/p_penguin.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_chick",
+"text": "Gà con khen: bé đếm đúng rồi!",
+"out": "counting-game/assets/voice/vi/p_chick.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_turtle",
+"text": "Rùa con nói: bé làm tốt lắm!",
+"out": "counting-game/assets/voice/vi/p_turtle.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_lion",
+"text": "Sư tử khen: bé thật là giỏi!",
+"out": "counting-game/assets/voice/vi/p_lion.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_owl",
+"text": "Cô Cú khen: đúng rồi, giỏi quá!",
+"out": "counting-game/assets/voice/vi/p_owl.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_cat",
+"text": "Mèo con nói: hay quá!",
+"out": "counting-game/assets/voice/vi/p_cat.mp3"
+},
+{
+"game": "counting",
+"lang": "vi",
+"key": "p_dog",
+"text": "Cún con khen: bé giỏi ghê!",
+"out": "counting-game/assets/voice/vi/p_dog.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n1",
+"text": "one",
+"out": "counting-game/assets/voice/en/n1.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n2",
+"text": "two",
+"out": "counting-game/assets/voice/en/n2.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n3",
+"text": "three",
+"out": "counting-game/assets/voice/en/n3.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n4",
+"text": "four",
+"out": "counting-game/assets/voice/en/n4.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n5",
+"text": "five",
+"out": "counting-game/assets/voice/en/n5.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n6",
+"text": "six",
+"out": "counting-game/assets/voice/en/n6.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n7",
+"text": "seven",
+"out": "counting-game/assets/voice/en/n7.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n8",
+"text": "eight",
+"out": "counting-game/assets/voice/en/n8.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n9",
+"text": "nine",
+"out": "counting-game/assets/voice/en/n9.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "n10",
+"text": "ten",
+"out": "counting-game/assets/voice/en/n10.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "hello",
+"text": "Hi! Let's count with Little Squirrel!",
+"out": "counting-game/assets/voice/en/hello.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "count",
+"text": "Tap each one to count!",
+"out": "counting-game/assets/voice/en/count.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "howmany",
+"text": "How many are there? Tap the right number!",
+"out": "counting-game/assets/voice/en/howmany.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "giveA",
+"text": "Please pick",
+"out": "counting-game/assets/voice/en/giveA.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "giveB",
+"text": "for Squirrel, then tap the tick.",
+"out": "counting-game/assets/voice/en/giveB.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "more",
+"text": "Which side has more?",
+"out": "counting-game/assets/voice/en/more.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "less",
+"text": "Which side has fewer?",
+"out": "counting-game/assets/voice/en/less.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "findA",
+"text": "Find the plate with",
+"out": "counting-game/assets/voice/en/findA.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "addone",
+"text": "Here comes one more! How many now?",
+"out": "counting-game/assets/voice/en/addone.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "takeone",
+"text": "Squirrel ate one! How many are left?",
+"out": "counting-game/assets/voice/en/takeone.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "thereA",
+"text": "That's",
+"out": "counting-game/assets/voice/en/thereA.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "good1",
+"text": "Great job!",
+"out": "counting-game/assets/voice/en/good1.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "good2",
+"text": "That's right!",
+"out": "counting-game/assets/voice/en/good2.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "good3",
+"text": "Hooray!",
+"out": "counting-game/assets/voice/en/good3.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "try",
+"text": "Let's try again!",
+"out": "counting-game/assets/voice/en/try.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "letcount",
+"text": "Let's count together.",
+"out": "counting-game/assets/voice/en/letcount.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "match",
+"text": "Tap a number, then tap the plate with that many!",
+"out": "counting-game/assets/voice/en/match.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "sticker",
+"text": "You got a new sticker!",
+"out": "counting-game/assets/voice/en/sticker.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "albumFull",
+"text": "The album is full! Swap it for a good kid ticket!",
+"out": "counting-game/assets/voice/en/albumFull.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "ticket",
+"text": "Hooray! You got a good kid ticket!",
+"out": "counting-game/assets/voice/en/ticket.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_rabbit",
+"text": "Bunny says: great job!",
+"out": "counting-game/assets/voice/en/p_rabbit.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_frog",
+"text": "Froggy says: that's right!",
+"out": "counting-game/assets/voice/en/p_frog.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_bear",
+"text": "Little Bear says: well done!",
+"out": "counting-game/assets/voice/en/p_bear.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_panda",
+"text": "Panda says: hooray!",
+"out": "counting-game/assets/voice/en/p_panda.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_fox",
+"text": "Little Fox says: awesome!",
+"out": "counting-game/assets/voice/en/p_fox.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_penguin",
+"text": "Penguin says: super!",
+"out": "counting-game/assets/voice/en/p_penguin.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_chick",
+"text": "Little Chick says: you counted right!",
+"out": "counting-game/assets/voice/en/p_chick.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_turtle",
+"text": "Turtle says: good work!",
+"out": "counting-game/assets/voice/en/p_turtle.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_lion",
+"text": "Lion says: you are so clever!",
+"out": "counting-game/assets/voice/en/p_lion.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_owl",
+"text": "Owl says: yes, well done!",
+"out": "counting-game/assets/voice/en/p_owl.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_cat",
+"text": "Kitty says: wonderful!",
+"out": "counting-game/assets/voice/en/p_cat.mp3"
+},
+{
+"game": "counting",
+"lang": "en",
+"key": "p_dog",
+"text": "Puppy says: great counting!",
+"out": "counting-game/assets/voice/en/p_dog.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "cố lên!",
+"text": "Cố lên!",
+"out": "typing-game/assets/voice/vi/h7c930b96df.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "giỏi quá!",
+"text": "Giỏi quá!",
+"out": "typing-game/assets/voice/vi/hb06580ce65.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "tuyệt vời!",
+"text": "Tuyệt vời!",
+"out": "typing-game/assets/voice/vi/h25a4f6fb70.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "tiếp tục nào!",
+"text": "Tiếp tục nào!",
+"out": "typing-game/assets/voice/vi/hb4fd3b02dd.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "siêu đỉnh!",
+"text": "Siêu đỉnh!",
+"out": "typing-game/assets/voice/vi/h423ae39f15.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "nhanh quá!",
+"text": "Nhanh quá!",
+"out": "typing-game/assets/voice/vi/hadfca1a59c.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "bé giỏi lắm!",
+"text": "Bé giỏi lắm!",
+"out": "typing-game/assets/voice/vi/h7309b15153.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "hay quá đi!",
+"text": "Hay quá đi!",
+"out": "typing-game/assets/voice/vi/h5fe6090c8c.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "không sao, cố lên nhé!",
+"text": "Không sao, cố lên nhé!",
+"out": "typing-game/assets/voice/vi/h87c6bbdad6.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "thử lại nào, bé làm được!",
+"text": "Thử lại nào, bé làm được!",
+"out": "typing-game/assets/voice/vi/h6174222ba1.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "bình tĩnh nào, cố lên!",
+"text": "Bình tĩnh nào, cố lên!",
+"out": "typing-game/assets/voice/vi/ha4bed01a43.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "về đích rồi! giỏi quá!",
+"text": "Về đích rồi! Giỏi quá!",
+"out": "typing-game/assets/voice/vi/h5545a17149.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "cô cú khen bé gõ giỏi lắm!",
+"text": "Cô Cú khen bé gõ giỏi lắm!",
+"out": "typing-game/assets/voice/vi/h69bf9afabd.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "sóc con chạy nhanh quá!",
+"text": "Sóc Con chạy nhanh quá!",
+"out": "typing-game/assets/voice/vi/ha40dc5fd94.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "hoan hô! bé gõ đúng hết rồi!",
+"text": "Hoan hô! Bé gõ đúng hết rồi!",
+"out": "typing-game/assets/voice/vi/h5269680426.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "sẵn sàng chưa? bắt đầu nào!",
+"text": "Sẵn sàng chưa? Bắt đầu nào!",
+"out": "typing-game/assets/voice/vi/h4dda88fd35.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "bé hoàn thành màn chơi rồi!",
+"text": "Bé hoàn thành màn chơi rồi!",
+"out": "typing-game/assets/voice/vi/he40e6fb3b3.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "ba ngôi sao! bé giỏi quá!",
+"text": "Ba ngôi sao! Bé giỏi quá!",
+"out": "typing-game/assets/voice/vi/hdb9f6465b0.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "hai ngôi sao! làm tốt lắm!",
+"text": "Hai ngôi sao! Làm tốt lắm!",
+"out": "typing-game/assets/voice/vi/h3483930202.mp3"
+},
+{
+"game": "typing",
+"lang": "vi",
+"key": "một ngôi sao! lần sau mình cố thêm nhé!",
+"text": "Một ngôi sao! Lần sau mình cố thêm nhé!",
+"out": "typing-game/assets/voice/vi/h1ed097022e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cá",
+"text": "cá",
+"out": "vocab-game/assets/voice/vi/h8f1927f0d5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gà",
+"text": "gà",
+"out": "vocab-game/assets/voice/vi/hd9387d0ac1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vịt",
+"text": "vịt",
+"out": "vocab-game/assets/voice/vi/h1efcef2da0.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mèo",
+"text": "mèo",
+"out": "vocab-game/assets/voice/vi/hb75a2077ee.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chó",
+"text": "chó",
+"out": "vocab-game/assets/voice/vi/hf9b7ff08cf.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bò",
+"text": "bò",
+"out": "vocab-game/assets/voice/vi/hc4aab9793b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lợn",
+"text": "lợn",
+"out": "vocab-game/assets/voice/vi/hd8a9d07c73.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dê",
+"text": "dê",
+"out": "vocab-game/assets/voice/vi/h1ff2c843a5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngựa",
+"text": "ngựa",
+"out": "vocab-game/assets/voice/vi/h5b7d894d7f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thỏ",
+"text": "thỏ",
+"out": "vocab-game/assets/voice/vi/h4b49e1dbb5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chuột",
+"text": "chuột",
+"out": "vocab-game/assets/voice/vi/h706e956d73.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ong",
+"text": "ong",
+"out": "vocab-game/assets/voice/vi/hdf0c4a720a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ốc",
+"text": "ốc",
+"out": "vocab-game/assets/voice/vi/h094cfeba99.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cua",
+"text": "cua",
+"out": "vocab-game/assets/voice/vi/h24968e4312.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tôm",
+"text": "tôm",
+"out": "vocab-game/assets/voice/vi/hfbeb55f96b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "voi",
+"text": "voi",
+"out": "vocab-game/assets/voice/vi/h544655d12b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "khỉ",
+"text": "khỉ",
+"out": "vocab-game/assets/voice/vi/haf5d6146a2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hổ",
+"text": "hổ",
+"out": "vocab-game/assets/voice/vi/hc5c9fde88f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gấu",
+"text": "gấu",
+"out": "vocab-game/assets/voice/vi/h3d5a43b427.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chim",
+"text": "chim",
+"out": "vocab-game/assets/voice/vi/he8d59bb397.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ghế",
+"text": "ghế",
+"out": "vocab-game/assets/voice/vi/h87593011e9.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sách",
+"text": "sách",
+"out": "vocab-game/assets/voice/vi/h00fb7c98fa.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bút",
+"text": "bút",
+"out": "vocab-game/assets/voice/vi/h297f0fff29.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cặp",
+"text": "cặp",
+"out": "vocab-game/assets/voice/vi/hee602f03b2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ô",
+"text": "ô",
+"out": "vocab-game/assets/voice/vi/h942f685ccb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đèn",
+"text": "đèn",
+"out": "vocab-game/assets/voice/vi/h6f54e27dee.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nồi",
+"text": "nồi",
+"out": "vocab-game/assets/voice/vi/h3308e0c098.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bát",
+"text": "bát",
+"out": "vocab-game/assets/voice/vi/hb49adebda2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cốc",
+"text": "cốc",
+"out": "vocab-game/assets/voice/vi/h8618c5b5d1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "kéo",
+"text": "kéo",
+"out": "vocab-game/assets/voice/vi/h0070255ff9.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thước",
+"text": "thước",
+"out": "vocab-game/assets/voice/vi/hefe3ba458d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe",
+"text": "xe",
+"out": "vocab-game/assets/voice/vi/h6f405bcaf3.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gấu bông",
+"text": "gấu bông",
+"out": "vocab-game/assets/voice/vi/hd07fb1156b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đồng hồ",
+"text": "đồng hồ",
+"out": "vocab-game/assets/voice/vi/hb4defad5f1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bàn chải",
+"text": "bàn chải",
+"out": "vocab-game/assets/voice/vi/hf5f4172467.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cam",
+"text": "cam",
+"out": "vocab-game/assets/voice/vi/h4ab6d1e9ca.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chuối",
+"text": "chuối",
+"out": "vocab-game/assets/voice/vi/h4668271814.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nho",
+"text": "nho",
+"out": "vocab-game/assets/voice/vi/h940d7005b1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dưa",
+"text": "dưa",
+"out": "vocab-game/assets/voice/vi/ha1cde02a7c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "táo",
+"text": "táo",
+"out": "vocab-game/assets/voice/vi/hfe6c49b261.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lê",
+"text": "lê",
+"out": "vocab-game/assets/voice/vi/h09b991bb9f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hoa",
+"text": "hoa",
+"out": "vocab-game/assets/voice/vi/hb47de2b5f4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lá",
+"text": "lá",
+"out": "vocab-game/assets/voice/vi/h3725333f6b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cây",
+"text": "cây",
+"out": "vocab-game/assets/voice/vi/h2ad2e17c23.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mầm",
+"text": "mầm",
+"out": "vocab-game/assets/voice/vi/hb733f47733.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dừa",
+"text": "dừa",
+"out": "vocab-game/assets/voice/vi/hc742133666.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dâu",
+"text": "dâu",
+"out": "vocab-game/assets/voice/vi/h6b54c14120.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xoài",
+"text": "xoài",
+"out": "vocab-game/assets/voice/vi/h9bce2b0533.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngô",
+"text": "ngô",
+"out": "vocab-game/assets/voice/vi/h688893866a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cà rốt",
+"text": "cà rốt",
+"out": "vocab-game/assets/voice/vi/h4fcb12156c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mẹ",
+"text": "mẹ",
+"out": "vocab-game/assets/voice/vi/h7148c3b256.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bố",
+"text": "bố",
+"out": "vocab-game/assets/voice/vi/h78d6abd961.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bà",
+"text": "bà",
+"out": "vocab-game/assets/voice/vi/h25fe1d2d0e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ông",
+"text": "ông",
+"out": "vocab-game/assets/voice/vi/h178c538bdd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bé",
+"text": "bé",
+"out": "vocab-game/assets/voice/vi/h18495981d2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chị",
+"text": "chị",
+"out": "vocab-game/assets/voice/vi/h0beb79b9da.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "anh",
+"text": "anh",
+"out": "vocab-game/assets/voice/vi/h5c16fe787a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "em",
+"text": "em",
+"out": "vocab-game/assets/voice/vi/h8d2d468cb3.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cô",
+"text": "cô",
+"out": "vocab-game/assets/voice/vi/h73cea33a28.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chú",
+"text": "chú",
+"out": "vocab-game/assets/voice/vi/h6b125ab89d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mưa",
+"text": "mưa",
+"out": "vocab-game/assets/voice/vi/h1fd81948d6.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nắng",
+"text": "nắng",
+"out": "vocab-game/assets/voice/vi/h449b33fc0e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gió",
+"text": "gió",
+"out": "vocab-game/assets/voice/vi/h709481d5b1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mây",
+"text": "mây",
+"out": "vocab-game/assets/voice/vi/hff06526175.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "trăng",
+"text": "trăng",
+"out": "vocab-game/assets/voice/vi/hf521a01ac1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sao",
+"text": "sao",
+"out": "vocab-game/assets/voice/vi/h85b5d84948.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "núi",
+"text": "núi",
+"out": "vocab-game/assets/voice/vi/h443c5c45c0.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "biển",
+"text": "biển",
+"out": "vocab-game/assets/voice/vi/h8d9bf7e146.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lửa",
+"text": "lửa",
+"out": "vocab-game/assets/voice/vi/h0d32e1dc97.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đá",
+"text": "đá",
+"out": "vocab-game/assets/voice/vi/ha6a975cc53.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tuyết",
+"text": "tuyết",
+"out": "vocab-game/assets/voice/vi/hc8fc5250e2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cầu vồng",
+"text": "cầu vồng",
+"out": "vocab-game/assets/voice/vi/hdc6d468c19.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cô giáo",
+"text": "cô giáo",
+"out": "vocab-game/assets/voice/vi/h79309f7933.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bút chì",
+"text": "bút chì",
+"out": "vocab-game/assets/voice/vi/h2223744518.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thước kẻ",
+"text": "thước kẻ",
+"out": "vocab-game/assets/voice/vi/hec0a2e6d2c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cặp sách",
+"text": "cặp sách",
+"out": "vocab-game/assets/voice/vi/h23a5093076.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quyển vở",
+"text": "quyển vở",
+"out": "vocab-game/assets/voice/vi/h0ed1dc174a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "trường học",
+"text": "trường học",
+"out": "vocab-game/assets/voice/vi/h9bb5bc23a7.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bút màu",
+"text": "bút màu",
+"out": "vocab-game/assets/voice/vi/h9edf448e54.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cục tẩy",
+"text": "cục tẩy",
+"out": "vocab-game/assets/voice/vi/he2c40d5776.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cái chuông",
+"text": "cái chuông",
+"out": "vocab-game/assets/voice/vi/h36746e4b6a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quả địa cầu",
+"text": "quả địa cầu",
+"out": "vocab-game/assets/voice/vi/h00b185b35d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngôi nhà",
+"text": "ngôi nhà",
+"out": "vocab-game/assets/voice/vi/h52e2888d31.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ông nội",
+"text": "ông nội",
+"out": "vocab-game/assets/voice/vi/haf70dedb86.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bà ngoại",
+"text": "bà ngoại",
+"out": "vocab-game/assets/voice/vi/hb137429cad.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "anh trai",
+"text": "anh trai",
+"out": "vocab-game/assets/voice/vi/hc074fa66ef.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "em gái",
+"text": "em gái",
+"out": "vocab-game/assets/voice/vi/hb253cb2a6e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "em bé",
+"text": "em bé",
+"out": "vocab-game/assets/voice/vi/h4e1ae81f5c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bữa cơm",
+"text": "bữa cơm",
+"out": "vocab-game/assets/voice/vi/h65bc0600ff.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "giường ngủ",
+"text": "giường ngủ",
+"out": "vocab-game/assets/voice/vi/hdb7ead404c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cửa ra vào",
+"text": "cửa ra vào",
+"out": "vocab-game/assets/voice/vi/h5fac002f7b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cửa sổ",
+"text": "cửa sổ",
+"out": "vocab-game/assets/voice/vi/h279d0511da.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con rùa",
+"text": "con rùa",
+"out": "vocab-game/assets/voice/vi/h24dfd6ad24.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con bướm",
+"text": "con bướm",
+"out": "vocab-game/assets/voice/vi/h901c1db9e4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con kiến",
+"text": "con kiến",
+"out": "vocab-game/assets/voice/vi/h72d09aa298.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con ếch",
+"text": "con ếch",
+"out": "vocab-game/assets/voice/vi/hd0f896251d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con rắn",
+"text": "con rắn",
+"out": "vocab-game/assets/voice/vi/h9468ca2016.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sư tử",
+"text": "sư tử",
+"out": "vocab-game/assets/voice/vi/h200449db5d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hươu cao cổ",
+"text": "hươu cao cổ",
+"out": "vocab-game/assets/voice/vi/h8a75dac6ad.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cá sấu",
+"text": "cá sấu",
+"out": "vocab-game/assets/voice/vi/h4b79a29b80.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con cú",
+"text": "con cú",
+"out": "vocab-game/assets/voice/vi/h10d3ab88ef.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gà trống",
+"text": "gà trống",
+"out": "vocab-game/assets/voice/vi/h2ac594eab2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con trâu",
+"text": "con trâu",
+"out": "vocab-game/assets/voice/vi/hd88c5f6acf.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con vẹt",
+"text": "con vẹt",
+"out": "vocab-game/assets/voice/vi/h5d3d09e8e8.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quả bóng",
+"text": "quả bóng",
+"out": "vocab-game/assets/voice/vi/h175cdf78be.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "búp bê",
+"text": "búp bê",
+"out": "vocab-game/assets/voice/vi/hd7cfb3347c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cánh diều",
+"text": "cánh diều",
+"out": "vocab-game/assets/voice/vi/h0fe842b822.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ô tô",
+"text": "ô tô",
+"out": "vocab-game/assets/voice/vi/h428ba0d87b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tàu hoả",
+"text": "tàu hoả",
+"out": "vocab-game/assets/voice/vi/h596775d5ac.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xếp hình",
+"text": "xếp hình",
+"out": "vocab-game/assets/voice/vi/h9ba875999a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bóng bay",
+"text": "bóng bay",
+"out": "vocab-game/assets/voice/vi/hf0216e3b58.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con quay",
+"text": "con quay",
+"out": "vocab-game/assets/voice/vi/h7c406815e9.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cái trống",
+"text": "cái trống",
+"out": "vocab-game/assets/voice/vi/ha4035d15c3.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bảng màu",
+"text": "bảng màu",
+"out": "vocab-game/assets/voice/vi/h0e61558c2a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bác sĩ",
+"text": "bác sĩ",
+"out": "vocab-game/assets/voice/vi/h93ac91872b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nông dân",
+"text": "nông dân",
+"out": "vocab-game/assets/voice/vi/hfa2759dd47.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đầu bếp",
+"text": "đầu bếp",
+"out": "vocab-game/assets/voice/vi/h1f8d63c774.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "phi công",
+"text": "phi công",
+"out": "vocab-game/assets/voice/vi/h803aa5d872.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "công an",
+"text": "công an",
+"out": "vocab-game/assets/voice/vi/h750c484dfc.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lính cứu hoả",
+"text": "lính cứu hoả",
+"out": "vocab-game/assets/voice/vi/hc09712b87b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thợ xây",
+"text": "thợ xây",
+"out": "vocab-game/assets/voice/vi/h68f2101697.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ca sĩ",
+"text": "ca sĩ",
+"out": "vocab-game/assets/voice/vi/h5644f1d549.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hoạ sĩ",
+"text": "hoạ sĩ",
+"out": "vocab-game/assets/voice/vi/h097f69227f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thợ cắt tóc",
+"text": "thợ cắt tóc",
+"out": "vocab-game/assets/voice/vi/haca04a95f7.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chạy bộ",
+"text": "chạy bộ",
+"out": "vocab-game/assets/voice/vi/h0df1c0f7eb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bơi lội",
+"text": "bơi lội",
+"out": "vocab-game/assets/voice/vi/h5635d166f5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đọc sách",
+"text": "đọc sách",
+"out": "vocab-game/assets/voice/vi/h5eac7a7201.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ca hát",
+"text": "ca hát",
+"out": "vocab-game/assets/voice/vi/h7140db3b6e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vẽ tranh",
+"text": "vẽ tranh",
+"out": "vocab-game/assets/voice/vi/hc86d4ef82e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nấu ăn",
+"text": "nấu ăn",
+"out": "vocab-game/assets/voice/vi/h6766ef9dc2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quét nhà",
+"text": "quét nhà",
+"out": "vocab-game/assets/voice/vi/h431a546575.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tưới cây",
+"text": "tưới cây",
+"out": "vocab-game/assets/voice/vi/hd048034247.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngủ trưa",
+"text": "ngủ trưa",
+"out": "vocab-game/assets/voice/vi/hc4d9210dee.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đá bóng",
+"text": "đá bóng",
+"out": "vocab-game/assets/voice/vi/h97eb475bc5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đạp xe",
+"text": "đạp xe",
+"out": "vocab-game/assets/voice/vi/ha88680c12e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhảy múa",
+"text": "nhảy múa",
+"out": "vocab-game/assets/voice/vi/hbca7d0f69e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sấm sét",
+"text": "sấm sét",
+"out": "vocab-game/assets/voice/vi/hb5100bcf67.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mặt trời",
+"text": "mặt trời",
+"out": "vocab-game/assets/voice/vi/h01cf24b979.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mặt trăng",
+"text": "mặt trăng",
+"out": "vocab-game/assets/voice/vi/h7e23d19e99.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngôi sao",
+"text": "ngôi sao",
+"out": "vocab-game/assets/voice/vi/ha74ad7150c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sóng biển",
+"text": "sóng biển",
+"out": "vocab-game/assets/voice/vi/h7669a83205.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngọn núi",
+"text": "ngọn núi",
+"out": "vocab-game/assets/voice/vi/h0723c3abd8.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lốc xoáy",
+"text": "lốc xoáy",
+"out": "vocab-game/assets/voice/vi/hfb3ecb2d23.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sương mù",
+"text": "sương mù",
+"out": "vocab-game/assets/voice/vi/hfc02a8b8ec.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nóng bức",
+"text": "nóng bức",
+"out": "vocab-game/assets/voice/vi/h233162cbeb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lạnh giá",
+"text": "lạnh giá",
+"out": "vocab-game/assets/voice/vi/hfad45a5e37.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe đạp",
+"text": "xe đạp",
+"out": "vocab-game/assets/voice/vi/hb3662ef522.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe máy",
+"text": "xe máy",
+"out": "vocab-game/assets/voice/vi/hb71cb8e7c4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe buýt",
+"text": "xe buýt",
+"out": "vocab-game/assets/voice/vi/h41c3355ee2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "máy bay",
+"text": "máy bay",
+"out": "vocab-game/assets/voice/vi/h0575db821b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tàu thuỷ",
+"text": "tàu thuỷ",
+"out": "vocab-game/assets/voice/vi/h8508d020b6.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe cứu thương",
+"text": "xe cứu thương",
+"out": "vocab-game/assets/voice/vi/h9dc37c2547.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe cứu hoả",
+"text": "xe cứu hoả",
+"out": "vocab-game/assets/voice/vi/ha5f4cbc6f5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "trực thăng",
+"text": "trực thăng",
+"out": "vocab-game/assets/voice/vi/h8cde89cb93.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xe taxi",
+"text": "xe taxi",
+"out": "vocab-game/assets/voice/vi/hf190f774ca.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thuyền nhỏ",
+"text": "thuyền nhỏ",
+"out": "vocab-game/assets/voice/vi/h9d54374409.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quyển sách",
+"text": "quyển sách",
+"out": "vocab-game/assets/voice/vi/h05be0c5005.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cái bàn",
+"text": "cái bàn",
+"out": "vocab-game/assets/voice/vi/hbcf77c0d7f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dòng sông",
+"text": "dòng sông",
+"out": "vocab-game/assets/voice/vi/h06e13bef8d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngôi trường",
+"text": "ngôi trường",
+"out": "vocab-game/assets/voice/vi/hf9899e3a46.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con đường",
+"text": "con đường",
+"out": "vocab-game/assets/voice/vi/h0fa024384c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cây bút",
+"text": "cây bút",
+"out": "vocab-game/assets/voice/vi/hf9cdbb348e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chạy",
+"text": "chạy",
+"out": "vocab-game/assets/voice/vi/h02ac7ca693.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhảy",
+"text": "nhảy",
+"out": "vocab-game/assets/voice/vi/h3a2542b956.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "viết",
+"text": "viết",
+"out": "vocab-game/assets/voice/vi/haa073c71b5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "học bài",
+"text": "học bài",
+"out": "vocab-game/assets/voice/vi/h2d4a2d64cc.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hát",
+"text": "hát",
+"out": "vocab-game/assets/voice/vi/h24ca2e2135.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nấu cơm",
+"text": "nấu cơm",
+"out": "vocab-game/assets/voice/vi/h657c98b664.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xanh biếc",
+"text": "xanh biếc",
+"out": "vocab-game/assets/voice/vi/h77cfb62d19.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cao lớn",
+"text": "cao lớn",
+"out": "vocab-game/assets/voice/vi/h6119ca164b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thơm ngát",
+"text": "thơm ngát",
+"out": "vocab-game/assets/voice/vi/h5b96a8927d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chăm chỉ",
+"text": "chăm chỉ",
+"out": "vocab-game/assets/voice/vi/hb70af4a804.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đỏ tươi",
+"text": "đỏ tươi",
+"out": "vocab-game/assets/voice/vi/h8a80ac8d35.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hiền lành",
+"text": "hiền lành",
+"out": "vocab-game/assets/voice/vi/hd7a5714e40.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "to",
+"text": "to",
+"out": "vocab-game/assets/voice/vi/hd4e461cee4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhỏ",
+"text": "nhỏ",
+"out": "vocab-game/assets/voice/vi/he0670896a9.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cao",
+"text": "cao",
+"out": "vocab-game/assets/voice/vi/ha6c9724b93.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thấp",
+"text": "thấp",
+"out": "vocab-game/assets/voice/vi/ha72d99efd7.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nóng",
+"text": "nóng",
+"out": "vocab-game/assets/voice/vi/h0426f1c75c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lạnh",
+"text": "lạnh",
+"out": "vocab-game/assets/voice/vi/h6151001879.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhanh",
+"text": "nhanh",
+"out": "vocab-game/assets/voice/vi/heb5d3226a8.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chậm",
+"text": "chậm",
+"out": "vocab-game/assets/voice/vi/hbff635327c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vui",
+"text": "vui",
+"out": "vocab-game/assets/voice/vi/h3f80300a46.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "buồn",
+"text": "buồn",
+"out": "vocab-game/assets/voice/vi/h41b944d687.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sáng",
+"text": "sáng",
+"out": "vocab-game/assets/voice/vi/h1a3894cacb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tối",
+"text": "tối",
+"out": "vocab-game/assets/voice/vi/h84e42ed087.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dài",
+"text": "dài",
+"out": "vocab-game/assets/voice/vi/haad1af6172.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngắn",
+"text": "ngắn",
+"out": "vocab-game/assets/voice/vi/h4bcb09a900.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mới",
+"text": "mới",
+"out": "vocab-game/assets/voice/vi/h9feca69d56.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cũ",
+"text": "cũ",
+"out": "vocab-game/assets/voice/vi/hc7d0ba7b08.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đầy",
+"text": "đầy",
+"out": "vocab-game/assets/voice/vi/h7b203ce6fd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vơi",
+"text": "vơi",
+"out": "vocab-game/assets/voice/vi/h5572c75043.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "khoẻ",
+"text": "khoẻ",
+"out": "vocab-game/assets/voice/vi/h97e1e46bee.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "yếu",
+"text": "yếu",
+"out": "vocab-game/assets/voice/vi/hd2da42249b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lười biếng",
+"text": "lười biếng",
+"out": "vocab-game/assets/voice/vi/h22d48700da.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thật thà",
+"text": "thật thà",
+"out": "vocab-game/assets/voice/vi/h89b5193369.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dối trá",
+"text": "dối trá",
+"out": "vocab-game/assets/voice/vi/ha8ff750943.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "rộng",
+"text": "rộng",
+"out": "vocab-game/assets/voice/vi/h056ead4920.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hẹp",
+"text": "hẹp",
+"out": "vocab-game/assets/voice/vi/h94fddd2812.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sạch",
+"text": "sạch",
+"out": "vocab-game/assets/voice/vi/h8ada92ca18.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bẩn",
+"text": "bẩn",
+"out": "vocab-game/assets/voice/vi/h9bf8adbc5c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngày",
+"text": "ngày",
+"out": "vocab-game/assets/voice/vi/hc7eef4c971.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đêm",
+"text": "đêm",
+"out": "vocab-game/assets/voice/vi/h1d13a4128f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "siêng năng",
+"text": "siêng năng",
+"out": "vocab-game/assets/voice/vi/he1ea34fcd3.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xinh đẹp",
+"text": "xinh đẹp",
+"out": "vocab-game/assets/voice/vi/h6019701920.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xinh xắn",
+"text": "xinh xắn",
+"out": "vocab-game/assets/voice/vi/hb8bd43ff87.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "to lớn",
+"text": "to lớn",
+"out": "vocab-game/assets/voice/vi/hfc452aaf99.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "khổng lồ",
+"text": "khổng lồ",
+"out": "vocab-game/assets/voice/vi/ha6a9c07a7b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vui vẻ",
+"text": "vui vẻ",
+"out": "vocab-game/assets/voice/vi/hdc9e5c6b8f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vui mừng",
+"text": "vui mừng",
+"out": "vocab-game/assets/voice/vi/h409be4b576.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bé nhỏ",
+"text": "bé nhỏ",
+"out": "vocab-game/assets/voice/vi/h2d749b3a5b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhỏ xíu",
+"text": "nhỏ xíu",
+"out": "vocab-game/assets/voice/vi/hcf370d6cee.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhanh nhẹn",
+"text": "nhanh nhẹn",
+"out": "vocab-game/assets/voice/vi/hfe7ad84694.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lanh lợi",
+"text": "lanh lợi",
+"out": "vocab-game/assets/voice/vi/hcbfcfbfc9f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "dũng cảm",
+"text": "dũng cảm",
+"out": "vocab-game/assets/voice/vi/h487976e64b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "can đảm",
+"text": "can đảm",
+"out": "vocab-game/assets/voice/vi/h4a6035a25e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thông minh",
+"text": "thông minh",
+"out": "vocab-game/assets/voice/vi/h21e34532df.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sáng dạ",
+"text": "sáng dạ",
+"out": "vocab-game/assets/voice/vi/hd280d045e1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hiền hậu",
+"text": "hiền hậu",
+"out": "vocab-game/assets/voice/vi/h5eef987f27.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "yên tĩnh",
+"text": "yên tĩnh",
+"out": "vocab-game/assets/voice/vi/h1c1b7d4396.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "im ắng",
+"text": "im ắng",
+"out": "vocab-game/assets/voice/vi/h74b7e35b9d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sợ hãi",
+"text": "sợ hãi",
+"out": "vocab-game/assets/voice/vi/hd2efb93042.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hoảng sợ",
+"text": "hoảng sợ",
+"out": "vocab-game/assets/voice/vi/hd990dee221.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "trung thực",
+"text": "trung thực",
+"out": "vocab-game/assets/voice/vi/h7aac6a6894.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bé đi học, mẹ dặn bé phải vâng lời cô giáo.",
+"text": "Bé đi học, mẹ dặn bé phải vâng lời cô giáo.",
+"out": "vocab-game/assets/voice/vi/hbd3c1f904c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "buổi sáng, ông mặt trời mọc đỏ ở đằng đông.",
+"text": "Buổi sáng, ông mặt trời mọc đỏ ở đằng đông.",
+"out": "vocab-game/assets/voice/vi/hbba4bf70bb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chú gà trống cất tiếng gáy vang ò ó o.",
+"text": "Chú gà trống cất tiếng gáy vang ò ó o.",
+"out": "vocab-game/assets/voice/vi/h99ff332a2b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "em học bài xong rồi mới đi chơi.",
+"text": "Em học bài xong rồi mới đi chơi.",
+"out": "vocab-game/assets/voice/vi/h25ce87e547.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cánh đồng lúa chín vàng óng ả.",
+"text": "Cánh đồng lúa chín vàng óng ả.",
+"out": "vocab-game/assets/voice/vi/h6c457d6749.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "trời mưa, bạn nam mặc áo mưa đi học.",
+"text": "Trời mưa, bạn Nam mặc áo mưa đi học.",
+"out": "vocab-game/assets/voice/vi/h136a79c867.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đàn cò trắng bay lượn trên cánh đồng.",
+"text": "Đàn cò trắng bay lượn trên cánh đồng.",
+"out": "vocab-game/assets/voice/vi/hcfd9dc54aa.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "em trồng cây ở vườn trường.",
+"text": "Em trồng cây ở vườn trường.",
+"out": "vocab-game/assets/voice/vi/h4d3417f991.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bà kể chuyện cổ tích cho em nghe.",
+"text": "Bà kể chuyện cổ tích cho em nghe.",
+"out": "vocab-game/assets/voice/vi/h3e975fcbe2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mùa hè, hoa phượng nở đỏ rực.",
+"text": "Mùa hè, hoa phượng nở đỏ rực.",
+"out": "vocab-game/assets/voice/vi/h0e3fd43d40.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "con mèo nằm sưởi ấm bên bếp lửa.",
+"text": "Con mèo nằm sưởi ấm bên bếp lửa.",
+"out": "vocab-game/assets/voice/vi/hd1d90913bb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chúng em dắt nhau qua đường.",
+"text": "Chúng em dắt nhau qua đường.",
+"out": "vocab-game/assets/voice/vi/h241cff6aea.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "học sinh",
+"text": "học sinh",
+"out": "vocab-game/assets/voice/vi/ha66ec2f90c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bầu trời",
+"text": "bầu trời",
+"out": "vocab-game/assets/voice/vi/h950c1221f6.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cánh đồng",
+"text": "cánh đồng",
+"out": "vocab-game/assets/voice/vi/h7475522a7e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quê hương",
+"text": "quê hương",
+"out": "vocab-game/assets/voice/vi/hf42c1ad8e6.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "suy nghĩ",
+"text": "suy nghĩ",
+"out": "vocab-game/assets/voice/vi/hfb70dc9c0e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "leo trèo",
+"text": "leo trèo",
+"out": "vocab-game/assets/voice/vi/h6e2a6e09fb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "giúp đỡ",
+"text": "giúp đỡ",
+"out": "vocab-game/assets/voice/vi/ha24eb70dd7.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lắng nghe",
+"text": "lắng nghe",
+"out": "vocab-game/assets/voice/vi/h968334aa24.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chạy nhảy",
+"text": "chạy nhảy",
+"out": "vocab-game/assets/voice/vi/h358ade81a0.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xanh thẳm",
+"text": "xanh thẳm",
+"out": "vocab-game/assets/voice/vi/hd1d2e53d05.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ngọt ngào",
+"text": "ngọt ngào",
+"out": "vocab-game/assets/voice/vi/h049d6e44b0.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "rộng lớn",
+"text": "rộng lớn",
+"out": "vocab-game/assets/voice/vi/hbcfdfbdb21.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lấp lánh",
+"text": "lấp lánh",
+"out": "vocab-game/assets/voice/vi/h04b6c9233c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "uống nước nhớ nguồn.",
+"text": "Uống nước nhớ nguồn.",
+"out": "vocab-game/assets/voice/vi/h1a1a3d54f7.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ăn quả nhớ kẻ trồng cây.",
+"text": "Ăn quả nhớ kẻ trồng cây.",
+"out": "vocab-game/assets/voice/vi/ha28e076331.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "lá lành đùm lá rách.",
+"text": "Lá lành đùm lá rách.",
+"out": "vocab-game/assets/voice/vi/hdc7326d8fd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "có công mài sắt, có ngày nên kim.",
+"text": "Có công mài sắt, có ngày nên kim.",
+"out": "vocab-game/assets/voice/vi/h765a39fccd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+"text": "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao.",
+"out": "vocab-game/assets/voice/vi/h12770483a1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gần mực thì đen, gần đèn thì rạng.",
+"text": "Gần mực thì đen, gần đèn thì rạng.",
+"out": "vocab-game/assets/voice/vi/h7143ae7da6.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "học thầy không tày học bạn.",
+"text": "Học thầy không tày học bạn.",
+"out": "vocab-game/assets/voice/vi/h3fb0b31859.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tốt gỗ hơn tốt nước sơn.",
+"text": "Tốt gỗ hơn tốt nước sơn.",
+"out": "vocab-game/assets/voice/vi/h552228fef1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đi một ngày đàng học một sàng khôn.",
+"text": "Đi một ngày đàng học một sàng khôn.",
+"out": "vocab-game/assets/voice/vi/h3b37006738.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chị ngã em nâng.",
+"text": "Chị ngã em nâng.",
+"out": "vocab-game/assets/voice/vi/ha78f4f0747.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thương người như thể thương thân.",
+"text": "Thương người như thể thương thân.",
+"out": "vocab-game/assets/voice/vi/hc4c0aaacc5.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "không thầy đố mày làm nên.",
+"text": "Không thầy đố mày làm nên.",
+"out": "vocab-game/assets/voice/vi/h4f1797ce90.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "kiến tha lâu cũng đầy tổ.",
+"text": "Kiến tha lâu cũng đầy tổ.",
+"out": "vocab-game/assets/voice/vi/h3ff0406c7f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nước chảy đá mòn.",
+"text": "Nước chảy đá mòn.",
+"out": "vocab-game/assets/voice/vi/h8e05551345.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ăn trông nồi, ngồi trông hướng.",
+"text": "Ăn trông nồi, ngồi trông hướng.",
+"out": "vocab-game/assets/voice/vi/he0a83740d4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tiên học lễ, hậu học văn.",
+"text": "Tiên học lễ, hậu học văn.",
+"out": "vocab-game/assets/voice/vi/hb3c2107914.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "một con ngựa đau, cả tàu bỏ cỏ.",
+"text": "Một con ngựa đau, cả tàu bỏ cỏ.",
+"out": "vocab-game/assets/voice/vi/hd186d8dd94.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cái nết đánh chết cái đẹp.",
+"text": "Cái nết đánh chết cái đẹp.",
+"out": "vocab-game/assets/voice/vi/hb609fee900.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đất nước",
+"text": "đất nước",
+"out": "vocab-game/assets/voice/vi/h22472b79ab.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tổ quốc",
+"text": "tổ quốc",
+"out": "vocab-game/assets/voice/vi/ha2de3b5832.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hạnh phúc",
+"text": "hạnh phúc",
+"out": "vocab-game/assets/voice/vi/h0e7aec2632.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "sung sướng",
+"text": "sung sướng",
+"out": "vocab-game/assets/voice/vi/h08a1dd25a7.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "giữ gìn",
+"text": "giữ gìn",
+"out": "vocab-game/assets/voice/vi/h72dc8111a6.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bảo vệ",
+"text": "bảo vệ",
+"out": "vocab-game/assets/voice/vi/h40a2ee7fdb.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mênh mông",
+"text": "mênh mông",
+"out": "vocab-game/assets/voice/vi/ha528552163.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bao la",
+"text": "bao la",
+"out": "vocab-game/assets/voice/vi/h8aa6f6447c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cần cù",
+"text": "cần cù",
+"out": "vocab-game/assets/voice/vi/h67a8ec9d3d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chịu khó",
+"text": "chịu khó",
+"out": "vocab-game/assets/voice/vi/h1a13c57f1d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đoàn kết",
+"text": "đoàn kết",
+"out": "vocab-game/assets/voice/vi/h8bdd61725a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đồng lòng",
+"text": "đồng lòng",
+"out": "vocab-game/assets/voice/vi/h27c380d3ef.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhân hậu",
+"text": "nhân hậu",
+"out": "vocab-game/assets/voice/vi/hd74c339a4d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhân từ",
+"text": "nhân từ",
+"out": "vocab-game/assets/voice/vi/h5e41edf631.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "kiên trì",
+"text": "kiên trì",
+"out": "vocab-game/assets/voice/vi/h24f3f8ac41.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bền bỉ",
+"text": "bền bỉ",
+"out": "vocab-game/assets/voice/vi/he074c6665c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ước mơ",
+"text": "ước mơ",
+"out": "vocab-game/assets/voice/vi/hea696b2e0b.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mơ ước",
+"text": "mơ ước",
+"out": "vocab-game/assets/voice/vi/hb7e60304c4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "quê nhà",
+"text": "quê nhà",
+"out": "vocab-game/assets/voice/vi/hfe4f170342.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chiến tranh",
+"text": "chiến tranh",
+"out": "vocab-game/assets/voice/vi/hb40f405655.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hoà bình",
+"text": "hoà bình",
+"out": "vocab-game/assets/voice/vi/h9a384eb737.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chia rẽ",
+"text": "chia rẽ",
+"out": "vocab-game/assets/voice/vi/h07fc9f8f2a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thành công",
+"text": "thành công",
+"out": "vocab-game/assets/voice/vi/h4f19b70b15.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "thất bại",
+"text": "thất bại",
+"out": "vocab-game/assets/voice/vi/hd34db1a054.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "phá hoại",
+"text": "phá hoại",
+"out": "vocab-game/assets/voice/vi/h3bad0a14d9.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "khiêm tốn",
+"text": "khiêm tốn",
+"out": "vocab-game/assets/voice/vi/he1111d4654.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "kiêu ngạo",
+"text": "kiêu ngạo",
+"out": "vocab-game/assets/voice/vi/h62510918ce.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "hèn nhát",
+"text": "hèn nhát",
+"out": "vocab-game/assets/voice/vi/h5963aaa55c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vui sướng",
+"text": "vui sướng",
+"out": "vocab-game/assets/voice/vi/hfd40096f01.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đau khổ",
+"text": "đau khổ",
+"out": "vocab-game/assets/voice/vi/h6d989fe299.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xuất hiện",
+"text": "xuất hiện",
+"out": "vocab-game/assets/voice/vi/h2cc68e2da4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "biến mất",
+"text": "biến mất",
+"out": "vocab-game/assets/voice/vi/h3636b657b4.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "gần gũi",
+"text": "gần gũi",
+"out": "vocab-game/assets/voice/vi/habab3a2d56.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "xa lạ",
+"text": "xa lạ",
+"out": "vocab-game/assets/voice/vi/h7bf693cc1d.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đông đúc",
+"text": "đông đúc",
+"out": "vocab-game/assets/voice/vi/hc4d949b61e.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "vắng vẻ",
+"text": "vắng vẻ",
+"out": "vocab-game/assets/voice/vi/h4a24124c98.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mỗi người cần bảo vệ môi trường xanh, sạch, đẹp.",
+"text": "Mỗi người cần bảo vệ môi trường xanh, sạch, đẹp.",
+"out": "vocab-game/assets/voice/vi/hae72bb71fd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "nhờ kiên trì luyện tập, lan đã bơi giỏi.",
+"text": "Nhờ kiên trì luyện tập, Lan đã bơi giỏi.",
+"out": "vocab-game/assets/voice/vi/hfa39704fcd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cả lớp đoàn kết một lòng nên đã thắng cuộc thi.",
+"text": "Cả lớp đoàn kết một lòng nên đã thắng cuộc thi.",
+"out": "vocab-game/assets/voice/vi/h0a7901671a.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "biển cả mênh mông một màu xanh thẳm.",
+"text": "Biển cả mênh mông một màu xanh thẳm.",
+"out": "vocab-game/assets/voice/vi/hc7cd172854.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bạn ấy rất trung thực, luôn nhận lỗi khi làm sai.",
+"text": "Bạn ấy rất trung thực, luôn nhận lỗi khi làm sai.",
+"out": "vocab-game/assets/voice/vi/h6c77a08bbe.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "ước mơ của em là trở thành nhà du hành khám phá vũ trụ.",
+"text": "Ước mơ của em là trở thành nhà du hành khám phá vũ trụ.",
+"out": "vocab-game/assets/voice/vi/hed31b64dce.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tiếng chim hót líu lo trong vườn buổi sớm.",
+"text": "Tiếng chim hót líu lo trong vườn buổi sớm.",
+"out": "vocab-game/assets/voice/vi/hfa6fe2064f.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "mưa rơi lộp độp trên mái tôn.",
+"text": "Mưa rơi lộp độp trên mái tôn.",
+"out": "vocab-game/assets/voice/vi/h9256417007.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chào bé! mình cùng học từ mới nhé.",
+"text": "Chào bé! Mình cùng học từ mới nhé.",
+"out": "vocab-game/assets/voice/vi/heea208b12c.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cố lên!",
+"text": "Cố lên!",
+"out": "vocab-game/assets/voice/vi/h7c930b96df.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "giỏi quá!",
+"text": "Giỏi quá!",
+"out": "vocab-game/assets/voice/vi/hb06580ce65.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tuyệt vời!",
+"text": "Tuyệt vời!",
+"out": "vocab-game/assets/voice/vi/h25a4f6fb70.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "siêu quá!",
+"text": "Siêu quá!",
+"out": "vocab-game/assets/voice/vi/h0c27205dc2.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "tiếp tục nào!",
+"text": "Tiếp tục nào!",
+"out": "vocab-game/assets/voice/vi/hb4fd3b02dd.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "đúng rồi!",
+"text": "Đúng rồi!",
+"out": "vocab-game/assets/voice/vi/h4a168c4cc3.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bé giỏi lắm!",
+"text": "Bé giỏi lắm!",
+"out": "vocab-game/assets/voice/vi/h7309b15153.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "cô ong khen bé đấy!",
+"text": "Cô Ong khen bé đấy!",
+"out": "vocab-game/assets/voice/vi/hb8100095d1.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "chưa đúng, mình thử lại nhé!",
+"text": "Chưa đúng, mình thử lại nhé!",
+"out": "vocab-game/assets/voice/vi/h7dd22ed9af.mp3"
+},
+{
+"game": "vocab",
+"lang": "vi",
+"key": "bé học xong bài rồi! giỏi quá!",
+"text": "Bé học xong bài rồi! Giỏi quá!",
+"out": "vocab-game/assets/voice/vi/h2076bc6d96.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "red",
+"text": "red",
+"out": "vocab-game/assets/voice/en/habec0bd86d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "blue",
+"text": "blue",
+"out": "vocab-game/assets/voice/en/h0544f340c5.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "green",
+"text": "green",
+"out": "vocab-game/assets/voice/en/hc5bc979881.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "yellow",
+"text": "yellow",
+"out": "vocab-game/assets/voice/en/h26705445f0.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "orange",
+"text": "orange",
+"out": "vocab-game/assets/voice/en/ha5b7ca953a.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "pink",
+"text": "pink",
+"out": "vocab-game/assets/voice/en/h2f88f0404b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "purple",
+"text": "purple",
+"out": "vocab-game/assets/voice/en/hb9b93cacb6.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "black",
+"text": "black",
+"out": "vocab-game/assets/voice/en/h3ea1a08f79.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "white",
+"text": "white",
+"out": "vocab-game/assets/voice/en/hc0fad674fe.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "brown",
+"text": "brown",
+"out": "vocab-game/assets/voice/en/hc900340e19.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "one",
+"text": "one",
+"out": "vocab-game/assets/voice/en/h2c61a3ba88.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "two",
+"text": "two",
+"out": "vocab-game/assets/voice/en/hfae2c765c3.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "three",
+"text": "three",
+"out": "vocab-game/assets/voice/en/haf56e89de9.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "four",
+"text": "four",
+"out": "vocab-game/assets/voice/en/hc32cac2b76.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "five",
+"text": "five",
+"out": "vocab-game/assets/voice/en/hb4608cf38b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "six",
+"text": "six",
+"out": "vocab-game/assets/voice/en/ha426614563.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "seven",
+"text": "seven",
+"out": "vocab-game/assets/voice/en/h2d47edff38.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "eight",
+"text": "eight",
+"out": "vocab-game/assets/voice/en/h8746921c5f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "nine",
+"text": "nine",
+"out": "vocab-game/assets/voice/en/h2c14de06cd.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "ten",
+"text": "ten",
+"out": "vocab-game/assets/voice/en/h543d67143e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cat",
+"text": "cat",
+"out": "vocab-game/assets/voice/en/hdf1d5c972d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "dog",
+"text": "dog",
+"out": "vocab-game/assets/voice/en/hc3dd1cc798.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "fish",
+"text": "fish",
+"out": "vocab-game/assets/voice/en/hf3c6270268.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bird",
+"text": "bird",
+"out": "vocab-game/assets/voice/en/h043e8d6ff5.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "duck",
+"text": "duck",
+"out": "vocab-game/assets/voice/en/hbe4ac8d440.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cow",
+"text": "cow",
+"out": "vocab-game/assets/voice/en/hd3b800967d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "pig",
+"text": "pig",
+"out": "vocab-game/assets/voice/en/he62564550e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "horse",
+"text": "horse",
+"out": "vocab-game/assets/voice/en/hbe222e9c52.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "frog",
+"text": "frog",
+"out": "vocab-game/assets/voice/en/h0cc123dfc2.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "rabbit",
+"text": "rabbit",
+"out": "vocab-game/assets/voice/en/h0c264cb9f8.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "ball",
+"text": "ball",
+"out": "vocab-game/assets/voice/en/h282961f0da.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "doll",
+"text": "doll",
+"out": "vocab-game/assets/voice/en/h51abfb5152.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "kite",
+"text": "kite",
+"out": "vocab-game/assets/voice/en/h93f1476004.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "car",
+"text": "car",
+"out": "vocab-game/assets/voice/en/h7888d2d9cc.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "robot",
+"text": "robot",
+"out": "vocab-game/assets/voice/en/ha9d57da280.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "teddy",
+"text": "teddy",
+"out": "vocab-game/assets/voice/en/h4b39be9b7c.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "balloon",
+"text": "balloon",
+"out": "vocab-game/assets/voice/en/h457f109f36.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "train",
+"text": "train",
+"out": "vocab-game/assets/voice/en/h13fe4c5ba7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "ear",
+"text": "ear",
+"out": "vocab-game/assets/voice/en/hdbde913c0d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "nose",
+"text": "nose",
+"out": "vocab-game/assets/voice/en/h99931ca91c.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "mouth",
+"text": "mouth",
+"out": "vocab-game/assets/voice/en/hdc0ba5f0d4.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "eye",
+"text": "eye",
+"out": "vocab-game/assets/voice/en/h94e51e8950.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "hand",
+"text": "hand",
+"out": "vocab-game/assets/voice/en/h803d33294a.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "foot",
+"text": "foot",
+"out": "vocab-game/assets/voice/en/h6d27094b1e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "leg",
+"text": "leg",
+"out": "vocab-game/assets/voice/en/hcf13b2ad9e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "arm",
+"text": "arm",
+"out": "vocab-game/assets/voice/en/h8a678e60fa.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tooth",
+"text": "tooth",
+"out": "vocab-game/assets/voice/en/hcb4e25a5e0.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "apple",
+"text": "apple",
+"out": "vocab-game/assets/voice/en/ha07ab6975c.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "banana",
+"text": "banana",
+"out": "vocab-game/assets/voice/en/h9d9310ff5e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "milk",
+"text": "milk",
+"out": "vocab-game/assets/voice/en/hc216c84a26.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bread",
+"text": "bread",
+"out": "vocab-game/assets/voice/en/h33ad2b356e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "egg",
+"text": "egg",
+"out": "vocab-game/assets/voice/en/hc21b1707ed.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "rice",
+"text": "rice",
+"out": "vocab-game/assets/voice/en/h0329a01a5b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cake",
+"text": "cake",
+"out": "vocab-game/assets/voice/en/hca629d7863.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "juice",
+"text": "juice",
+"out": "vocab-game/assets/voice/en/h2f6c522cdc.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "ice cream",
+"text": "ice cream",
+"out": "vocab-game/assets/voice/en/h9cf9f6c138.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cookie",
+"text": "cookie",
+"out": "vocab-game/assets/voice/en/h126e7b7911.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "mother",
+"text": "mother",
+"out": "vocab-game/assets/voice/en/h56317db2be.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "father",
+"text": "father",
+"out": "vocab-game/assets/voice/en/hc9ac73d928.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sister",
+"text": "sister",
+"out": "vocab-game/assets/voice/en/heafa40bdb5.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "brother",
+"text": "brother",
+"out": "vocab-game/assets/voice/en/hc1830a2abf.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "baby",
+"text": "baby",
+"out": "vocab-game/assets/voice/en/h76ba84fca3.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "grandmother",
+"text": "grandmother",
+"out": "vocab-game/assets/voice/en/h9557f45b36.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "grandfather",
+"text": "grandfather",
+"out": "vocab-game/assets/voice/en/h3ec2ea4910.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "hat",
+"text": "hat",
+"out": "vocab-game/assets/voice/en/haf36674316.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "shoes",
+"text": "shoes",
+"out": "vocab-game/assets/voice/en/ha991c33f5f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "t-shirt",
+"text": "T-shirt",
+"out": "vocab-game/assets/voice/en/h695e64c3b1.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "dress",
+"text": "dress",
+"out": "vocab-game/assets/voice/en/h28f35e507d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "socks",
+"text": "socks",
+"out": "vocab-game/assets/voice/en/ha1c56a0388.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "jeans",
+"text": "jeans",
+"out": "vocab-game/assets/voice/en/h592536b22b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "coat",
+"text": "coat",
+"out": "vocab-game/assets/voice/en/h92448b5663.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "gloves",
+"text": "gloves",
+"out": "vocab-game/assets/voice/en/hd6f6491f5c.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "book",
+"text": "book",
+"out": "vocab-game/assets/voice/en/ha847cc9b46.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "pen",
+"text": "pen",
+"out": "vocab-game/assets/voice/en/ha8760ce20e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "pencil",
+"text": "pencil",
+"out": "vocab-game/assets/voice/en/h6053b06ead.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "ruler",
+"text": "ruler",
+"out": "vocab-game/assets/voice/en/hf547269e85.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bag",
+"text": "bag",
+"out": "vocab-game/assets/voice/en/h143334f7b2.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "teacher",
+"text": "teacher",
+"out": "vocab-game/assets/voice/en/h7569d7072f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "school",
+"text": "school",
+"out": "vocab-game/assets/voice/en/h8d5c914298.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "eraser",
+"text": "eraser",
+"out": "vocab-game/assets/voice/en/h6d483a73bd.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "crayon",
+"text": "crayon",
+"out": "vocab-game/assets/voice/en/h309a5c5eae.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "computer",
+"text": "computer",
+"out": "vocab-game/assets/voice/en/hc12557b0d5.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bed",
+"text": "bed",
+"out": "vocab-game/assets/voice/en/h1e857cb071.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "chair",
+"text": "chair",
+"out": "vocab-game/assets/voice/en/hd046872fb4.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "door",
+"text": "door",
+"out": "vocab-game/assets/voice/en/he39afbc12f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "window",
+"text": "window",
+"out": "vocab-game/assets/voice/en/h9f18f292a3.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "lamp",
+"text": "lamp",
+"out": "vocab-game/assets/voice/en/h9d4ae49971.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sofa",
+"text": "sofa",
+"out": "vocab-game/assets/voice/en/h9ff8485fa9.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bath",
+"text": "bath",
+"out": "vocab-game/assets/voice/en/h9427f5e40a.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tv",
+"text": "TV",
+"out": "vocab-game/assets/voice/en/h7c21449666.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "house",
+"text": "house",
+"out": "vocab-game/assets/voice/en/hdab15eb18e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "garden",
+"text": "garden",
+"out": "vocab-game/assets/voice/en/hd8c6bbd543.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sun",
+"text": "sun",
+"out": "vocab-game/assets/voice/en/he53351e494.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "rain",
+"text": "rain",
+"out": "vocab-game/assets/voice/en/h4ef5158b03.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "snow",
+"text": "snow",
+"out": "vocab-game/assets/voice/en/h2ebf20b637.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cloud",
+"text": "cloud",
+"out": "vocab-game/assets/voice/en/hdbab217468.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tree",
+"text": "tree",
+"out": "vocab-game/assets/voice/en/hc26fdcf0ce.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "flower",
+"text": "flower",
+"out": "vocab-game/assets/voice/en/h4e391809a4.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sea",
+"text": "sea",
+"out": "vocab-game/assets/voice/en/h945a275c58.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "mountain",
+"text": "mountain",
+"out": "vocab-game/assets/voice/en/h1291b47df1.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "moon",
+"text": "moon",
+"out": "vocab-game/assets/voice/en/hdc0f12bf8e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "star",
+"text": "star",
+"out": "vocab-game/assets/voice/en/h7cc936bfe2.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "run",
+"text": "run",
+"out": "vocab-game/assets/voice/en/h1b84ca473f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "jump",
+"text": "jump",
+"out": "vocab-game/assets/voice/en/h6ae3d48157.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "swim",
+"text": "swim",
+"out": "vocab-game/assets/voice/en/hbcc441ba5d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sing",
+"text": "sing",
+"out": "vocab-game/assets/voice/en/hbb0c742120.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "dance",
+"text": "dance",
+"out": "vocab-game/assets/voice/en/h80c5971b1e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "read",
+"text": "read",
+"out": "vocab-game/assets/voice/en/h1c1e894075.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "draw",
+"text": "draw",
+"out": "vocab-game/assets/voice/en/heaaeaf267b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sleep",
+"text": "sleep",
+"out": "vocab-game/assets/voice/en/h884afaf854.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "eat",
+"text": "eat",
+"out": "vocab-game/assets/voice/en/h297795acc6.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "ride",
+"text": "ride",
+"out": "vocab-game/assets/voice/en/he00f7839eb.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "doctor",
+"text": "doctor",
+"out": "vocab-game/assets/voice/en/h7664f8f7b6.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "farmer",
+"text": "farmer",
+"out": "vocab-game/assets/voice/en/ha625c47499.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cook",
+"text": "cook",
+"out": "vocab-game/assets/voice/en/h29ceb02a35.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "pilot",
+"text": "pilot",
+"out": "vocab-game/assets/voice/en/hc3a7dae1ea.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "firefighter",
+"text": "firefighter",
+"out": "vocab-game/assets/voice/en/h2380c6fe9c.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "singer",
+"text": "singer",
+"out": "vocab-game/assets/voice/en/h37022a6a01.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "police officer",
+"text": "police officer",
+"out": "vocab-game/assets/voice/en/h12efa7d884.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "nurse",
+"text": "nurse",
+"out": "vocab-game/assets/voice/en/h3ed04dfbcc.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "mechanic",
+"text": "mechanic",
+"out": "vocab-game/assets/voice/en/ha2d8e9929a.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "artist",
+"text": "artist",
+"out": "vocab-game/assets/voice/en/hec920b9e4e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "park",
+"text": "park",
+"out": "vocab-game/assets/voice/en/h68e8600ad8.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "zoo",
+"text": "zoo",
+"out": "vocab-game/assets/voice/en/h767f4e7250.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "hospital",
+"text": "hospital",
+"out": "vocab-game/assets/voice/en/h15ae2e29a2.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "beach",
+"text": "beach",
+"out": "vocab-game/assets/voice/en/h770b6325a1.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "library",
+"text": "library",
+"out": "vocab-game/assets/voice/en/h364220e004.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cinema",
+"text": "cinema",
+"out": "vocab-game/assets/voice/en/h016bd15fe7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "supermarket",
+"text": "supermarket",
+"out": "vocab-game/assets/voice/en/he61635129f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bank",
+"text": "bank",
+"out": "vocab-game/assets/voice/en/he58b8e7821.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "church",
+"text": "church",
+"out": "vocab-game/assets/voice/en/h1b5a2ea7a1.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "stadium",
+"text": "stadium",
+"out": "vocab-game/assets/voice/en/ha5610ae392.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bike",
+"text": "bike",
+"out": "vocab-game/assets/voice/en/hc28a2ec2ae.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bus",
+"text": "bus",
+"out": "vocab-game/assets/voice/en/hf7deead4b7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "plane",
+"text": "plane",
+"out": "vocab-game/assets/voice/en/hef7fb47b88.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "boat",
+"text": "boat",
+"out": "vocab-game/assets/voice/en/hd2c44ae66a.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "helicopter",
+"text": "helicopter",
+"out": "vocab-game/assets/voice/en/hb84041862b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "motorbike",
+"text": "motorbike",
+"out": "vocab-game/assets/voice/en/hde3a5876a1.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "taxi",
+"text": "taxi",
+"out": "vocab-game/assets/voice/en/h277fc6b5ec.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "rocket",
+"text": "rocket",
+"out": "vocab-game/assets/voice/en/h735cfdd078.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tractor",
+"text": "tractor",
+"out": "vocab-game/assets/voice/en/h42e47922b0.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "subway",
+"text": "subway",
+"out": "vocab-game/assets/voice/en/hd2214a7504.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "elephant",
+"text": "elephant",
+"out": "vocab-game/assets/voice/en/hcfd85e1f64.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "monkey",
+"text": "monkey",
+"out": "vocab-game/assets/voice/en/h2b798c24c4.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tiger",
+"text": "tiger",
+"out": "vocab-game/assets/voice/en/hb3a8daa47f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "lion",
+"text": "lion",
+"out": "vocab-game/assets/voice/en/h2a7a4c1454.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "giraffe",
+"text": "giraffe",
+"out": "vocab-game/assets/voice/en/h725128c101.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "zebra",
+"text": "zebra",
+"out": "vocab-game/assets/voice/en/h1a0379e4b7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "bear",
+"text": "bear",
+"out": "vocab-game/assets/voice/en/hd6502fa1e5.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "panda",
+"text": "panda",
+"out": "vocab-game/assets/voice/en/h618ea49040.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "penguin",
+"text": "penguin",
+"out": "vocab-game/assets/voice/en/h959a42f3bb.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "dolphin",
+"text": "dolphin",
+"out": "vocab-game/assets/voice/en/hc4ce66ea8f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "kangaroo",
+"text": "kangaroo",
+"out": "vocab-game/assets/voice/en/had2bd27a2e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "crocodile",
+"text": "crocodile",
+"out": "vocab-game/assets/voice/en/h02c5e71a00.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "happy",
+"text": "happy",
+"out": "vocab-game/assets/voice/en/h769d6168de.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "sad",
+"text": "sad",
+"out": "vocab-game/assets/voice/en/hec174e738b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "angry",
+"text": "angry",
+"out": "vocab-game/assets/voice/en/hfc5702d840.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tired",
+"text": "tired",
+"out": "vocab-game/assets/voice/en/h89c96f3ee6.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "hungry",
+"text": "hungry",
+"out": "vocab-game/assets/voice/en/hcbbc038ed8.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "thirsty",
+"text": "thirsty",
+"out": "vocab-game/assets/voice/en/h03ca4006c2.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "scared",
+"text": "scared",
+"out": "vocab-game/assets/voice/en/h2c1b3f07af.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "surprised",
+"text": "surprised",
+"out": "vocab-game/assets/voice/en/h1fa233cc8e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "hot",
+"text": "hot",
+"out": "vocab-game/assets/voice/en/hfead0f3c5b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "cold",
+"text": "cold",
+"out": "vocab-game/assets/voice/en/h364ee36408.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "football",
+"text": "football",
+"out": "vocab-game/assets/voice/en/h05512df3c1.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "badminton",
+"text": "badminton",
+"out": "vocab-game/assets/voice/en/h19adbc47a7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tennis",
+"text": "tennis",
+"out": "vocab-game/assets/voice/en/h57ed316fd9.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "basketball",
+"text": "basketball",
+"out": "vocab-game/assets/voice/en/hf4ccc88aeb.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "chess",
+"text": "chess",
+"out": "vocab-game/assets/voice/en/h851d104b21.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "fishing",
+"text": "fishing",
+"out": "vocab-game/assets/voice/en/h618a229429.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "camping",
+"text": "camping",
+"out": "vocab-game/assets/voice/en/h0affeed41e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "piano",
+"text": "piano",
+"out": "vocab-game/assets/voice/en/hf5e1ce0c09.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "photography",
+"text": "photography",
+"out": "vocab-game/assets/voice/en/hdd3eb6a658.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "climbing",
+"text": "climbing",
+"out": "vocab-game/assets/voice/en/h6fd9f43744.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "big",
+"text": "big",
+"out": "vocab-game/assets/voice/en/h1a25004fb7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "small",
+"text": "small",
+"out": "vocab-game/assets/voice/en/hdfff9499cc.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "fast",
+"text": "fast",
+"out": "vocab-game/assets/voice/en/h328e876bbc.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "slow",
+"text": "slow",
+"out": "vocab-game/assets/voice/en/hf5c5d51b6d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "old",
+"text": "old",
+"out": "vocab-game/assets/voice/en/h43d46066c0.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "young",
+"text": "young",
+"out": "vocab-game/assets/voice/en/h3a4573141e.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tall",
+"text": "tall",
+"out": "vocab-game/assets/voice/en/hce3baf7c64.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "short",
+"text": "short",
+"out": "vocab-game/assets/voice/en/h30309eb204.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "open",
+"text": "open",
+"out": "vocab-game/assets/voice/en/h482e0de5a2.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "close",
+"text": "close",
+"out": "vocab-game/assets/voice/en/h73706952ca.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "up",
+"text": "up",
+"out": "vocab-game/assets/voice/en/h7bc045395f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "down",
+"text": "down",
+"out": "vocab-game/assets/voice/en/hd231e37b52.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "day",
+"text": "day",
+"out": "vocab-game/assets/voice/en/h72cf4074ca.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "night",
+"text": "night",
+"out": "vocab-game/assets/voice/en/h4a518504a6.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "clean",
+"text": "clean",
+"out": "vocab-game/assets/voice/en/h8c4fa6d67f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "dirty",
+"text": "dirty",
+"out": "vocab-game/assets/voice/en/hc270aba909.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "heavy",
+"text": "heavy",
+"out": "vocab-game/assets/voice/en/hbe76d0538f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "light",
+"text": "light",
+"out": "vocab-game/assets/voice/en/h7cb294f9ce.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "full",
+"text": "full",
+"out": "vocab-game/assets/voice/en/h150ec51cfb.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "empty",
+"text": "empty",
+"out": "vocab-game/assets/voice/en/h8931d7fbdb.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "i brush my teeth every morning.",
+"text": "I brush my teeth every morning.",
+"out": "vocab-game/assets/voice/en/h5f959cfdd7.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "she goes to school by bus.",
+"text": "She goes to school by bus.",
+"out": "vocab-game/assets/voice/en/hcc52838724.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "we play football in the park.",
+"text": "We play football in the park.",
+"out": "vocab-game/assets/voice/en/h4a345942aa.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "my father is a doctor. he works in a hospital.",
+"text": "My father is a doctor. He works in a hospital.",
+"out": "vocab-game/assets/voice/en/h146a9a557b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "it is raining. take your umbrella.",
+"text": "It is raining. Take your umbrella.",
+"out": "vocab-game/assets/voice/en/h3d14531683.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "i am hungry. i want to eat something.",
+"text": "I am hungry. I want to eat something.",
+"out": "vocab-game/assets/voice/en/hce1c084671.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "fish live in the water.",
+"text": "Fish live in the water.",
+"out": "vocab-game/assets/voice/en/hd9f20a9f1b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "there are seven days in a week.",
+"text": "There are seven days in a week.",
+"out": "vocab-game/assets/voice/en/h24f55be751.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "the sun is very hot today.",
+"text": "The sun is very hot today.",
+"out": "vocab-game/assets/voice/en/hdffdec0f1d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "birds can fly.",
+"text": "Birds can fly.",
+"out": "vocab-game/assets/voice/en/hfeb5aaf4c3.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "a giraffe has a long neck.",
+"text": "A giraffe has a long neck.",
+"out": "vocab-game/assets/voice/en/hea4aec318d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "please close the door. it is cold.",
+"text": "Please close the door. It is cold.",
+"out": "vocab-game/assets/voice/en/h974aa61ee4.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "monday, tuesday, wednesday, thursday.",
+"text": "Monday, Tuesday, Wednesday, Thursday.",
+"out": "vocab-game/assets/voice/en/hd57303a8c3.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "thursday, friday, saturday.",
+"text": "Thursday, Friday, Saturday.",
+"out": "vocab-game/assets/voice/en/h4542562843.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "saturday, sunday, monday.",
+"text": "Saturday, Sunday, Monday.",
+"out": "vocab-game/assets/voice/en/h409da82cb3.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "monday, tuesday, wednesday.",
+"text": "Monday, Tuesday, Wednesday.",
+"out": "vocab-game/assets/voice/en/h13149dd9ef.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "friday, saturday, sunday.",
+"text": "Friday, Saturday, Sunday.",
+"out": "vocab-game/assets/voice/en/h2ab284fda9.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "tuesday, wednesday, thursday.",
+"text": "Tuesday, Wednesday, Thursday.",
+"out": "vocab-game/assets/voice/en/h049b90b30b.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "hello! let us learn new words.",
+"text": "Hello! Let us learn new words.",
+"out": "vocab-game/assets/voice/en/h4fcbc92074.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "keep going!",
+"text": "Keep going!",
+"out": "vocab-game/assets/voice/en/h684a101eea.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "super!",
+"text": "Super!",
+"out": "vocab-game/assets/voice/en/h389338fcfe.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "awesome!",
+"text": "Awesome!",
+"out": "vocab-game/assets/voice/en/h2e4a64625c.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "great job!",
+"text": "Great job!",
+"out": "vocab-game/assets/voice/en/h67029b806f.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "wow!",
+"text": "Wow!",
+"out": "vocab-game/assets/voice/en/h264effe085.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "that's right!",
+"text": "That's right!",
+"out": "vocab-game/assets/voice/en/he3186423e5.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "well done!",
+"text": "Well done!",
+"out": "vocab-game/assets/voice/en/h6ef702d82d.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "little bee says well done!",
+"text": "Little Bee says well done!",
+"out": "vocab-game/assets/voice/en/h8dd1124148.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "not quite, let's try again!",
+"text": "Not quite, let's try again!",
+"out": "vocab-game/assets/voice/en/hb9368e63ce.mp3"
+},
+{
+"game": "vocab",
+"lang": "en",
+"key": "lesson done! well done!",
+"text": "Lesson done! Well done!",
+"out": "vocab-game/assets/voice/en/heff8bb8f66.mp3"
+}
+]

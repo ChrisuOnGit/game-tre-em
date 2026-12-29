@@ -1,0 +1,12 @@
+Nhạc nền / Background music
+
+Tất cả các bản nhạc trong thư mục này (vuon-sang, nhay-nhot, di-dao, hop-nhac-nho, tau-hoa-nho,
+chu-ong-vui, hoan-ho, tuyet-voi) là nhạc không lời được sáng tác riêng cho các game này bằng code
+(voice/tools/compose.py) ngày 29/12/2026. Không dùng bài hát hay đoạn nhạc của người khác.
+Âm thanh nhạc cụ lấy từ bộ FluidR3_GM SoundFont (giấy phép MIT, Frank Wen), phát bằng FluidSynth.
+Được dùng tự do trong các game này, không mất phí bản quyền.
+
+All tracks here are original instrumental pieces composed for these games from code
+(voice/tools/compose.py) on 2026-12-29. No third-party music is used. Instrument sounds come
+from the FluidR3_GM SoundFont (MIT licence, Frank Wen), rendered with FluidSynth.
+Royalty-free for these games.

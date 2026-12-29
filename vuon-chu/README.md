@@ -33,3 +33,9 @@ Tiến độ của bé chỉ lưu trong trình duyệt trên máy đó (localSto
 ## Mã nguồn
 
 Thư mục `src/` chứa mã nguồn tách rời (data.js, core.js, sound.js, scene.js, face.js, app.js, extra.js và CSS). Hai file .html ở trên là bản gộp sẵn từ các file này.
+
+## Giọng đọc và nhạc nền
+
+Giọng đọc (giọng của bố, tạo bằng VieNeu-TTS) và nhạc nền không lời nằm trong thư mục `assets` cạnh file game. Giữ thư mục này cạnh file .html khi chép game sang máy khác. Trong cài đặt có thanh âm lượng giọng đọc và lựa chọn "Bản nhạc có sẵn" hoặc "Nhạc tự tạo". Giấy phép nhạc ở `assets/music/LICENSES.txt`.
+
+Mọi từ và câu trong bộ từ vựng (322 mục tiếng Việt, 223 mục tiếng Anh) đều có giọng đọc sẵn, kèm lời khen của Cô Ong khi bé trả lời đúng liên tục và câu chúc khi xong bài. Hai bản điện thoại và máy tính dùng chung thư mục `assets`. Game không còn dùng giọng Claude.

@@ -11,15 +11,16 @@
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
     const m = ctx.createGain(); const comp = ctx.createDynamicsCompressor(); m.connect(comp).connect(ctx.destination); bus.master = m;
-    for (const k of ['music', 'fx', 'amb']) { bus[k] = ctx.createGain(); bus[k].connect(m); }
+    for (const k of ['music', 'fx', 'amb', 'voice']) { bus[k] = ctx.createGain(); bus[k].connect(m); }
     bus.duck = ctx.createGain(); bus.duck.connect(bus.music); // nhạc đi qua duck để nhỏ dần khi tạm dừng
+    if (window.VP) window.VP.attach(ctx, bus.voice, bus.duck);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     VC.applyAudio(); return true;
   }
   VC.applyAudio = () => {
     if (!ctx) return; const a = A(); const t = ctx.currentTime;
     bus.master.gain.setTargetAtTime(a.mute ? 0 : a.master, t, 0.05);
-    bus.music.gain.setTargetAtTime(a.music, t, 0.05); bus.fx.gain.setTargetAtTime(a.fx, t, 0.05); bus.amb.gain.setTargetAtTime(a.amb, t, 0.05);
+    bus.music.gain.setTargetAtTime(a.music, t, 0.05); bus.fx.gain.setTargetAtTime(a.fx, t, 0.05); bus.amb.gain.setTargetAtTime(a.amb, t, 0.05); bus.voice.gain.setTargetAtTime(Math.min(1, a.voice * 1.1), t, 0.05);
   };
   VC.voiceVolume = () => { const a = A(); return a.mute ? 0 : Math.min(1, a.master * a.voice * 1.1); };
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -107,17 +108,31 @@
     const ahead = ctx.currentTime + 0.18;
     while (M.next < ahead) { playStep(M.next); M.next += 60 / M.song.bpm / 4; }
     // Lâu không chạm thì nhạc nhỏ dần
-    const idle = Date.now() - M.idleAt > 25000; if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); }
+    const idle = Date.now() - M.idleAt > 25000; // (bản nhạc có sẵn nhỏ dần ở hàm watchIdle bên dưới) if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); }
   }
+  // Bản nhạc có sẵn (nhạc không lời tự sáng tác cho game, trong assets/music); "Nhạc tự tạo" là nhạc do code sinh như trước
+  const TRACKS = { home: ['hop-nhac-nho'], lesson: ['di-dao', 'tau-hoa-nho'], game: ['nhay-nhot'] };
+  const useTrack = () => VC.me().musicMode !== 'gen' && window.VP && window.VP.musicNames().length > 0;
+  setInterval(() => { if (!ctx || !useTrack()) return; const idle = Date.now() - M.idleAt > 25000; if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); } }, 1000);
   VC.music = {
     play(theme) {
       if (!ensure()) return; M.idleAt = Date.now();
+      if (useTrack()) {
+        M.on = false; clearInterval(M.timer); M.theme = theme;
+        const list = (TRACKS[theme] || TRACKS.home).filter((n) => window.VP.hasMusic(n));
+        const cur = window.VP.musicPlaying();
+        if (!list.includes(cur)) window.VP.playMusic(list.length ? list[Math.floor(Math.random() * list.length)] : window.VP.musicNames()[0]);
+        bus.duck.gain.setTargetAtTime(1, ctx.currentTime, 0.2);
+        return;
+      }
+      if (window.VP) window.VP.stopMusic();
       if (M.on && M.theme === theme) return;
       M.theme = theme; pickSong(); M.step = 0; M.next = ctx.currentTime + 0.1;
       if (!M.on) { M.on = true; clearInterval(M.timer); M.timer = setInterval(loop, 40); }
       bus.duck.gain.setTargetAtTime(1, ctx.currentTime, 0.2);
     },
-    stop() { M.on = false; clearInterval(M.timer); },
+    stop() { M.on = false; clearInterval(M.timer); if (window.VP) window.VP.stopMusic(); },
+    restart() { const th = M.theme || 'home'; M.on = false; clearInterval(M.timer); if (window.VP) window.VP.stopMusic(); M.theme = null; VC.music.play(th); },
     level(n) { M.level = Math.max(0, Math.min(3, n)); },
     pause(p) { if (ctx) bus.duck.gain.setTargetAtTime(p ? 0.2 : 1, ctx.currentTime, 0.3); },
     touch() { M.idleAt = Date.now(); }

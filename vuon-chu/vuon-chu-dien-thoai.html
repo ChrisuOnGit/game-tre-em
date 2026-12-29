@@ -186,6 +186,126 @@ h1,h2,h3{margin:0;line-height:1.1}
 <div id="decor" aria-hidden="true"></div>
 <div id="app"><p style="padding:24px">Đang mở Vườn Chữ…</p></div>
 <script>window.VC_EDITION = 'phone';</script>
+<script src="assets/voice/index.js"></script>
+<script>
+/* Voice pack: plays the bundled clips (Chris's cloned voice) and background music.
+   Clips are listed in assets/voice/index.js, which sets window.VOICE_PACK:
+     { ext: 'mp3', base: 'assets/voice/', vi: { '<text, lower case>': '<file id>' }, en: {...},
+       music: { '<name>': 'assets/music/<file>.mp3' } }
+   Playback uses Web Audio when the page can fetch files (artifact, web server) and falls back to an
+   <audio> element when it cannot (a file opened straight from the computer).
+   VP.play(lang, text) resolves true when a clip played, false when there is none (the game then
+   uses its own fallback). */
+(function () {
+  'use strict';
+  const VP = (window.VP = window.VP || {});
+  const norm = (s) => String(s == null ? '' : s).normalize('NFC').replace(/\s+/g, ' ').trim().toLowerCase();
+  const pack = () => window.VOICE_PACK || null;
+  const clamp01 = (v) => Math.max(0, Math.min(1, +v || 0));
+  let ctx = null, voiceOut = null, musicOut = null, canFetch = !/^file:/i.test(location.protocol);
+  let voiceVol = () => 1, musicVol = () => 1;
+  VP.norm = norm;
+  VP.attach = (audioCtx, voiceNode, musicNode) => { ctx = audioCtx; voiceOut = voiceNode || null; musicOut = musicNode || null; };
+  VP.setVolumes = (voiceFn, musicFn) => { if (voiceFn) voiceVol = voiceFn; if (musicFn) musicVol = musicFn; };
+  VP.fileFor = (lang, text) => { const p = pack(); const f = p && p[lang] && p[lang][norm(text)]; return f ? (p.base || 'assets/voice/') + lang + '/' + f + '.' + (p.ext || 'mp3') : null; };
+  VP.has = (lang, text) => !!VP.fileFor(lang, text);
+  VP.count = (lang) => { const p = pack(); return p && p[lang] ? Object.keys(p[lang]).length : 0; };
+
+  const bufCache = new Map();
+  function decode(ab) {
+    return new Promise((res, rej) => { try { const pr = ctx.decodeAudioData(ab, res, rej); if (pr && pr.then) pr.then(res, rej); } catch (e) { rej(e); } });
+  }
+  function getBuf(url) {
+    if (!ctx || !canFetch || typeof fetch !== 'function') return Promise.resolve(null);
+    if (bufCache.has(url)) return bufCache.get(url);
+    const pr = fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((ab) => (ab ? decode(ab) : null)).catch(() => null);
+    bufCache.set(url, pr);
+    pr.then((b) => { if (!b) bufCache.delete(url); });
+    return pr;
+  }
+  VP.preload = (lang, texts) => { (texts || []).forEach((t) => { const u = VP.fileFor(lang, t); if (u) getBuf(u); }); };
+
+  // ---- one voice clip at a time ----
+  let cur = null, tok = 0;
+  VP.stop = () => {
+    tok++;
+    if (cur) { try { cur.stop ? cur.stop() : cur.pause(); } catch (e) { /* already stopped */ } cur = null; }
+  };
+  VP.speaking = () => !!cur;
+  VP.play = (lang, text) => new Promise(async (res) => {
+    const url = VP.fileFor(lang, text);
+    if (!url) return res(false);
+    VP.stop(); const my = tok;
+    const vol = clamp01(voiceVol());
+    if (vol < 0.01) return res(true);
+    let done = false, to = 0;
+    const fin = (ok) => { if (done) return; done = true; clearTimeout(to); if (my === tok) cur = null; res(ok); };
+    const buf = await getBuf(url);
+    if (my !== tok) return fin(true);
+    if (buf && ctx) {
+      try {
+        if (ctx.state === 'suspended') ctx.resume();
+        const s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = buf; g.gain.value = voiceOut ? 1 : vol; s.connect(g); g.connect(voiceOut || ctx.destination);
+        s.onended = () => fin(true); to = setTimeout(() => fin(true), (buf.duration + 0.5) * 1000);
+        cur = s; s.start(); return;
+      } catch (e) { /* fall back to <audio> */ }
+    }
+    try {
+      const a = new Audio(url); a.volume = vol; cur = a;
+      a.onended = () => fin(true); a.onerror = () => fin(false);
+      to = setTimeout(() => fin(true), 9000);
+      const p = a.play(); if (p && p.catch) p.catch(() => fin(false));
+    } catch (e) { fin(false); }
+  });
+  // play several texts one after another; returns false if any is missing (nothing is played then)
+  VP.playSeq = async (lang, texts) => {
+    if (!texts.every((t) => VP.has(lang, t))) return false;
+    for (const t of texts) { const my = tok; await VP.play(lang, t); if (tok !== my + 1) return true; }
+    return true;
+  };
+
+  // ---- background music (looping track) ----
+  const M = { name: null, src: null, el: null, gain: null, duck: 1 };
+  VP.musicNames = () => { const p = pack(); return p && p.music ? Object.keys(p.music) : []; };
+  VP.hasMusic = (name) => { const p = pack(); return !!(p && p.music && p.music[name]); };
+  VP.musicPlaying = () => M.name;
+  VP.stopMusic = () => {
+    if (M.src) { try { M.src.stop(); } catch (e) { /* stopped */ } }
+    if (M.el) { try { M.el.pause(); } catch (e) { /* stopped */ } }
+    M.src = M.el = M.gain = null; M.name = null;
+  };
+  const mVol = () => clamp01(musicVol()) * M.duck;
+  VP.updateMusicVolume = () => {
+    if (M.gain && ctx) M.gain.gain.setTargetAtTime(musicOut ? M.duck : mVol(), ctx.currentTime, 0.1);
+    if (M.el) M.el.volume = clamp01(mVol());
+  };
+  VP.duckMusic = (on) => { M.duck = on ? 0.3 : 1; VP.updateMusicVolume(); };
+  VP.playMusic = async (name) => {
+    if (M.name === name) return true;
+    VP.stopMusic();
+    const p = pack(); const url = p && p.music && p.music[name];
+    if (!url) return false;
+    M.name = name;
+    const buf = await getBuf(url);
+    if (M.name !== name) return true;
+    if (buf && ctx) {
+      try {
+        const s = ctx.createBufferSource(), g = ctx.createGain();
+        s.buffer = buf; s.loop = true; g.gain.value = musicOut ? M.duck : mVol();
+        s.connect(g); g.connect(musicOut || ctx.destination); s.start();
+        M.src = s; M.gain = g; return true;
+      } catch (e) { /* fall back */ }
+    }
+    try {
+      const a = new Audio(url); a.loop = true; a.volume = clamp01(mVol()); M.el = a;
+      const pr = a.play(); if (pr && pr.catch) pr.catch(() => {});
+      return true;
+    } catch (e) { M.name = null; return false; }
+  };
+})();
+
+</script>
 <script>
 // Vườn Chữ – bộ từ vựng chung cho bản điện thoại và bản máy tính.
 // Nội dung tự soạn theo chủ đề thường gặp ở tiểu học (Tiếng Việt lớp 1-5)
@@ -483,28 +603,40 @@ window.VC_DATA = {
   VC.fx = () => {}; // sound.js thay bằng âm thanh thật
 
   // ---------- Giọng đọc ----------
-  // Ưu tiên giọng có sẵn trên máy; nếu máy không có giọng của ngôn ngữ đó thì dùng giọng Claude (nếu trang được phép).
-  let ctts = null; const ttsReady = (async () => { try { if (window.claude && window.claude.use) ctts = await window.claude.use('tts'); } catch (e) { ctts = null; } })();
+  // Ưu tiên giọng của bố (các đoạn ghi sẵn trong assets/voice, tạo bằng VieNeu-TTS); câu nào chưa có thì dùng giọng có sẵn trên máy.
+  const VPk = () => window.VP || null;
   const voiceFor = (lang) => {
     try { const vs = speechSynthesis.getVoices(); const want = lang === 'vi' ? 'vi' : 'en';
       return vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(want) && /premium|enhanced|natural/i.test(v.name)) || vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(want)) || null; } catch (e) { return null; }
   };
   try { speechSynthesis.onvoiceschanged = () => VC.onVoices && VC.onVoices(); } catch (e) { /* không có */ }
-  VC.voiceInfo = (lang) => ({ device: !!voiceFor(lang), claude: !!ctts });
-  VC.canSpeak = (lang) => { const m = store.settings.voice; if (m === 'off') return false; if (m === 'device') return !!voiceFor(lang); if (m === 'claude') return !!ctts; return !!voiceFor(lang) || !!ctts; };
+  const mode = () => { const m = store.settings.voice; return m === 'claude' ? 'auto' : m; };
+  VC.voiceInfo = (lang) => ({ device: !!voiceFor(lang), pack: !!(VPk() && VPk().count(lang)) });
+  VC.canSpeak = (lang) => { const m = mode(); if (m === 'off') return false; if (m === 'device') return !!voiceFor(lang); return !!voiceFor(lang) || VC.voiceInfo(lang).pack; };
+  function speakDevice(text, lang) {
+    const v = voiceFor(lang); if (!v) return;
+    const rate = store.settings.rate || 0.9;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; u.volume = VC.voiceVolume ? VC.voiceVolume() : 1; if (!u.volume) return; speechSynthesis.speak(u); } catch (e) { /* không đọc được */ }
+  }
+  // Đọc một câu; trả về sau khi đọc xong (với giọng ghi sẵn)
   VC.speak = async (text, lang) => {
-    const m = store.settings.voice; if (m === 'off' || !text) return;
-    const rate = store.settings.rate || 0.9; const v = voiceFor(lang);
-    const useDevice = v && (m === 'device' || m === 'auto');
-    if (useDevice) {
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; u.volume = VC.voiceVolume ? VC.voiceVolume() : 1; if (!u.volume) return; speechSynthesis.speak(u); return; } catch (e) { /* thử giọng Claude */ }
+    const m = mode(); if (m === 'off' || !text) return;
+    const vp = VPk();
+    if (m !== 'device' && vp && vp.has(lang, text)) {
+      try { speechSynthesis.cancel(); } catch (e) { /* không có */ }
+      if (await vp.play(lang, text)) return;
     }
-    if (m === 'device') return;
-    if (VC.voiceVolume && !VC.voiceVolume()) return;
-    await ttsReady;
-    if (ctts) { try { await ctts.speak(text, { language: lang, rate: Math.max(0.7, Math.min(1.5, rate)) }); } catch (e) { /* bị từ chối hoặc tạm giới hạn */ } }
+    speakDevice(text, lang);
   };
-  VC.ttsReady = ttsReady;
+  // Đọc nhiều câu nối nhau; câu nào không có giọng ghi sẵn thì bỏ qua (riêng câu đầu vẫn dùng giọng máy)
+  VC.speakSeq = async (lang, texts) => {
+    const vp = VPk();
+    for (let i = 0; i < texts.length; i++) {
+      const t = texts[i]; if (!t) continue;
+      if (i === 0 || (mode() !== 'device' && vp && vp.has(lang, t))) await VC.speak(t, lang);
+    }
+  };
+  VC.hush = () => { const vp = VPk(); if (vp) vp.stop(); try { speechSynthesis.cancel(); } catch (e) { /* không có */ } };
 
   // ---------- Tạo câu hỏi ----------
   // Mỗi câu hỏi: { kind, item, topic, ... }. Giao diện vẽ theo kind.
@@ -639,15 +771,16 @@ window.VC_DATA = {
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return true; }
     try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return false; }
     const m = ctx.createGain(); const comp = ctx.createDynamicsCompressor(); m.connect(comp).connect(ctx.destination); bus.master = m;
-    for (const k of ['music', 'fx', 'amb']) { bus[k] = ctx.createGain(); bus[k].connect(m); }
+    for (const k of ['music', 'fx', 'amb', 'voice']) { bus[k] = ctx.createGain(); bus[k].connect(m); }
     bus.duck = ctx.createGain(); bus.duck.connect(bus.music); // nhạc đi qua duck để nhỏ dần khi tạm dừng
+    if (window.VP) window.VP.attach(ctx, bus.voice, bus.duck);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     VC.applyAudio(); return true;
   }
   VC.applyAudio = () => {
     if (!ctx) return; const a = A(); const t = ctx.currentTime;
     bus.master.gain.setTargetAtTime(a.mute ? 0 : a.master, t, 0.05);
-    bus.music.gain.setTargetAtTime(a.music, t, 0.05); bus.fx.gain.setTargetAtTime(a.fx, t, 0.05); bus.amb.gain.setTargetAtTime(a.amb, t, 0.05);
+    bus.music.gain.setTargetAtTime(a.music, t, 0.05); bus.fx.gain.setTargetAtTime(a.fx, t, 0.05); bus.amb.gain.setTargetAtTime(a.amb, t, 0.05); bus.voice.gain.setTargetAtTime(Math.min(1, a.voice * 1.1), t, 0.05);
   };
   VC.voiceVolume = () => { const a = A(); return a.mute ? 0 : Math.min(1, a.master * a.voice * 1.1); };
   const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
@@ -735,17 +868,31 @@ window.VC_DATA = {
     const ahead = ctx.currentTime + 0.18;
     while (M.next < ahead) { playStep(M.next); M.next += 60 / M.song.bpm / 4; }
     // Lâu không chạm thì nhạc nhỏ dần
-    const idle = Date.now() - M.idleAt > 25000; if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); }
+    const idle = Date.now() - M.idleAt > 25000; // (bản nhạc có sẵn nhỏ dần ở hàm watchIdle bên dưới) if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); }
   }
+  // Bản nhạc có sẵn (nhạc không lời tự sáng tác cho game, trong assets/music); "Nhạc tự tạo" là nhạc do code sinh như trước
+  const TRACKS = { home: ['hop-nhac-nho'], lesson: ['di-dao', 'tau-hoa-nho'], game: ['nhay-nhot'] };
+  const useTrack = () => VC.me().musicMode !== 'gen' && window.VP && window.VP.musicNames().length > 0;
+  setInterval(() => { if (!ctx || !useTrack()) return; const idle = Date.now() - M.idleAt > 25000; if (idle !== M.ducked) { M.ducked = idle; bus.duck.gain.setTargetAtTime(idle ? 0.25 : 1, ctx.currentTime, 0.6); } }, 1000);
   VC.music = {
     play(theme) {
       if (!ensure()) return; M.idleAt = Date.now();
+      if (useTrack()) {
+        M.on = false; clearInterval(M.timer); M.theme = theme;
+        const list = (TRACKS[theme] || TRACKS.home).filter((n) => window.VP.hasMusic(n));
+        const cur = window.VP.musicPlaying();
+        if (!list.includes(cur)) window.VP.playMusic(list.length ? list[Math.floor(Math.random() * list.length)] : window.VP.musicNames()[0]);
+        bus.duck.gain.setTargetAtTime(1, ctx.currentTime, 0.2);
+        return;
+      }
+      if (window.VP) window.VP.stopMusic();
       if (M.on && M.theme === theme) return;
       M.theme = theme; pickSong(); M.step = 0; M.next = ctx.currentTime + 0.1;
       if (!M.on) { M.on = true; clearInterval(M.timer); M.timer = setInterval(loop, 40); }
       bus.duck.gain.setTargetAtTime(1, ctx.currentTime, 0.2);
     },
-    stop() { M.on = false; clearInterval(M.timer); },
+    stop() { M.on = false; clearInterval(M.timer); if (window.VP) window.VP.stopMusic(); },
+    restart() { const th = M.theme || 'home'; M.on = false; clearInterval(M.timer); if (window.VP) window.VP.stopMusic(); M.theme = null; VC.music.play(th); },
     level(n) { M.level = Math.max(0, Math.min(3, n)); },
     pause(p) { if (ctx) bus.duck.gain.setTargetAtTime(p ? 0.2 : 1, ctx.currentTime, 0.3); },
     touch() { M.idleAt = Date.now(); }
@@ -842,16 +989,17 @@ window.VC_DATA = {
   VC.decorStop = () => { clearInterval(decorTimer); };
 
   // ---------- Chuỗi / combo và Cô Ong ----------
-  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!'] };
+  const CHEER = { vi: ['Cố lên!', 'Giỏi quá!', 'Tuyệt vời!', 'Siêu quá!', 'Tiếp tục nào!', 'Cô Ong khen bé đấy!'], en: ['Keep going!', 'Super!', 'Awesome!', 'Great job!', 'Wow!', 'Little Bee says well done!'] };
   let cheerT = 0;
   VC.cheer = (n, lang) => {
     const en = lang === 'en'; let el = document.querySelector('.cheer');
     if (!el) { el = document.createElement('div'); el.className = 'cheer'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
-    const label = en ? `Combo x${n}!` : `Chuỗi ${n}!`; const msg = CHEER[en ? 'en' : 'vi'][Math.floor(Math.random() * 5)];
+    const label = en ? `Combo x${n}!` : `Chuỗi ${n}!`; const list = CHEER[en ? 'en' : 'vi'], msg = list[Math.floor(Math.random() * list.length)];
     el.innerHTML = `<div class="bubble"><b>${esc(label)}</b> ${esc(msg)}</div>${VC.bee(ED === 'phone' ? 64 : 84)}`;
     el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
     clearTimeout(cheerT); cheerT = setTimeout(() => el.classList.remove('on'), 2200);
     VC.fx('streak');
+    return msg;
   };
   VC.isCheerStep = (n) => n === 3 || n === 5 || n === 7 || (n >= 10 && n % 5 === 0);
 
@@ -1132,7 +1280,7 @@ window.VC_DATA = {
     const en = L.t.lang === 'en';
     if (!document.querySelector('.lesson .track')) {
       app.innerHTML = `<div class="lesson"><div class="ltop"><button class="icon" data-quit aria-label="Thoát bài">✕</button>${VC.trackHTML()}</div><div class="lmeta"><span class="note" id="qn"></span><span class="streak" id="stk"></span></div><div class="stage" id="stage"></div></div>`;
-      $('[data-quit]').onclick = async () => { VC.music.pause(true); const yes = await VC.ask('Dừng bài này và về vườn?', 'Về vườn', 'Học tiếp'); VC.music.pause(false); if (yes) { try { speechSynthesis.cancel(); } catch (e) { /* không có */ } VC.screens.home(); } };
+      $('[data-quit]').onclick = async () => { VC.music.pause(true); const yes = await VC.ask('Dừng bài này và về vườn?', 'Về vườn', 'Học tiếp'); VC.music.pause(false); if (yes) { VC.hush(); VC.screens.home(); } };
     } else { const st = $('#stage'); st.replaceWith(Object.assign(document.createElement('div'), { className: 'stage', id: 'stage' })); }
     $('#qn').textContent = `${L.i + 1}/${L.qs.length}`;
     $('#stk').textContent = L.streak >= 2 ? (en ? `Combo x${L.streak}` : `Chuỗi ${L.streak}`) : '';
@@ -1146,7 +1294,7 @@ window.VC_DATA = {
       q.recorded = true; L.first++;
       if (q.item) VC.mark(q.item.k, ok);
       L.times.push(Date.now() - q.shownAt);
-      if (ok) { L.okFirst++; L.streak++; L.best = Math.max(L.best, L.streak); if (VC.isCheerStep(L.streak)) VC.cheer(L.streak, lang); }
+      if (ok) { L.okFirst++; L.streak++; L.best = Math.max(L.best, L.streak); if (VC.isCheerStep(L.streak)) q.cheerMsg = VC.cheer(L.streak, lang); }
       else { L.streak = 0; if (q.item && !L.retried.has(q.item.k)) { L.retried.add(q.item.k); L.qs.push(VC.remake(q, ED)); } }
       VC.music.level(ok ? 1 + (L.streak >= 3) + (L.streak >= 7) : 0);
       VC.moveRunner((L.i + 1) / L.qs.length, VC.paceOf(L.times), lang);
@@ -1154,17 +1302,18 @@ window.VC_DATA = {
     }
     if (ok) {
       VC.fx('ok');
-      const say = VC.sayOf(q); if (say) VC.speak(say, lang);
+      const say = VC.sayOf(q); VC.speakSeq(lang, [say, q.cheerMsg || null]);
       const mean = q.item && q.item.m ? `<small>${esc(q.item.w)} = ${esc(q.item.m)}</small>` : '';
       VC.toast(`${PRAISE[lang === 'en' ? 'en' : 'vi'][Math.floor(Math.random() * 5)]}${mean}`, 'ok');
       setTimeout(() => { if (L && L.qs[L.i] === q) { L.i++; VC.showQ(); } }, mean ? 1500 : 1000);
-    } else { VC.fx('bad'); VC.toast(TRY[lang === 'en' ? 'en' : 'vi'], 'bad'); }
+    } else { VC.fx('bad'); VC.toast(TRY[lang === 'en' ? 'en' : 'vi'], 'bad'); VC.speakSeq(lang, [null, lang === 'en' ? "Not quite, let's try again!" : 'Chưa đúng, mình thử lại nhé!']); }
   }
   VC.finish = () => {
     const me = VC.me(); const pct = L.first ? L.okFirst / L.first : 1; const stars = pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : 1;
     me.stars += stars; const d = (me.days[VC.today()] = me.days[VC.today()] || { q: 0, ok: 0, l: 0 }); d.l = (d.l || 0) + 1;
     const prev = me.lessons[L.t.id] || { n: 0, best: 0 }; me.lessons[L.t.id] = { n: prev.n + 1, best: Math.max(prev.best, stars), last: VC.today() };
     VC.save(); VC.fx('win'); VC.music.level(2); VC.moveRunner(1, 'jump', L.t.lang);
+    setTimeout(() => VC.speakSeq(L.t.lang, [null, L.t.lang === 'en' ? 'Lesson done! Well done!' : 'Bé học xong bài rồi! Giỏi quá!']), 600);
     const idx = VC.topicList(L.t.lang, L.t.grade).indexOf(L.t);
     app.innerHTML = `<div class="lesson"><div class="done"><div class="st pop">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div><h2>${stars === 3 ? 'Xuất sắc!' : stars === 2 ? 'Giỏi lắm!' : 'Cố lên nhé!'}</h2>
       <div class="finish">${VC.mascot(70)}${VC.bee(60)}</div><p>Đúng ngay lần đầu ${L.okFirst}/${L.first} câu${L.best >= 3 ? ` · ${L.t.lang === 'en' ? 'Combo' : 'Chuỗi'} dài nhất ${L.best}` : ''}</p><div style="width:170px" class="pop">${VC.plant(VC.topicStage(L.t), idx)}</div><p class="note">Cây «${esc(L.t.name)}» lớn thêm khi bé học và ôn đều.</p>
@@ -1327,12 +1476,13 @@ window.VC_DATA = {
   // ---------- Cài đặt ----------
   VC.screens.settings = () => {
     const s = VC.settings(); const me = VC.me(); const au = me.audio; const vi = VC.voiceInfo('vi'), en = VC.voiceInfo('en');
-    const has = (x) => (x.device ? 'giọng của máy' : x.claude ? 'giọng Claude' : 'chưa có giọng');
+    const has = (x) => (x.pack ? 'giọng của bố' + (x.device ? ' (câu nào chưa có thì dùng giọng của máy)' : '') : x.device ? 'giọng của máy' : 'chưa có giọng');
     const sl = (k, n) => `<div class="slider"><label for="a-${k}">${n}</label><input id="a-${k}" data-a="${k}" type="range" min="0" max="100" value="${Math.round(au[k] * 100)}"><span>${Math.round(au[k] * 100)}</span></div>`;
     app.innerHTML = `<div class="bar"><button class="icon" data-back>← Vườn</button></div><div class="page"><h2>Cài đặt của ${esc(me.name)}</h2>
       <h3>Âm thanh</h3>${sl('master', 'Âm lượng chung')}${sl('music', 'Nhạc nền')}${sl('fx', 'Hiệu ứng')}${sl('voice', 'Giọng đọc')}${sl('amb', 'Thiên nhiên')}
       <div class="opt"><label for="mute">Tắt hết âm thanh</label><input id="mute" type="checkbox" ${au.mute ? 'checked' : ''} style="width:28px;height:28px"><button class="btn" data-test>Nghe thử</button></div>
-      <h3>Giọng đọc</h3><div class="opt"><label for="voice">Loại giọng</label><select id="voice"><option value="auto">Tự chọn</option><option value="device">Chỉ giọng của máy</option><option value="claude">Giọng Claude</option><option value="off">Tắt</option></select></div>
+      <h3>Giọng đọc</h3><div class="opt"><label for="voice">Loại giọng</label><select id="voice"><option value="auto">Giọng của bố</option><option value="device">Chỉ giọng của máy</option><option value="off">Tắt</option></select></div>
+      <div class="opt"><label for="mmode">Loại nhạc nền</label><select id="mmode"><option value="track">Bản nhạc có sẵn</option><option value="gen">Nhạc tự tạo</option></select></div>
       <p class="note">Trên máy này: tiếng Việt dùng ${has(vi)}, tiếng Anh dùng ${has(en)}. Khi không có giọng, game hiện chữ để bé đọc.</p>
       <div class="opt"><label for="rate">Tốc độ đọc</label><input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="${s.rate}"></div>
       <h3>Khung cảnh</h3><div class="opt"><label for="season">Mùa</label><select id="season">${Object.entries(VC.SEASONS).map(([k, n]) => `<option value="${k}" ${me.season === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
@@ -1340,10 +1490,10 @@ window.VC_DATA = {
       <h3>Bài học</h3><div class="opt"><label for="per">Số câu mỗi bài</label><select id="per">${[5, 6, 8, 10, 12].map((n) => `<option ${n === s.perLesson ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="opt"><label for="goal">Mục tiêu mỗi ngày</label><select id="goal">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === s.goal ? 'selected' : ''}>${n} bài</option>`).join('')}</select></div>
       <p class="note">Âm thanh, mùa và độ khó được lưu riêng cho từng bé. Mọi tiến độ chỉ lưu trong trình duyệt của máy này, nên thỉnh thoảng hãy lấy mã hoặc tệp sao lưu ở trang Hồ sơ.</p></div>`;
-    $('#voice').value = s.voice;
+    $('#voice').value = s.voice === 'claude' ? 'auto' : s.voice; $('#mmode').value = me.musicMode === 'gen' ? 'gen' : 'track';
     const upd = () => {
       document.querySelectorAll('[data-a]').forEach((r) => { au[r.dataset.a] = r.value / 100; r.nextElementSibling.textContent = r.value; });
-      au.mute = $('#mute').checked; s.voice = $('#voice').value; s.rate = +$('#rate').value; s.perLesson = +$('#per').value; s.goal = +$('#goal').value;
+      au.mute = $('#mute').checked; s.voice = $('#voice').value; const mm = $('#mmode').value === 'gen' ? 'gen' : 'track'; if (mm !== (me.musicMode === 'gen' ? 'gen' : 'track')) { me.musicMode = mm; VC.music.restart(); } s.rate = +$('#rate').value; s.perLesson = +$('#per').value; s.goal = +$('#goal').value;
       const ns = $('#season').value, nd = $('#decor').checked; const sc = ns !== me.season || nd !== (me.decor !== false); me.season = ns; me.decor = nd;
       VC.save(); VC.applyAudio(); if (sc) { VC.applySeason(); VC.decor(document.getElementById('decor'), ED === 'phone' ? 4 : 7); }
     };

@@ -13,6 +13,14 @@ Các trò chơi học tập cho trẻ em. Mỗi game là một file HTML duy nh�
 
 ## Cách mở game
 
-1. Vào thư mục của game và tải file .html về máy (nút Download raw file). Vườn Chữ có hai file: bản điện thoại và bản máy tính.
-2. Mở file bằng Chrome, Edge hoặc Safari.
+1. Tải cả kho về máy (nút Code, chọn Download ZIP) rồi giải nén. Mỗi game cần file .html cùng thư mục `assets` nằm cạnh nó, vì giọng đọc và nhạc nền nằm trong `assets`. Vườn Chữ có hai file: bản điện thoại và bản máy tính.
+2. Mở file .html bằng Chrome, Edge hoặc Safari.
 3. Tiến độ của bé được lưu trong trình duyệt trên chính máy đó.
+
+Nếu chỉ tải riêng file .html, game vẫn chơi được nhưng dùng giọng đọc của máy và nhạc tự tạo.
+
+## Giọng đọc và nhạc nền
+
+- Lời hướng dẫn, lời khen của các bạn thú và từ vựng được đọc bằng giọng của bố, nhân bản bằng VieNeu-TTS v3 Turbo từ đoạn ghi âm của chính bố. Câu nào chưa có thì game dùng giọng đọc của máy. Ở Sóc Con Đếm Quả và Sóc Con Bé Tí, giọng phụ huynh tự thu trong game vẫn được ưu tiên trước.
+- Nhạc nền là nhạc không lời sáng tác riêng cho các game này, không mất phí bản quyền. Trong cài đặt của mỗi game có thể đổi sang "Nhạc tự tạo" như trước.
+- Thư mục [giong-va-nhac](giong-va-nhac/) có danh sách câu, công cụ tạo giọng, tạo nhạc và kiểm tra giọng bằng nhận dạng tiếng nói. Không có file ghi âm gốc hay mô hình giọng trong kho.

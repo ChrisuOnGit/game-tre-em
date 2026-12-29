@@ -160,28 +160,40 @@
   VC.fx = () => {}; // sound.js thay bằng âm thanh thật
 
   // ---------- Giọng đọc ----------
-  // Ưu tiên giọng có sẵn trên máy; nếu máy không có giọng của ngôn ngữ đó thì dùng giọng Claude (nếu trang được phép).
-  let ctts = null; const ttsReady = (async () => { try { if (window.claude && window.claude.use) ctts = await window.claude.use('tts'); } catch (e) { ctts = null; } })();
+  // Ưu tiên giọng của bố (các đoạn ghi sẵn trong assets/voice, tạo bằng VieNeu-TTS); câu nào chưa có thì dùng giọng có sẵn trên máy.
+  const VPk = () => window.VP || null;
   const voiceFor = (lang) => {
     try { const vs = speechSynthesis.getVoices(); const want = lang === 'vi' ? 'vi' : 'en';
       return vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(want) && /premium|enhanced|natural/i.test(v.name)) || vs.find((v) => v.lang && v.lang.toLowerCase().startsWith(want)) || null; } catch (e) { return null; }
   };
   try { speechSynthesis.onvoiceschanged = () => VC.onVoices && VC.onVoices(); } catch (e) { /* không có */ }
-  VC.voiceInfo = (lang) => ({ device: !!voiceFor(lang), claude: !!ctts });
-  VC.canSpeak = (lang) => { const m = store.settings.voice; if (m === 'off') return false; if (m === 'device') return !!voiceFor(lang); if (m === 'claude') return !!ctts; return !!voiceFor(lang) || !!ctts; };
+  const mode = () => { const m = store.settings.voice; return m === 'claude' ? 'auto' : m; };
+  VC.voiceInfo = (lang) => ({ device: !!voiceFor(lang), pack: !!(VPk() && VPk().count(lang)) });
+  VC.canSpeak = (lang) => { const m = mode(); if (m === 'off') return false; if (m === 'device') return !!voiceFor(lang); return !!voiceFor(lang) || VC.voiceInfo(lang).pack; };
+  function speakDevice(text, lang) {
+    const v = voiceFor(lang); if (!v) return;
+    const rate = store.settings.rate || 0.9;
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; u.volume = VC.voiceVolume ? VC.voiceVolume() : 1; if (!u.volume) return; speechSynthesis.speak(u); } catch (e) { /* không đọc được */ }
+  }
+  // Đọc một câu; trả về sau khi đọc xong (với giọng ghi sẵn)
   VC.speak = async (text, lang) => {
-    const m = store.settings.voice; if (m === 'off' || !text) return;
-    const rate = store.settings.rate || 0.9; const v = voiceFor(lang);
-    const useDevice = v && (m === 'device' || m === 'auto');
-    if (useDevice) {
-      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = v; u.lang = v.lang; u.rate = lang === 'vi' ? rate : rate * 0.95; u.volume = VC.voiceVolume ? VC.voiceVolume() : 1; if (!u.volume) return; speechSynthesis.speak(u); return; } catch (e) { /* thử giọng Claude */ }
+    const m = mode(); if (m === 'off' || !text) return;
+    const vp = VPk();
+    if (m !== 'device' && vp && vp.has(lang, text)) {
+      try { speechSynthesis.cancel(); } catch (e) { /* không có */ }
+      if (await vp.play(lang, text)) return;
     }
-    if (m === 'device') return;
-    if (VC.voiceVolume && !VC.voiceVolume()) return;
-    await ttsReady;
-    if (ctts) { try { await ctts.speak(text, { language: lang, rate: Math.max(0.7, Math.min(1.5, rate)) }); } catch (e) { /* bị từ chối hoặc tạm giới hạn */ } }
+    speakDevice(text, lang);
   };
-  VC.ttsReady = ttsReady;
+  // Đọc nhiều câu nối nhau; câu nào không có giọng ghi sẵn thì bỏ qua (riêng câu đầu vẫn dùng giọng máy)
+  VC.speakSeq = async (lang, texts) => {
+    const vp = VPk();
+    for (let i = 0; i < texts.length; i++) {
+      const t = texts[i]; if (!t) continue;
+      if (i === 0 || (mode() !== 'device' && vp && vp.has(lang, t))) await VC.speak(t, lang);
+    }
+  };
+  VC.hush = () => { const vp = VPk(); if (vp) vp.stop(); try { speechSynthesis.cancel(); } catch (e) { /* không có */ } };
 
   // ---------- Tạo câu hỏi ----------
   // Mỗi câu hỏi: { kind, item, topic, ... }. Giao diện vẽ theo kind.

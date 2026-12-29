@@ -23,3 +23,9 @@ Nên thu giọng của bố mẹ trước khi cho bé chơi: vào Góc phụ huy
 ## Dữ liệu
 
 Tiến độ, ảnh và giọng thu chỉ lưu trong trình duyệt trên máy đó (localStorage). File game không gửi gì lên mạng. Xoá dữ liệu trình duyệt sẽ mất hết.
+
+## Giọng đọc và nhạc nền
+
+Giọng đọc (giọng của bố, tạo bằng VieNeu-TTS) và nhạc nền không lời nằm trong thư mục `assets` cạnh file game. Giữ thư mục này cạnh file .html khi chép game sang máy khác. Trong cài đặt có thanh âm lượng giọng đọc và lựa chọn "Bản nhạc có sẵn" hoặc "Nhạc tự tạo". Giấy phép nhạc ở `assets/music/LICENSES.txt`.
+
+Thứ tự giọng: giọng phụ huynh tự thu, rồi giọng có sẵn của bố, rồi giọng đọc của máy. Mỗi bạn thú nhảy ra khen có câu khen riêng bằng giọng của bố (12 bạn thú, tiếng Việt và tiếng Anh).

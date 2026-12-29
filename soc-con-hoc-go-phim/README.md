@@ -21,3 +21,9 @@ Game luyện gõ phím 10 ngón cho trẻ em, chơi trên máy tính (bàn phím
 ## Dữ liệu
 
 Tiến độ, cài đặt và ảnh của bé chỉ lưu trong trình duyệt trên máy đó (localStorage). File game không gửi gì lên mạng. Xoá dữ liệu trình duyệt sẽ mất tiến độ, nên hãy dùng nút sao lưu trong phần hồ sơ.
+
+## Giọng đọc và nhạc nền
+
+Giọng đọc (giọng của bố, tạo bằng VieNeu-TTS) và nhạc nền không lời nằm trong thư mục `assets` cạnh file game. Giữ thư mục này cạnh file .html khi chép game sang máy khác. Trong cài đặt có thanh âm lượng giọng đọc và lựa chọn "Bản nhạc có sẵn" hoặc "Nhạc tự tạo". Giấy phép nhạc ở `assets/music/LICENSES.txt`.
+
+Cô Cú và Sóc Con khen thành tiếng khi bé gõ đúng liên tục, cổ vũ khi bé gõ nhầm, đọc câu bắt đầu màn chơi và câu chấm sao ở cuối màn.
