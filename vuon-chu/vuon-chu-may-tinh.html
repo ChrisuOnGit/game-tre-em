@@ -1570,15 +1570,16 @@ window.VC_DATA = {
       <p class="note">Trên máy này: tiếng Việt dùng ${has(vi)}, tiếng Anh dùng ${has(en)}. Khi không có giọng, game hiện chữ để bé đọc.</p>
       <div class="opt"><label for="rate">Tốc độ đọc</label><input id="rate" type="range" min="0.7" max="1.2" step="0.05" value="${s.rate}"></div>
       <h3>Khung cảnh</h3><div class="opt"><label for="season">Mùa</label><select id="season">${Object.entries(VC.SEASONS).map(([k, n]) => `<option value="${k}" ${me.season === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
-      <div class="opt"><label for="decor">Lá, chim, mây bay qua màn hình</label><input id="decor" type="checkbox" ${me.decor !== false ? 'checked' : ''} style="width:28px;height:28px"></div>
+      <div class="opt"><label for="decorOn">Lá, chim, mây bay qua màn hình</label><input id="decorOn" type="checkbox" ${me.decor !== false ? 'checked' : ''} style="width:28px;height:28px"></div>
       <h3>Bài học</h3><div class="opt"><label for="per">Số câu mỗi bài</label><select id="per">${[5, 6, 8, 10, 12].map((n) => `<option ${n === s.perLesson ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
       <div class="opt"><label for="goal">Mục tiêu mỗi ngày</label><select id="goal">${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === s.goal ? 'selected' : ''}>${n} bài</option>`).join('')}</select></div>
       <p class="note">Âm thanh, mùa và độ khó được lưu riêng cho từng bé. Mọi tiến độ chỉ lưu trong trình duyệt của máy này, nên thỉnh thoảng hãy lấy mã hoặc tệp sao lưu ở trang Hồ sơ.</p></div>`;
     $('#voice').value = s.voice === 'claude' ? 'auto' : s.voice; $('#mmode').value = me.musicMode === 'gen' ? 'gen' : 'track';
     const upd = () => {
-      document.querySelectorAll('[data-a]').forEach((r) => { au[r.dataset.a] = r.value / 100; r.nextElementSibling.textContent = r.value; });
+      if (!$('#mute')) { app.oninput = app.onchange = null; return; }
+      app.querySelectorAll('input[data-a]').forEach((r) => { au[r.dataset.a] = r.value / 100; if (r.nextElementSibling) r.nextElementSibling.textContent = r.value; });
       au.mute = $('#mute').checked; s.voice = $('#voice').value; const mm = $('#mmode').value === 'gen' ? 'gen' : 'track'; if (mm !== (me.musicMode === 'gen' ? 'gen' : 'track')) { me.musicMode = mm; VC.music.restart(); } s.rate = +$('#rate').value; s.perLesson = +$('#per').value; s.goal = +$('#goal').value;
-      const ns = $('#season').value, nd = $('#decor').checked; const sc = ns !== me.season || nd !== (me.decor !== false); me.season = ns; me.decor = nd;
+      const ns = $('#season').value, nd = $('#decorOn').checked; const sc = ns !== me.season || nd !== (me.decor !== false); me.season = ns; me.decor = nd;
       VC.save(); VC.applyAudio(); if (sc) { VC.applySeason(); VC.decor(document.getElementById('decor'), ED === 'phone' ? 4 : 7); }
     };
     app.oninput = upd; app.onchange = upd;
